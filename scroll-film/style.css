@@ -25,7 +25,7 @@ video {
   position: absolute;
   bottom: clamp(32px, 9vh, 96px);
   left: clamp(20px, 6vw, 96px);
-  width: min(400px, calc(100vw - 40px));
+  width: min(clamp(300px, 31vw, 400px), calc(100vw - 40px));
   color: #d5d5d2;
   font-size: 1.125rem;
   line-height: 1.5;

@@ -52,7 +52,8 @@ const inside = (event) => {
 };
 field.addEventListener("pointermove", (event) => {
   // Fast movement arrives in bundles. Reading them all keeps the trail even.
-  for (const part of event.getCoalescedEvents?.() ?? [event]) move(...inside(part));
+  const parts = event.getCoalescedEvents?.() ?? [];
+  for (const part of parts.length ? parts : [event]) move(...inside(part));
 });
 field.addEventListener("pointerdown", (event) => {
   last = hand = null;
