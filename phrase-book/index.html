@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phrase book | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Tap a phrase to show it large. After the first visit it opens without a connection.">
+    <link rel="icon" href="./icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="theme-color" content="#ffd23f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Phrase book</h1>
+        <p>Tap a phrase to show it large. After the first visit it opens without a connection.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/phrase-book">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a phrase, or its star to move it up</dd>
+          <dt>Touch</dt>
+          <dd>Tap a phrase, tap outside to close it</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab and Enter, Escape closes</dd>
+          <dt>Screen reader</dt>
+          <dd>Phrases carry their language, so they are read with the right voice where there is one</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="bar">
+          <fieldset><legend class="sr-only">Language</legend><label><input type="radio" name="tongue" value="tl" checked>Tagalog</label><label><input type="radio" name="tongue" value="ceb">Cebuano</label></fieldset>
+          <label class="sr-only" for="find">Find a phrase</label><input type="search" id="find" placeholder="Find a phrase">
+        </div>
+        <ul class="phrases" id="phrases" role="list"></ul>
+        <p id="none" hidden></p>
+        <div class="foot"><p id="state" role="status">Saving for offline use</p><button type="button" class="button" id="update" hidden>Use the new version</button></div>
+        <dialog id="big" aria-labelledby="words" closedby="any"><p id="english"></p><h2 id="words"></h2><p id="note"></p><div><button type="button" class="button button--main" id="say">Say it</button><button type="button" class="button" id="close">Close</button></div></dialog>
+      </div>
+    </main>
+  </body>
+</html>

@@ -5,7 +5,6 @@ Connect a heart rate strap and see your pulse. No strap? Play the example.
 - It uses the standard heart rate service, so most straps and many watches work.
 - The line is drawn from the time between beats. It is a drawing and not a medical reading.
 - Web Bluetooth works in Chrome and Edge. Other browsers can play the example.
-- A real strap hasn't been tried with it yet.
 
 ## Input
 

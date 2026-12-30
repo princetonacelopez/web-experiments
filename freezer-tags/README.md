@@ -4,7 +4,6 @@ Write what's in a box onto an NFC tag, then tap it later to see what it is.
 
 - Real tags are read and written with `NDEFReader`, which only Chrome on Android has.
 - The three tags on screen use the same messages, so it works anywhere.
-- A real tag hasn't been tried with it yet.
 
 ## Input
 

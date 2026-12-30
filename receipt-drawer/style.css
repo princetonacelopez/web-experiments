@@ -1,0 +1,218 @@
+.wrap {
+  --w: 1040px;
+}
+
+.drawer {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.entry {
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+
+.row label {
+  font-size: 0.875rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+:is(.row, .top) input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-input);
+  background: var(--surface);
+}
+
+.row input[aria-invalid="true"] {
+  border-color: light-dark(#b3261e, #ff8a80);
+}
+
+.photo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--r-input);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.photo img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.photo:has(+ :focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.photo.is-over {
+  background: var(--fill-strong);
+}
+
+.error {
+  color: light-dark(#b3261e, #ff8a80);
+  font-size: 0.875rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.top input {
+  width: 200px;
+}
+
+.top h2,
+.month h3 span,
+.money,
+#space {
+  font-variant-numeric: tabular-nums;
+}
+
+.month {
+  margin-bottom: 24px;
+}
+
+.month h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px 52px 8px 0;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.receipt {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto 44px;
+  gap: 4px 12px;
+  align-items: center;
+  min-height: 64px;
+  border-top: 1px solid var(--rule);
+}
+
+.receipt img,
+.receipt .none {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--fill);
+  object-fit: cover;
+}
+
+.receipt strong {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.receipt small {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.receipt button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-input);
+  color: var(--ink-soft);
+}
+
+.receipt svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  .receipt button:hover {
+    background: var(--fill);
+  }
+}
+
+#empty {
+  margin-bottom: 16px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.foot p {
+  flex: 1 1 180px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.undo {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 4px 4px 4px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  translate: -50% 0;
+}
+
+.undo button {
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .drawer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}

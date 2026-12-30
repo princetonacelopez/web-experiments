@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page curtain | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Open a place. The strips cover the change, and Back runs them the other way.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Page curtain</h1>
+        <p>Open a place. The strips cover the change, and Back runs them the other way.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/page-curtain">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a place</dd>
+          <dt>Touch</dt>
+          <dd>Tap a place, or swipe back</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab and Enter, and the browser’s own Back and Forward keys</dd>
+          <dt>Screen reader</dt>
+          <dd>Focus moves to the new heading and the page name is announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="site">
+        <div class="view" id="view"></div>
+        <label class="slow"><input type="checkbox" id="slow"> Slow connection</label>
+        <div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><strong id="label"></strong></div>
+        <p class="sr-only" id="status" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+.wrap {
+  --w: 1000px;
+}
+
+.board {
+  --cols: 12;
+  --rows: 8;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 2px;
+  width: min(100%, calc((100dvh - 230px) * 1.5));
+  min-width: min(100%, 480px);
+  margin: 0 auto;
+  aspect-ratio: 3 / 2;
+  perspective: 1400px;
+  touch-action: manipulation;
+}
+
+.tile {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.tile i {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background-size: calc(var(--cols) * 100%) calc(var(--rows) * 100%);
+  background-position: calc(var(--x) / (var(--cols) - 1) * 100%) calc(var(--y) / (var(--rows) - 1) * 100%);
+  backface-visibility: hidden;
+}
+
+.tile i + i {
+  transform: rotateX(180deg);
+}
+
+.board:focus-visible .tile.is-start {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px 32px;
+  margin-top: 24px;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+legend,
+.setting label {
+  font-size: 0.875rem;
+}
+
+fieldset label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--fill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+fieldset label:first-of-type {
+  border-radius: var(--r-input) 0 0 var(--r-input);
+}
+
+fieldset label:last-of-type {
+  border-radius: 0 var(--r-input) var(--r-input) 0;
+}
+
+fieldset label:has(:checked) {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+fieldset label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+.setting {
+  flex: 1 1 200px;
+}
+
+.setting label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.setting input {
+  height: 44px;
+}
+
+output {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .board {
+    --cols: 8;
+    --rows: 10;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 4px;
+  }
+
+  fieldset label {
+    border-radius: var(--r-input) !important;
+  }
+}

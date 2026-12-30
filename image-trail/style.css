@@ -1,0 +1,40 @@
+.field {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 560px;
+  overflow: hidden;
+  text-align: center;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.field:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--r-media);
+}
+
+.stage .field h2 {
+  font-size: clamp(3rem, 12vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.field p {
+  margin-top: 24px;
+  color: var(--ink-soft);
+}
+
+.print {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(120px, 15vw, 220px);
+  height: auto;
+  margin: 0;
+  border-radius: var(--r-tile);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}

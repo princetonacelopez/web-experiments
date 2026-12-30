@@ -33,6 +33,12 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Date range picker](./date-range-picker) | `Temporal` |
 | [One-time code](./one-time-code) | One `input` |
 | [Bottom sheet](./bottom-sheet) | Scroll snap |
+| [Photo lightbox](./photo-lightbox) | `dialog`, View Transitions API |
+| [Quality compare](./quality-compare) | Canvas, `createImageBitmap` |
+| [Story viewer](./story-viewer) | Pointer Events, video |
+| [Seen once](./seen-once) | Pointer Events, camera |
+| [Growing dialog](./growing-dialog) | `dialog`, Web Animations API |
+| [Code lint](./code-lint) | CSS Custom Highlight API |
 
 ### Motion
 
@@ -47,6 +53,10 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Morphing icons](./morphing-icons) | SVG, spring physics |
 | [Card stack](./card-stack) | Pointer Events, Web Animations |
 | [Progress button](./progress-button) | CSS `clip-path` |
+| [Stagger grid](./stagger-grid) | Web Animations API |
+| [Image trail](./image-trail) | Web Animations API, coalesced events |
+| [Scroll marquee](./scroll-marquee) | `requestAnimationFrame`, Pointer Events |
+| [Departure board](./departure-board) | Web Animations API, Temporal |
 
 ### Scroll and layout
 
@@ -62,6 +72,10 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Long list](./long-list) | Virtual scrolling |
 | [Masonry wall](./masonry-wall) | `grid-lanes` with a fallback |
 | [Zoomable map](./zoomable-map) | SVG, Pointer Events |
+| [Scroll film](./scroll-film) | Video seeking, Streams |
+| [Scroll reading](./scroll-reading) | CSS scroll-driven animations |
+| [Stacked chapters](./stacked-chapters) | Sticky positioning, CSS scroll-driven animations |
+| [Sideways gallery](./sideways-gallery) | CSS scroll-driven animations |
 
 ### Graphics
 
@@ -81,6 +95,8 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Liquid menu](./liquid-menu) | SVG filter, `linear()` easing |
 | [Ripple form](./ripple-form) | HTML in canvas, WebGL 2 |
 | [Tin label](./tin-label) | HTML in canvas, WebGL 2 |
+| [Gradient mixer](./gradient-mixer) | WebGL 2, OKLab |
+| [World sky](./world-sky) | Temporal, CSS gradients |
 
 ### Sound
 
@@ -108,6 +124,10 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Direct drop](./direct-drop) | WebRTC |
 | [Folding recipe](./folding-recipe) | Device Posture, viewport segments |
 | [Controller check](./controller-check) | Gamepad API |
+| [Receipt drawer](./receipt-drawer) | IndexedDB, Storage API |
+| [Phrase book](./phrase-book) | Service worker, web app manifest |
+| [Device status](./device-status) | Battery, Network, Screen Wake Lock and more |
+| [Page curtain](./page-curtain) | Navigation API |
 
 ## Run it
 

@@ -1,0 +1,81 @@
+.story {
+  width: 100%;
+}
+
+.passage {
+  display: grid;
+  align-items: center;
+  max-width: 1080px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 40px var(--gutter);
+}
+
+.passage p {
+  font-size: clamp(1.75rem, 5.2vw, 4rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+
+.picture {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.86em;
+  margin-inline: 0.04em;
+  border-radius: 0.43em;
+  background-size: cover;
+  background-position: 50% 60%;
+  vertical-align: -0.1em;
+}
+
+/* Each passage stays put while the page scrolls past it, and its words fill in on the way */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  .passage {
+    max-width: none;
+    height: 240vh;
+    padding: 0;
+    align-items: start;
+    view-timeline: --passage;
+  }
+
+  .passage p {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: center;
+    width: 100%;
+    max-width: 1080px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 40px var(--gutter);
+  }
+
+  .word,
+  .picture {
+    --start: calc(4% + var(--i) / var(--n) * 78%);
+    animation: fill linear both;
+    animation-timeline: --passage;
+    animation-range: contain var(--start) contain calc(var(--start) + 7%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .picture {
+      animation-name: open;
+    }
+  }
+}
+
+/* Half strength still reads at this size, so nobody has to scroll to read ahead */
+@keyframes fill {
+  from {
+    opacity: 0.5;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0.5;
+    transform: scale(0.45, 0.8);
+  }
+}

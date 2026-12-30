@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Code lint | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Edit the code. Problems are underlined as you type, and each one can be fixed.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Code lint</h1>
+        <p>Edit the code. Problems are underlined as you type, and each one can be fixed.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/code-lint">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a problem to find it, or Fix to repair it</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Type in the editor, Tab goes on to the list of problems</dd>
+          <dt>Screen reader</dt>
+          <dd>The problems are a list with line numbers, and fixes are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="desk">
+          <section class="editor" aria-labelledby="file">
+            <div class="top"><h2 id="file">fares.js</h2><label for="theme">Colours</label><select id="theme"><option value="mango">Mango</option><option value="sea">Sea</option><option value="print">Print</option></select></div>
+            <div class="scroll"><pre class="numbers" id="numbers" aria-hidden="true"></pre><pre class="code" id="code" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Code" spellcheck="false" autocapitalize="off" data-theme="mango"></pre></div>
+          </section>
+          <section class="found" aria-labelledby="found-title">
+            <div class="top"><h2 id="found-title"></h2><button type="button" class="button" id="fix-all">Fix all</button></div>
+            <ul id="list" role="list"></ul>
+          </section>
+        </div>
+        <p class="sr-only" id="status" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

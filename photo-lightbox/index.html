@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photo lightbox | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Open a photo, zoom in, move around it, and swipe to the next one.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Photo lightbox</h1>
+        <p>Open a photo, zoom in, move around it, and swipe to the next one.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/photo-lightbox">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a photo, scroll to zoom, drag to move around</dd>
+          <dt>Touch</dt>
+          <dd>Tap a photo, pinch to zoom, swipe sideways for the next, pull down to close</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys change the photo, + and - zoom, Escape closes</dd>
+          <dt>Screen reader</dt>
+          <dd>A dialog that announces each photo and its place in the set</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <ul class="wall" id="wall" role="list"></ul>
+      </div>
+      <dialog class="box" id="box" aria-label="Photo">
+        <div class="view" id="view"><img id="photo" alt="" draggable="false"></div>
+        <div class="bar">
+          <p><strong id="title"></strong> <span id="count"></span></p>
+          <div>
+            <button type="button" class="button" id="zoom" aria-pressed="false">Zoom in</button>
+            <button type="button" class="button" id="back">Previous</button>
+            <button type="button" class="button" id="next">Next</button>
+            <button type="button" class="button" id="close" autofocus>Close</button>
+          </div>
+        </div>
+        <p class="sr-only" id="status" role="status"></p>
+      </dialog>
+    </main>
+  </body>
+</html>

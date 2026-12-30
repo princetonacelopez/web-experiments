@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scroll film | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Scroll to open the dandelion. Scroll back to close it.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Scroll film</h1>
+        <p>Scroll to open the dandelion. Scroll back to close it.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/scroll-film">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Scroll, or drag the scroll bar</dd>
+          <dt>Touch</dt>
+          <dd>Swipe up and down</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys, Space, Page Up and Page Down</dd>
+          <dt>Screen reader</dt>
+          <dd>The film is described once and all captions are plain text</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <section class="film" id="film" aria-label="A dandelion going to seed">
+        <div class="screen">
+          <video id="video" muted playsinline preload="none" poster="./first.webp" aria-label="A closed dandelion head opens into a round white globe of seeds."></video>
+          <p class="line" data-from="0" data-to="0.16"><strong>The flowering is over.</strong> The head shut a few days ago, and the seeds have been growing inside.</p>
+          <p class="line" data-from="0.24" data-to="0.44"><strong>One dry day is enough.</strong> The green bracts fold back and the white tips push out.</p>
+          <p class="line" data-from="0.52" data-to="0.72"><strong>Every seed gets its own parachute.</strong> Each one is a ring of about a hundred fine hairs.</p>
+          <p class="line" data-from="0.82" data-to="1"><strong>Now it waits for wind.</strong> Damp air closes the hairs, so most seeds leave on a dry day.</p>
+          <p class="loading" id="loading" role="status">Loading the film</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

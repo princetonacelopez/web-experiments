@@ -1,0 +1,65 @@
+.runway {
+  min-width: 0;
+  height: 420vh;
+}
+
+.rows {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 1vh;
+  height: 100dvh;
+  overflow: clip;
+}
+
+.row {
+  display: flex;
+  width: max-content;
+  cursor: grab;
+  font-size: clamp(4rem, 17vh, 12rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.row.is-held {
+  cursor: grabbing;
+}
+
+.row span {
+  display: flex;
+  align-items: center;
+}
+
+.row b {
+  padding-right: 0.32em;
+  font-weight: inherit;
+}
+
+.row b:nth-child(even) {
+  color: var(--ink-muted);
+}
+
+.row img {
+  width: 1.35em;
+  height: 0.78em;
+  margin-right: 0.32em;
+  border-radius: 0.39em;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#pause {
+  position: absolute;
+  bottom: 24px;
+  left: var(--gutter);
+  min-width: 88px;
+  background: var(--surface);
+}

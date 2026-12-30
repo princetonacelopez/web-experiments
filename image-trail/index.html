@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image trail | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Move across the page and photos follow.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Image trail</h1>
+        <p>Move across the page and photos follow.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/image-trail">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move the pointer</dd>
+          <dt>Touch</dt>
+          <dd>Drag sideways or press</dd>
+          <dt>Keyboard</dt>
+          <dd>Hold an arrow key</dd>
+          <dt>Screen reader</dt>
+          <dd>The photos are decoration and are left out</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="field" id="field" tabindex="0" role="application" aria-label="Photo trail" aria-describedby="how">
+        <h2>Leave a trail</h2>
+        <p id="how">Move across the page, drag a finger, or hold an arrow key.</p>
+      </div>
+    </main>
+  </body>
+</html>

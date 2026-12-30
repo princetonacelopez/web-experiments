@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scroll reading | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Scroll, and the text keeps pace with you.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Scroll reading</h1>
+        <p>Scroll, and the text keeps pace with you.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/scroll-reading">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Scroll</dd>
+          <dt>Touch</dt>
+          <dd>Swipe</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys, Space, Page Up and Page Down</dd>
+          <dt>Screen reader</dt>
+          <dd>Each passage is one plain sentence</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="story" id="story">
+        <section class="passage"><p data-text>We left before the roosters. The first {jeepney} was empty except for a crate of mangoes, and the driver charged us for two seats and let the fruit ride free.</p></section>
+        <section class="passage"><p data-text>By noon the road ran out, so we took a boat. Somebody passed around {el-nido} warm rice in banana leaf. Nobody asked how far. The water answered that, one island at a time.</p></section>
+        <section class="passage"><p data-text>We had a plan for the evening and dropped it. The sky went {sunset} orange, then violet, then out. A dog sat with us until it was properly dark, and then walked home.</p></section>
+      </div>
+    </main>
+  </body>
+</html>

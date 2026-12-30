@@ -1,0 +1,132 @@
+.wrap {
+  --w: 1040px;
+  display: grid;
+  align-content: center;
+  gap: 24px;
+}
+
+.board {
+  --cell: min(calc((100vw - var(--gutter) * 2 - 48px) / 32), 30px);
+  display: grid;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #101010;
+  color: #f3f1ea;
+  font-size: calc(var(--cell) * 0.98);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.group {
+  display: flex;
+  gap: 1px;
+}
+
+.head {
+  margin-bottom: 4px;
+  color: #b9b7af;
+  font-size: 0.875rem;
+}
+
+.head span {
+  width: calc(var(--w-chars) * (var(--cell) + 1px));
+}
+
+/* One character: two still halves, and a flap that falls from the top half onto the bottom one */
+.cell {
+  position: relative;
+  width: var(--cell);
+  height: calc(var(--cell) * 1.5);
+  perspective: 200px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+
+.cell i {
+  position: absolute;
+  inset: 0 0 50%;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  background: #262626;
+  font-style: normal;
+  line-height: calc(var(--cell) * 1.5);
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.cell .low {
+  inset: 50% 0 0;
+  border-radius: 0 0 3px 3px;
+  background: #1f1f1f;
+}
+
+/* The lower half shows the same letter, moved up by half its height */
+.cell .low::before,
+.cell .high::before {
+  content: attr(data-c);
+  display: block;
+  height: calc(var(--cell) * 1.5);
+}
+
+.cell .low::before {
+  margin-top: calc(var(--cell) * -0.75);
+}
+
+.cell .fall {
+  z-index: 1;
+  transform-origin: 50% 100%;
+}
+
+.cell .land {
+  z-index: 1;
+  transform-origin: 50% 0;
+}
+
+.cell::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.5px) 0 auto;
+  z-index: 2;
+  height: 1px;
+  background: #0a0a0a;
+}
+
+.state {
+  transition: color 0s 0.5s;
+}
+
+.is-late .state {
+  color: #ffb84d;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#way,
+#sound {
+  min-width: 132px;
+}
+
+@media (max-width: 700px) {
+  .board {
+    --cell: calc((100vw - var(--gutter) * 2 - 24px - 34px) / 19);
+    gap: 14px;
+    padding: 16px 12px;
+  }
+
+  .line {
+    flex-wrap: wrap;
+    gap: 4px 0;
+  }
+
+  .head {
+    display: none;
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Departure board | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Send off the next bus and watch the board catch up.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Departure board</h1>
+        <p>Send off the next bus and watch the board catch up.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/departure-board">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a button</dd>
+          <dt>Touch</dt>
+          <dd>Tap a button</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab and Enter</dd>
+          <dt>Screen reader</dt>
+          <dd>A real table with the same times, and each change is announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="board" id="board" aria-hidden="true"></div>
+        <div class="sr-only"><table><caption id="caption"></caption><thead><tr><th>Time</th><th id="way-head">To</th><th>Bay</th><th>Status</th></tr></thead><tbody id="table"></tbody></table></div>
+        <div class="actions">
+          <button type="button" class="button button--main" id="next">Next bus leaves</button>
+          <button type="button" class="button" id="way">Show arrivals</button>
+          <button type="button" class="button" id="sound" aria-pressed="false">Turn sound on</button>
+        </div>
+        <p class="sr-only" id="status" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

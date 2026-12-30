@@ -1,0 +1,125 @@
+.stack {
+  --n: 5;
+  width: 100%;
+  max-width: calc(1180px + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.chapter {
+  display: grid;
+  height: 100dvh;
+  padding-block: 24px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--card);
+  color: #fff;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.stage .words h2 {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.words strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.words p {
+  max-width: 42ch;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .card img {
+    order: -1;
+  }
+
+  .words {
+    gap: 16px;
+  }
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+    .stack {
+      view-timeline: --stack;
+    }
+
+    .chapter {
+      position: sticky;
+      top: calc(var(--i) * 10px);
+    }
+
+    /* A card starts to sink the moment the next one touches it, and keeps sinking under each later one */
+    .card {
+      transform-origin: 50% 0;
+      animation: sink linear both;
+      animation-timeline: --stack;
+      animation-range: contain calc(var(--i) / (var(--n) - 1) * 100%) contain 100%;
+    }
+
+    .chapter:last-child .card {
+      animation: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 24px 0;
+      border-radius: 28px;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      animation: dim linear both;
+      animation-timeline: --stack;
+      animation-range: contain calc(var(--i) / (var(--n) - 1) * 100%) contain calc((var(--i) + 1) / (var(--n) - 1) * 100%);
+    }
+
+    .chapter:last-child .card::after {
+      content: none;
+    }
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: scale(calc(1 - (var(--n) - 1 - var(--i)) * 0.035));
+  }
+}
+
+@keyframes dim {
+  to {
+    opacity: 0.55;
+  }
+}

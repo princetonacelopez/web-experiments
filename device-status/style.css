@@ -1,0 +1,88 @@
+.wrap {
+  --w: 1080px;
+}
+
+.desk {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 0 0 48px;
+}
+
+/* Your screen, drawn to scale, with this window where it really is */
+.screen {
+  position: relative;
+  width: min(100%, calc(320px * var(--shape, 1.6)));
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--fill-strong);
+  aspect-ratio: var(--shape, 1.6);
+  max-height: 420px;
+}
+
+.window {
+  position: absolute;
+  top: var(--y, 0);
+  left: var(--x, 0);
+  width: var(--wide, 100%);
+  height: var(--tall, 100%);
+  border-radius: 8px;
+  background: var(--ink);
+}
+
+figcaption {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 40px 48px;
+}
+
+.groups dl {
+  margin: 12px 0 0;
+}
+
+.groups dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.groups dt {
+  color: var(--ink-soft);
+}
+
+.groups dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.groups dd.is-none {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.actions p {
+  margin-left: 8px;
+  color: var(--ink-soft);
+}
+
+#wake {
+  min-width: 176px;
+}

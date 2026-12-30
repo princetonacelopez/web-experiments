@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Device status | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="What this page can learn about your device, live, and without sending it anywhere.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Device status</h1>
+        <p>What this page can learn about your device, live, and without sending it anywhere.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/device-status">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Resize or move the window and watch the drawing</dd>
+          <dt>Touch</dt>
+          <dd>Turn the phone or unplug it</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the two buttons</dd>
+          <dt>Screen reader</dt>
+          <dd>Lists of names and values, which stay quiet when they update</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <figure class="desk"><div class="screen" id="screen"><div class="window" id="window"></div></div><figcaption id="caption"></figcaption></figure>
+        <div class="groups" id="groups"></div>
+        <div class="actions"><button type="button" class="button" id="wake" aria-pressed="false">Keep the screen on</button><button type="button" class="button button--main" id="copy">Copy report</button><p id="said" role="status"></p></div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Receipt drawer | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Save receipts and photos in this browser. Nothing is sent anywhere.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Receipt drawer</h1>
+        <p>Save receipts and photos in this browser. Nothing is sent anywhere.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/receipt-drawer">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Fill in the form, or drop a photo on it</dd>
+          <dt>Touch</dt>
+          <dd>Take a photo or choose one</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab through the form, Enter saves</dd>
+          <dt>Screen reader</dt>
+          <dd>Errors are announced and tied to their field, and deleting can be undone</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="drawer">
+          <form id="form" class="entry" novalidate>
+            <h2>Add a receipt</h2>
+            <div class="row"><label for="shop">Shop</label><input id="shop" maxlength="40" autocomplete="off" aria-describedby="error"></div>
+            <div class="pair"><div class="row"><label for="amount">Amount in pesos</label><input id="amount" inputmode="decimal" autocomplete="off" aria-describedby="error"></div><div class="row"><label for="day">Date</label><input id="day" type="date"></div></div>
+            <label class="photo" for="photo"><img id="preview" alt="" hidden><span id="photo-text">Add a photo</span></label><input class="sr-only" id="photo" type="file" accept="image/*">
+            <p id="error" class="error" role="alert"></p>
+            <button class="button button--main">Save receipt</button>
+          </form>
+          <section class="kept" aria-labelledby="sum">
+            <div class="top"><h2 id="sum"></h2><label class="sr-only" for="find">Find a shop</label><input type="search" id="find" placeholder="Find a shop"></div>
+            <div id="months"></div>
+            <p id="empty" hidden></p>
+            <button type="button" class="button" id="examples" hidden>Add four examples</button>
+            <div class="foot"><p id="space"></p><button type="button" class="button" id="keep" hidden>Keep even if space runs low</button><button type="button" class="button" id="export">Export as JSON</button></div>
+          </section>
+        </div>
+        <div class="undo" id="undo" role="status" hidden><span></span><button type="button">Undo</button></div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Growing dialog | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Press any button. The dialog grows out of it, and goes back when you close it.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Growing dialog</h1>
+        <p>Press any button. The dialog grows out of it, and goes back when you close it.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/growing-dialog">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a button, click outside to close</dd>
+          <dt>Touch</dt>
+          <dd>Tap a button, tap outside or go back to close</dd>
+          <dt>Keyboard</dt>
+          <dd>Enter opens, Escape closes, and focus returns to the button</dd>
+          <dt>Screen reader</dt>
+          <dd>Ordinary modal dialogs with titles</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <article class="trip">
+          <button type="button" class="cover" data-opens="photo" aria-label="See the photo of El Nido"><img src="../shared/pexels/el-nido.webp" alt="" width="900" height="1600"></button>
+          <div class="facts">
+            <h2 id="trip-name">Five days in El Nido</h2>
+            <dl>
+              <div><dt>When</dt><dd id="when">12 to 16 March</dd></div>
+              <div><dt>Going</dt><dd id="going">Paolo, Tess</dd></div>
+            </dl>
+            <div class="buttons">
+              <button type="button" class="pill" data-opens="rename">Rename</button>
+              <button type="button" class="pill" data-opens="dates">Change dates</button>
+              <button type="button" class="round" data-opens="invite" aria-label="Invite someone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button type="button" class="pill pill--red" data-opens="cancel-trip">Cancel trip</button>
+            </div>
+            <p id="said" role="status"></p>
+          </div>
+        </article>
+      </div>
+      <dialog id="rename" aria-labelledby="rename-title" closedby="any"><form method="dialog"><h2 id="rename-title">Rename the trip</h2><label for="new-name">Name</label><input id="new-name" required maxlength="40" autocomplete="off"><div class="ends"><button type="button" class="button" data-close>Close</button><button class="button button--main" value="ok">Save name</button></div></form></dialog>
+      <dialog id="dates" aria-labelledby="dates-title" closedby="any"><form method="dialog"><h2 id="dates-title">When do you leave?</h2><fieldset><legend class="sr-only">Dates</legend><label><input type="radio" name="week" value="12 to 16 March" checked>12 to 16 March<small>₱4,100 a seat</small></label><label><input type="radio" name="week" value="19 to 23 March">19 to 23 March<small>₱3,600 a seat</small></label><label><input type="radio" name="week" value="9 to 13 April">9 to 13 April<small>₱6,900 a seat</small></label></fieldset><div class="ends"><button type="button" class="button" data-close>Close</button><button class="button button--main" value="ok">Save dates</button></div></form></dialog>
+      <dialog id="invite" aria-labelledby="invite-title" closedby="any"><form method="dialog"><h2 id="invite-title">Who else is coming?</h2><label for="guest">Name</label><input id="guest" required maxlength="20" autocomplete="off"><div class="ends"><button type="button" class="button" data-close>Close</button><button class="button button--main" value="ok">Add to the trip</button></div></form></dialog>
+      <dialog id="cancel-trip" class="is-red" aria-labelledby="cancel-title" closedby="any"><form method="dialog"><h2 id="cancel-title">Cancel this trip?</h2><p>Paolo and Tess will be told. The seats are refunded in full until 1 March.</p><div class="ends"><button type="button" class="button" data-close>Keep the trip</button><button class="button button--main" value="ok">Cancel the trip</button></div></form></dialog>
+      <dialog id="photo" class="is-photo" aria-label="El Nido" closedby="any"><img src="../shared/pexels/el-nido.webp" alt="Limestone cliffs over dark blue water, seen from a boat." width="900" height="1600"><button type="button" class="button" data-close>Close</button></dialog>
+    </main>
+  </body>
+</html>

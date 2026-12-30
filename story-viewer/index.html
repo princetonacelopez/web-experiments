@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Story viewer | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Tap for the next story, hold to stop it, and swipe to the next person.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Story viewer</h1>
+        <p>Tap for the next story, hold to stop it, and swipe to the next person.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/story-viewer">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click the left or right of a story, hold to stop, drag to change person</dd>
+          <dt>Touch</dt>
+          <dd>Tap, hold and swipe</dd>
+          <dt>Keyboard</dt>
+          <dd>Left and right arrows, Shift with an arrow for the next person, Space to pause</dd>
+          <dt>Screen reader</dt>
+          <dd>Each story is announced with its caption, and the parts are plain buttons</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="deck" id="deck" role="group" aria-roledescription="stories" aria-label="Stories"></div>
+      <p class="sr-only" id="status" role="status"></p>
+    </main>
+  </body>
+</html>

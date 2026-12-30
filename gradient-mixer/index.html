@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gradient mixer | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Drag the points, change their colours, and save the picture you make.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Gradient mixer</h1>
+        <p>Drag the points, change their colours, and save the picture you make.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/gradient-mixer">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag a point, click one to choose it</dd>
+          <dt>Touch</dt>
+          <dd>Drag a point</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to a point, arrow keys move it, Shift moves further, Delete removes it</dd>
+          <dt>Screen reader</dt>
+          <dd>Each point is a button that reads its colour and place</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="mixer">
+        <div class="field" id="field"><canvas id="canvas" aria-hidden="true"></canvas></div>
+        <div class="panel">
+          <div class="setting setting--colour"><label for="colour">Colour</label><input type="color" id="colour"></div>
+          <div class="setting"><label for="soft">Softness <output id="soft-now" for="soft"></output></label><input type="range" id="soft" min="0" max="100" value="55"></div>
+          <div class="setting"><label for="grain">Grain <output id="grain-now" for="grain"></output></label><input type="range" id="grain" min="0" max="100" value="22"></div>
+          <div class="buttons">
+            <button type="button" class="button" id="add">Add a point</button>
+            <button type="button" class="button" id="remove">Remove</button>
+            <button type="button" class="button" id="shuffle">Shuffle</button>
+            <button type="button" class="button button--main" id="save">Save as PNG</button>
+          </div>
+        </div>
+        <p class="sr-only" id="status" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+.hall {
+  --count: 9;
+  min-width: 0;
+}
+
+.window {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  width: max-content;
+  height: calc(100dvh - 120px);
+  min-height: 420px;
+  padding-inline: var(--gutter);
+}
+
+.strip li {
+  --tall: 62vh;
+  flex: none;
+}
+
+.strip li:nth-child(3n + 2) {
+  --tall: 42vh;
+  align-self: end;
+  margin-bottom: 6vh;
+}
+
+.strip li:nth-child(3n) {
+  --tall: 48vh;
+  align-self: start;
+  margin-top: 4vh;
+}
+
+.frame {
+  width: calc(var(--tall) * var(--shape));
+  max-width: 84vw;
+  height: var(--tall);
+  overflow: hidden;
+  border-radius: var(--r-media);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.strip p {
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* Scrolling down walks sideways. Everyone else gets an ordinary sideways list. */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hall {
+      height: calc(var(--count) * 62vh);
+      view-timeline: --hall;
+    }
+
+    .window {
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .window:active {
+      cursor: grabbing;
+    }
+
+    .strip {
+      height: 100dvh;
+      animation: walk linear both;
+      animation-timeline: --hall;
+      animation-range: contain;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* The photo is wider than its frame and slides the other way, as if seen through a window */
+    .frame img {
+      width: 124%;
+      max-width: none;
+      animation: drift linear both;
+      animation-timeline: --hall;
+      animation-range: contain;
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes walk {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(calc(var(--from) * -19.35%));
+  }
+
+  to {
+    transform: translateX(calc(var(--to) * -19.35%));
+  }
+}

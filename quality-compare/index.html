@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quality compare | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="See what lower quality really does to a photo, and what it saves.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Quality compare</h1>
+        <p>See what lower quality really does to a photo, and what it saves.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/quality-compare">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag anywhere on the photo, move the pointer to choose what is magnified</dd>
+          <dt>Touch</dt>
+          <dd>Drag across the photo</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move the line, Tab reaches every setting</dd>
+          <dt>Screen reader</dt>
+          <dd>The line is a slider, and the size saved is announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="pair" id="pair" data-view="slider">
+          <div class="side"><img id="before" alt=""><p>Before <span id="before-size"></span></p></div>
+          <div class="side side--after"><img id="after" alt=""><p>After <span id="after-size"></span></p></div>
+          <input type="range" id="split" min="0" max="100" step="0.1" value="50" aria-label="Where the two photos meet">
+          <i class="line" aria-hidden="true"></i>
+        </div>
+        <div class="settings">
+          <div class="setting"><label for="quality">Quality <output id="quality-now" for="quality"></output></label><input type="range" id="quality" min="1" max="95" value="14"></div>
+          <fieldset><legend>Format</legend><label><input type="radio" name="format" value="image/jpeg" checked>JPEG</label><label><input type="radio" name="format" value="image/webp">WebP</label></fieldset>
+          <fieldset><legend>View</legend><label><input type="radio" name="view" value="slider" checked>Slider</label><label><input type="radio" name="view" value="beside">Side by side</label></fieldset>
+          <div class="setting setting--short"><label for="near">Zoom <output id="near-now" for="near"></output></label><input type="range" id="near" min="1" max="6" step="0.1" value="1"></div>
+          <button type="button" class="button" id="swap">Next photo</button>
+        </div>
+        <p id="saved" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

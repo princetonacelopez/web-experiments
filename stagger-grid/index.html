@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stagger grid | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Press the photo. It turns over tile by tile, starting where you pressed.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Stagger grid</h1>
+        <p>Press the photo. It turns over tile by tile, starting where you pressed.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/stagger-grid">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click any tile</dd>
+          <dt>Touch</dt>
+          <dd>Tap any tile</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys choose the first tile, Enter turns them all</dd>
+          <dt>Screen reader</dt>
+          <dd>One button that names the photo it shows</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <button type="button" class="board" id="board" aria-describedby="how"><span class="sr-only" id="name"></span></button>
+        <p class="sr-only" id="how">Arrow keys choose the tile where the change starts. Enter starts it.</p>
+        <div class="settings">
+          <fieldset><legend>Order</legend>
+            <label><input type="radio" name="order" value="press" checked>From your press</label>
+            <label><input type="radio" name="order" value="rows">Row by row</label>
+            <label><input type="radio" name="order" value="edges">Edges in</label>
+            <label><input type="radio" name="order" value="random">Random</label>
+          </fieldset>
+          <div class="setting"><label for="gap">Between tiles <output id="gap-now" for="gap"></output></label><input type="range" id="gap" min="0" max="120" step="5" value="45"></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

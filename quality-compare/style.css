@@ -1,0 +1,190 @@
+.wrap {
+  --w: clamp(480px, calc((100dvh - 270px) * 1.78), 1040px);
+}
+
+.pair {
+  --split: 50%;
+  --near: 1;
+  --at: 50% 50%;
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  aspect-ratio: 16 / 9;
+}
+
+.side {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: var(--near);
+  transform-origin: var(--at);
+}
+
+[data-view="slider"] .side--after {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.side p {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgb(10 10 10 / 0.72);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-view="slider"] .side--after p {
+  right: 12px;
+  left: auto;
+}
+
+/* The slider covers the photo, so it can be dragged from anywhere */
+#split {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23140700' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 16-6 6 6 6M27 16l6 6-6 6'/%3E%3C/svg%3E");
+  translate: -50% -50%;
+}
+
+#split:focus-visible + .line::after {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+[data-view="beside"] {
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  aspect-ratio: 2 / 1;
+}
+
+[data-view="beside"] .side--after {
+  grid-column: 2;
+}
+
+[data-view="beside"] :is(#split, .line) {
+  display: none;
+}
+
+[data-view="beside"] .side {
+  cursor: crosshair;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px 32px;
+  margin-top: 20px;
+}
+
+.setting {
+  flex: 1 1 200px;
+}
+
+.setting--short {
+  flex: 0 1 140px;
+}
+
+.setting label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.setting input {
+  height: 44px;
+}
+
+output {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+fieldset {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+fieldset label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--fill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+fieldset label:first-of-type {
+  border-radius: var(--r-input) 0 0 var(--r-input);
+}
+
+fieldset label:last-of-type {
+  border-radius: 0 var(--r-input) var(--r-input) 0;
+}
+
+fieldset label:has(:checked) {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+fieldset label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+#saved {
+  margin-top: 16px;
+  font-size: 1.125rem;
+}

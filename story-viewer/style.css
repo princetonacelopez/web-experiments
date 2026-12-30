@@ -1,0 +1,191 @@
+.stage {
+  overflow: hidden;
+}
+
+.deck {
+  --h: min(740px, calc(100dvh - 130px));
+  --wide: calc(var(--h) * 9 / 16);
+  position: relative;
+  height: calc(var(--h) + 24px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--wide);
+  height: var(--h);
+  margin-left: calc(var(--wide) / -2);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #111;
+  color: #fff;
+  color-scheme: dark;
+  translate: calc(var(--from, 0) * 72% + var(--drag, 0px)) 0;
+  scale: 0.5;
+  transition: translate 0.5s var(--ease), scale 0.5s var(--ease);
+}
+
+.card.is-current {
+  z-index: 1;
+  scale: 1;
+}
+
+.deck.is-dragging .card {
+  transition: none;
+}
+
+.card :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Keeps white text readable on bright pictures */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.55), transparent 22%, transparent 68%, rgb(0 0 0 / 0.65));
+  pointer-events: none;
+}
+
+.card:not(.is-current) .shade {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.bars {
+  position: absolute;
+  inset: 12px 12px auto;
+  display: flex;
+  gap: 4px;
+}
+
+.bars i {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.bars i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(var(--done, 0));
+  transform-origin: left;
+}
+
+.who {
+  position: absolute;
+  inset: 24px 8px auto 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.who h2 {
+  flex: 1;
+  color: #fff;
+  font-size: 0.9375rem;
+}
+
+.who button,
+.like {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.who svg,
+.like svg {
+  width: 24px;
+  fill: #fff;
+}
+
+/* Two invisible halves: left goes back, right goes on */
+.tap {
+  position: absolute;
+  inset: 76px 0 76px;
+  width: 34%;
+}
+
+.tap + .tap {
+  right: 0;
+  left: auto;
+  width: 66%;
+}
+
+.tap:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -8px;
+  border-radius: 16px;
+}
+
+.words {
+  position: absolute;
+  inset: auto 72px 24px 20px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.like {
+  position: absolute;
+  right: 12px;
+  bottom: 16px;
+}
+
+.like svg {
+  width: 28px;
+  fill: transparent;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.like[aria-pressed="true"] svg {
+  fill: #ff4d58;
+  stroke: #ff4d58;
+}
+
+.jump {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  font-size: 2.25rem;
+  font-weight: 500;
+}
+
+.card.is-current .jump,
+.card:not(.is-current) > :is(.bars, .who, .tap, .words, .like) {
+  display: none;
+}
+
+/* Everything steps aside while a finger holds the story still */
+.card > :is(.bars, .who, .words, .like) {
+  transition: opacity 0.2s;
+}
+
+.is-held .card > :is(.bars, .who, .words, .like) {
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .deck {
+    --wide: min(calc(100vw - 24px), calc(var(--h) * 9 / 16));
+  }
+
+  .card {
+    translate: calc(var(--from, 0) * 104% + var(--drag, 0px)) 0;
+    scale: 1;
+  }
+}

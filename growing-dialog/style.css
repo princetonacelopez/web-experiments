@@ -1,0 +1,205 @@
+.wrap {
+  --w: 860px;
+  display: grid;
+  align-content: center;
+}
+
+.trip {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.cover {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.cover img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.facts h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.facts dl {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 32px;
+}
+
+.facts dl div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+}
+
+.facts dt {
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill,
+.round {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 24px;
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+  background: #e5484d;
+}
+
+.round svg {
+  width: 22px;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.pill--red {
+  color: light-dark(#b3261e, #ff9a92);
+}
+
+:is(.pill, .round):focus-visible {
+  border-radius: 24px;
+}
+
+.is-away {
+  visibility: hidden;
+}
+
+#said {
+  min-height: 1.6em;
+  margin-top: 20px;
+  color: var(--ink-soft);
+}
+
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: var(--backdrop);
+  opacity: var(--shown, 1);
+}
+
+dialog form {
+  display: grid;
+  gap: 8px;
+}
+
+dialog h2 {
+  margin: 0 0 8px;
+}
+
+dialog :is(input:not([type="radio"])) {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+fieldset {
+  display: grid;
+  gap: 4px;
+  margin: 0 -12px;
+  padding: 0;
+  border: 0;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+fieldset label:has(:checked) {
+  background: var(--fill);
+}
+
+fieldset input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+fieldset small {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.ends {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.is-red .button--main {
+  background: #b3261e;
+  color: #fff;
+}
+
+.is-photo {
+  width: min(calc((100dvh - 48px) * 0.5625), calc(100vw - 32px));
+  padding: 0;
+  overflow: hidden;
+}
+
+.is-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.is-photo .button {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: rgb(10 10 10 / 0.72);
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .trip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .cover img {
+    height: 260px;
+  }
+}
