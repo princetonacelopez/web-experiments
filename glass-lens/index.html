@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Glass lens | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Move a glass lens over a tide table set in tiny type. The edges bend the page like real glass.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Glass lens</h1>
+        <p>Move a glass lens over a tide table set in tiny type. The edges bend the page like real glass.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/glass-lens">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>The lens follows the pointer</dd>
+          <dt>Wheel</dt>
+          <dd>Over the table, zooms in or out</dd>
+          <dt>Touch</dt>
+          <dd>Drag the lens</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the lens. Arrow keys move it, Plus and Minus zoom.</dd>
+          <dt>Screen reader</dt>
+          <dd>The table is a real table and reads normally, without the lens</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="desk">
+        <div class="sheet" id="sheet">
+          <div class="page" id="page"></div>
+          <div class="lens" id="lens" tabindex="0" role="group" aria-label="Magnifier. Arrow keys move it, Plus and Minus zoom.">
+            <div class="glass" id="glass" aria-hidden="true" inert></div>
+          </div>
+        </div>
+        <div class="zoom">
+          <label for="zoom">Zoom</label>
+          <input type="range" id="zoom" min="1.5" max="4" step="0.1" value="2.4">
+          <output id="zoom-value" for="zoom"></output>
+        </div>
+      </div>
+      <svg width="0" height="0" aria-hidden="true">
+        <filter id="bend" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+          <feImage id="map" x="0" y="0" width="220" height="220" preserveAspectRatio="none" result="map" />
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="52" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+    </main>
+  </body>
+</html>

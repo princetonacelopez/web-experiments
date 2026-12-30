@@ -50,13 +50,37 @@ function update() {
 
 list.addEventListener("scroll", update, { passive: true });
 list.addEventListener("keydown", (event) => {
-  const move = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-  const next = slots[current + move];
-  if (!next) return;
+  const target = {
+    ArrowLeft: current - 1,
+    ArrowRight: current + 1,
+    Home: 0,
+    End: slots.length - 1,
+  }[event.key];
+  if (!slots[target]) return;
   event.preventDefault();
-  next.firstChild.focus({ preventScroll: true });
-  goTo(current + move);
+  slots[target].firstChild.focus({ preventScroll: true });
+  goTo(target);
 });
+
+// A mouse wheel only turns one way, so use it to step along the row. Sideways
+// trackpad scrolling stays native, and so does the wheel if the page scrolls.
+let wheelSum = 0;
+let wheelLock = 0;
+list.addEventListener("wheel", (event) => {
+  const page = document.documentElement;
+  if (
+    event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+    page.scrollHeight > page.clientHeight + 1
+  ) return;
+  event.preventDefault();
+  if (event.timeStamp < wheelLock) return;
+  wheelSum += event.deltaY;
+  if (Math.abs(wheelSum) < 40) return;
+  const target = current + Math.sign(wheelSum);
+  wheelSum = 0;
+  wheelLock = event.timeStamp + 180;
+  if (slots[target]) goTo(target);
+}, { passive: false });
 
 goTo(Math.floor(slots.length / 2), "instant");
 update();

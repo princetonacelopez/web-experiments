@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focus timer | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Set a time and float the timer over your other windows while you work.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Focus timer</h1>
+        <p>Set a time and float the timer over your other windows while you work.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/focus-timer">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag round the dial, or use the buttons</dd>
+          <dt>Wheel</dt>
+          <dd>Over the dial, changes the time by a minute</dd>
+          <dt>Touch</dt>
+          <dd>Drag round the dial, or tap the buttons</dd>
+          <dt>Keyboard</dt>
+          <dd>On the dial, arrow keys change a minute, Page Up and Page Down change five. Space starts and pauses.</dd>
+          <dt>Screen reader</dt>
+          <dd>The dial is a slider in minutes. Start, pause and finish are announced.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="place" id="place">
+        <div class="timer" id="timer">
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Minutes" aria-valuemin="1" aria-valuemax="60">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring" cx="100" cy="100" r="88" />
+              <circle class="left" id="left" cx="100" cy="100" r="88" pathLength="60" transform="rotate(-90 100 100)" />
+              <circle class="knob" id="knob" cx="100" cy="12" r="9" />
+            </svg>
+            <span class="clock" id="clock"></span>
+          </div>
+          <div class="buttons">
+            <button type="button" class="button" id="less" aria-label="−1 minute">−1</button>
+            <button type="button" class="button button--main" id="start">Start</button>
+            <button type="button" class="button" id="more" aria-label="+1 minute">+1</button>
+          </div>
+          <button type="button" class="button" id="reset" hidden>Reset</button>
+        </div>
+        <p class="away" id="away" hidden>The timer is in its own window.</p>
+      </div>
+      <div class="float">
+        <button type="button" class="button" id="float">Float over other windows</button>
+        <p id="float-note" hidden>This browser can’t float a page. The time left shows in the tab title instead.</p>
+      </div>
+      <p class="sr-only" role="status" id="status"></p>
+    </main>
+  </body>
+</html>

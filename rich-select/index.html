@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rich select | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Each walk shows its climb inside the menu. It is a real select element, styled with CSS, so forms and keyboards work as usual.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Rich select</h1>
+        <p>Each walk shows its climb inside the menu. It is a real select element, styled with CSS, so forms and keyboards work as usual.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/rich-select">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click to open, click a walk</dd>
+          <dt>Wheel</dt>
+          <dd>Scrolls the menu</dd>
+          <dt>Touch</dt>
+          <dd>Tap to open, tap a walk</dd>
+          <dt>Keyboard</dt>
+          <dd>Space opens it. Up and Down move, typing a name jumps to it, Escape closes.</dd>
+          <dt>Screen reader</dt>
+          <dd>A labelled select. Each option reads as a full sentence.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="walk">
+        <label for="walk">Walk</label>
+        <select id="walk" name="walk"></select>
+        <figure>
+          <svg id="chart" viewBox="0 0 640 240" role="img" aria-labelledby="chart-label"></svg>
+          <figcaption class="sr-only" id="chart-label"></figcaption>
+        </figure>
+        <dl class="facts" id="facts" aria-live="polite"></dl>
+      </div>
+    </main>
+  </body>
+</html>

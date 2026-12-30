@@ -60,6 +60,14 @@ const buttons = places.map((place, i) => {
   return button;
 });
 $("places").append(...buttons);
+$("places").addEventListener("keydown", (event) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const next = (buttons.indexOf(document.activeElement) + step + count) % count;
+  buttons[next].focus();
+  show(next);
+});
 
 function label(i) {
   $("title").textContent = places[i].title;

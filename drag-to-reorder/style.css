@@ -1,0 +1,151 @@
+.set {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 64px;
+}
+
+.set-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.set-head p {
+  color: var(--ink-soft);
+}
+
+.songs {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.song {
+  display: grid;
+  grid-template-columns: 44px 4rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--r-tile);
+  background: light-dark(#ffffff, #1b1b1b);
+  scroll-margin: 16px;
+}
+
+.song:has(.handle:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.handle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  border-radius: var(--r-input);
+  color: var(--ink-muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:focus-visible {
+  outline: none;
+  background: var(--fill-strong);
+  color: var(--ink);
+}
+
+.time,
+.length {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.length {
+  text-align: right;
+}
+
+.title {
+  font-weight: 500;
+}
+
+.moves {
+  display: flex;
+}
+
+.moves button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  border-radius: var(--r-input);
+}
+
+.moves button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .handle:hover,
+  .moves button:not([aria-disabled="true"]):hover {
+    background: var(--fill-strong);
+    color: var(--ink);
+  }
+}
+
+.song.is-lifted {
+  position: relative;
+  z-index: 2;
+  scale: 1.02;
+  box-shadow: 0 12px 28px light-dark(rgb(20 7 0 / 0.18), rgb(0 0 0 / 0.6));
+  pointer-events: none;
+}
+
+.is-dragging,
+.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Neighbours step aside to show where the song will land */
+.is-dragging .song:not(.is-lifted) {
+  transition: translate 0.2s var(--ease);
+}
+
+@media (max-width: 40rem) {
+  .song {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+
+  .time {
+    grid-area: 2 / 2;
+  }
+
+  .title {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+
+  .handle {
+    grid-row: 1 / 3;
+  }
+
+  .moves {
+    grid-row: 1 / 3;
+    grid-column: 3;
+  }
+
+  .length {
+    display: none;
+  }
+
+  .song {
+    row-gap: 0;
+  }
+}

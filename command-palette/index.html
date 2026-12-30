@@ -23,8 +23,23 @@
       <nav aria-label="Experiment">
         <a href="../">All experiments</a>
         <a href="https://github.com/princetonacelopez/web-experiments/tree/main/command-palette">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
         <button type="button" data-theme-toggle>Switch theme</button>
       </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Point at a result to select it, click to run it. Click outside to close.</dd>
+          <dt>Wheel</dt>
+          <dd>Scrolls the results</dd>
+          <dt>Touch</dt>
+          <dd>Tap a result. Tap outside or Close to leave.</dd>
+          <dt>Keyboard</dt>
+          <dd>Ctrl K or ⌘K opens it. Up and Down move, Enter runs, Backspace goes back, Escape closes.</dd>
+          <dt>Screen reader</dt>
+          <dd>A combobox with a list of results</dd>
+        </dl>
+      </div>
     </header>
     <main class="stage desk">
       <div class="docs">

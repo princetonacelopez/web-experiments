@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spring editor | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Shape a spring, feel it by throwing the puck, then copy it as a CSS easing.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Spring editor</h1>
+        <p>Shape a spring, feel it by throwing the puck, then copy it as a CSS easing.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/spring-editor">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag and let go of the puck, or click the track. Drag the sliders.</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Enter or Space on the puck sends it across. Arrow keys adjust a slider.</dd>
+          <dt>Screen reader</dt>
+          <dd>Labelled sliders. Copying is announced.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="editor">
+        <div class="track" id="track">
+          <button type="button" class="puck" id="puck" aria-label="Send the puck across"></button>
+        </div>
+        <svg class="graph" id="graph" viewBox="0 0 600 240" role="img" aria-label="Position over time">
+          <line class="goal" x1="0" x2="600" y1="125" y2="125" />
+          <path class="curve" id="curve" />
+        </svg>
+        <div class="settings">
+          <div class="presets" role="group" aria-label="Presets" id="presets"></div>
+          <div id="sliders"></div>
+        </div>
+        <div class="output">
+          <div class="output-head">
+            <h2>CSS</h2>
+            <button type="button" class="button button--main" id="copy">Copy CSS</button>
+          </div>
+          <pre tabindex="0" aria-label="CSS easing"><code id="css"></code></pre>
+          <p class="sr-only" role="status" id="status"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Step sequencer | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Draw a drum pattern and play it. Every sound is made in the browser, with no audio files.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Step sequencer</h1>
+        <p>Draw a drum pattern and play it. Every sound is made in the browser, with no audio files.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/step-sequencer">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a step, or drag to paint several. Click a sound’s name to hear it.</dd>
+          <dt>Touch</dt>
+          <dd>Tap a step, or drag sideways to paint</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move around the grid, Enter or Space switches a step. P plays and stops.</dd>
+          <dt>Screen reader</dt>
+          <dd>A grid. Each step reads its sound, number and whether it is on.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="machine">
+        <div class="bar">
+          <button type="button" class="button button--main" id="play">Play</button>
+          <div class="tempo">
+            <label for="tempo">Tempo</label>
+            <input type="range" id="tempo" min="60" max="180" step="1" value="112">
+            <output id="tempo-value" for="tempo"></output>
+          </div>
+          <button type="button" class="button" id="clear">Clear</button>
+        </div>
+        <div class="grid" id="grid" role="grid" aria-label="Drum pattern"></div>
+      </div>
+    </main>
+  </body>
+</html>

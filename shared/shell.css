@@ -132,3 +132,104 @@ a {
   display: grid;
   min-width: 0;
 }
+
+/* What each kind of input does, opened from the header */
+.controls {
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-tile);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+}
+
+@supports (position-area: bottom span-left) {
+  .controls {
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-inline;
+    inset: auto;
+    margin: 8px 0;
+  }
+}
+
+.controls dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.controls dt {
+  font-weight: 500;
+}
+
+.controls dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Shared controls */
+[hidden] {
+  display: none !important;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-input);
+  background: var(--fill);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.button--main {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.button:active {
+  scale: 0.97;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .button:not(.button--main, :disabled):hover {
+    background: var(--fill-strong);
+  }
+
+  .button--main:not(:disabled):hover {
+    opacity: 0.86;
+  }
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.stage h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

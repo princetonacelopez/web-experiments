@@ -1,0 +1,115 @@
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 48px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 64px;
+}
+
+.track {
+  --puck: 72px;
+  grid-column: 1 / -1;
+  position: relative;
+  height: 120px;
+  overflow: clip;
+  border-radius: var(--r-media);
+  background: var(--fill);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.puck {
+  position: absolute;
+  top: calc(50% - var(--puck) / 2);
+  left: 28%; /* Leaves room to overshoot on both sides */
+  width: var(--puck);
+  height: var(--puck);
+  border-radius: 50%;
+  background: light-dark(#e4572e, #ff7a50);
+  cursor: grab;
+  touch-action: none;
+}
+
+.puck:active {
+  cursor: grabbing;
+}
+
+.puck:focus-visible {
+  border-radius: 50%;
+  outline: 3px solid var(--ink);
+}
+
+.graph {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.curve {
+  fill: none;
+  stroke: light-dark(#c8421c, #ff7a50);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.goal {
+  stroke: var(--rule-strong);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.presets [aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.setting input {
+  grid-column: 1 / -1;
+}
+
+.setting output {
+  font-variant-numeric: tabular-nums;
+}
+
+.output {
+  grid-column: 1 / -1;
+}
+
+.output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+pre {
+  margin: 8px 0 0;
+  padding: 16px;
+  overflow: auto;
+  border-radius: var(--r-input);
+  background: var(--fill);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 48rem) {
+  .track {
+    --puck: 56px;
+  }
+
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

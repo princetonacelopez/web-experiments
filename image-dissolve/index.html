@@ -23,8 +23,21 @@
       <nav aria-label="Experiment">
         <a href="../">All experiments</a>
         <a href="https://github.com/princetonacelopez/web-experiments/tree/main/image-dissolve">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
         <button type="button" data-theme-toggle>Switch theme</button>
       </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag across the picture, or click a place</dd>
+          <dt>Touch</dt>
+          <dd>Drag sideways. Up and down still scrolls the page.</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the places, then Left and Right</dd>
+          <dt>Screen reader</dt>
+          <dd>The picture is described, and its name is announced when it changes</dd>
+        </dl>
+      </div>
     </header>
     <main class="stage">
       <figure class="viewer">
@@ -34,7 +47,7 @@
           <canvas id="canvas" role="img"></canvas>
         </div>
         <figcaption>
-          <div class="place">
+          <div class="place" aria-live="polite">
             <h2 id="title"></h2>
             <p id="detail"></p>
           </div>

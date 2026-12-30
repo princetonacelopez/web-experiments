@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card to detail | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Pick a moon and its picture grows into the page. Each one has its own address, so Back and shared links work.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Card to detail</h1>
+        <p>Pick a moon and its picture grows into the page. Each one has its own address, so Back and shared links work.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/card-to-detail">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a moon. Back in the browser returns.</dd>
+          <dt>Touch</dt>
+          <dd>Tap a moon, or swipe the large picture for the next one</dd>
+          <dt>Keyboard</dt>
+          <dd>Enter opens. Left and Right change moon, Escape returns.</dd>
+          <dt>Screen reader</dt>
+          <dd>Focus moves to the moon’s name, then back to its card</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <section class="gallery" id="gallery" aria-label="Moons">
+        <ul class="cards" id="cards" role="list"></ul>
+      </section>
+      <article class="detail" id="detail" hidden>
+        <img id="photo" width="900" height="900" alt="" draggable="false">
+        <div class="about">
+          <a class="back" href="#">All moons</a>
+          <h2 id="name" tabindex="-1"></h2>
+          <p id="text"></p>
+          <dl id="facts"></dl>
+          <nav aria-label="Other moons">
+            <a class="button" id="previous"></a>
+            <a class="button" id="next"></a>
+          </nav>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

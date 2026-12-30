@@ -1,0 +1,132 @@
+.desk {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 64px;
+}
+
+.sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: var(--surface);
+}
+
+.page {
+  padding: 32px;
+  background: var(--surface);
+}
+
+.page h2 {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.page p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.5625rem;
+}
+
+.page table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 0.5625rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.page th {
+  font-weight: 600;
+}
+
+.page th,
+.page td {
+  padding: 1px 0;
+  text-align: right;
+}
+
+.page th:first-child {
+  text-align: left;
+}
+
+.page thead th {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.page .is-high {
+  font-weight: 600;
+  color: light-dark(#0f5c8c, #7cc4f0);
+}
+
+.lens {
+  --size: 220px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 1.5px light-dark(rgb(20 7 0 / 0.35), rgb(255 255 255 / 0.4)),
+    0 16px 32px light-dark(rgb(20 7 0 / 0.22), rgb(0 0 0 / 0.7));
+  cursor: none;
+  touch-action: none;
+  will-change: transform;
+}
+
+.lens:focus-visible {
+  border-radius: 50%;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.glass {
+  position: absolute;
+  inset: -30px; /* Room for the rim to look past its own edge */
+  overflow: hidden;
+  filter: url("#bend");
+}
+
+.glass .page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+@media (hover: hover) {
+  .sheet {
+    cursor: none;
+  }
+}
+
+.zoom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 280px) 3rem;
+  justify-content: start;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.zoom output {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 16px;
+  }
+
+  .page .wide {
+    display: none;
+  }
+
+  .lens {
+    --size: 180px;
+  }
+}

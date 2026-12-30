@@ -23,8 +23,23 @@
       <nav aria-label="Experiment">
         <a href="../">All experiments</a>
         <a href="https://github.com/princetonacelopez/web-experiments/tree/main/cover-flow">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
         <button type="button" data-theme-toggle>Switch theme</button>
       </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a sleeve to bring it to the middle</dd>
+          <dt>Wheel</dt>
+          <dd>Moves one sleeve at a time. A trackpad scrolls freely.</dd>
+          <dt>Touch</dt>
+          <dd>Swipe, or tap a sleeve</dd>
+          <dt>Keyboard</dt>
+          <dd>Left and Right move between sleeves, Home and End jump</dd>
+          <dt>Screen reader</dt>
+          <dd>A list of buttons named by title and artist</dd>
+        </dl>
+      </div>
     </header>
     <main class="stage">
       <div class="flow">

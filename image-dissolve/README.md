@@ -7,6 +7,16 @@ Drag across the picture, or pick a place below it.
 - Letting go past 40%, or with a flick, finishes the change. Otherwise it goes back.
 - Without WebGL, the pictures crossfade. With reduced motion, picking a place changes it at once.
 
+## Input
+
+| Input | What it does |
+| --- | --- |
+| Mouse | Drag across the picture, or click a place |
+| Touch | Drag sideways. Up and down still scrolls the page. |
+| Keyboard | Tab to the places, then Left and Right |
+| Screen reader | The picture is described, and its name is announced when it changes |
+
+
 ## Pictures
 
 From the NASA Image and Video Library, cropped. Credit: NASA Goddard Space Flight Center.

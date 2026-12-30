@@ -1,0 +1,143 @@
+.stage {
+  padding: 8px var(--gutter) 64px;
+}
+
+.stage > [hidden] {
+  display: none;
+}
+
+.gallery,
+.detail {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+}
+
+.card img,
+.detail img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-media);
+  background: #000000;
+}
+
+.card span {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.card:focus-visible {
+  border-radius: var(--r-media);
+  outline-offset: 4px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.detail img {
+  max-height: calc(100dvh - 180px);
+  object-fit: cover;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.back {
+  display: inline-block;
+  padding-block: 8px;
+  font-size: 0.875rem;
+}
+
+#name {
+  width: fit-content;
+  margin-top: 16px;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+#name:focus {
+  outline: none;
+}
+
+#text {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+#facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 24px;
+  margin: 24px 0;
+}
+
+#facts dt {
+  color: var(--ink-soft);
+}
+
+#facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.detail nav {
+  display: flex;
+  gap: 8px;
+}
+
+.detail nav a {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .card:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (max-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+::view-transition-group(photo) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(photo),
+::view-transition-new(photo) {
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}

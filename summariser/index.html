@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Summariser | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Paste a long message and get the main points. Nothing you paste leaves your device.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Summariser</h1>
+        <p>Paste a long message and get the main points. Nothing you paste leaves your device.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/summariser">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click Summarise</dd>
+          <dt>Touch</dt>
+          <dd>Tap Summarise</dd>
+          <dt>Keyboard</dt>
+          <dd>Ctrl Enter or ⌘Enter in the text field</dd>
+          <dt>Screen reader</dt>
+          <dd>The result is announced when it is complete</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <form class="desk" id="form">
+        <div class="side">
+          <label for="source">Text</label>
+          <textarea id="source" name="source" rows="16" required></textarea>
+          <div class="actions">
+            <button type="submit" class="button button--main" id="run">Summarise</button>
+            <p id="count"></p>
+          </div>
+        </div>
+        <section class="side" aria-labelledby="result-heading">
+          <h2 id="result-heading">Main points</h2>
+          <div class="result" id="result"></div>
+          <p class="how" id="how"></p>
+          <p class="sr-only" role="status" id="status"></p>
+        </section>
+      </form>
+    </main>
+  </body>
+</html>

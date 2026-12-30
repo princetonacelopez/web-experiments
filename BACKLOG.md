@@ -1,16 +1,5 @@
 # Backlog
 
-## Next nine
-- Select with rich options: customizable `select`
-- Stacked toasts: Popover, swipe to dismiss
-- Card to detail page: View Transitions
-- Spring editor: `linear()` easing
-- Drag to reorder: Pointer Events, FLIP
-- Glass lens: SVG displacement
-- Step sequencer: Web Audio
-- Floating focus timer: Document Picture-in-Picture
-- On-device summariser: built-in AI
-
 ## Components
 - Tooltip that flips at edges: anchor positioning
 - Nested menu with a safe hover area: Popover

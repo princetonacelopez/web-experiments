@@ -1,0 +1,128 @@
+.stage {
+  align-content: center;
+  justify-items: center;
+  gap: 32px;
+  padding: 8px var(--gutter) 64px;
+}
+
+.place {
+  display: grid;
+  place-items: center;
+  width: min(100%, 320px);
+  min-height: 400px;
+}
+
+.away {
+  color: var(--ink-soft);
+}
+
+.timer {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.dial {
+  position: relative;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.dial[aria-disabled="true"] {
+  cursor: default;
+}
+
+.dial:focus-visible {
+  border-radius: 50%;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.dial svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.dial circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ring {
+  stroke: var(--fill-strong);
+}
+
+.left {
+  stroke: light-dark(#1f7a5c, #5fd0a5);
+  stroke-linecap: round;
+}
+
+.dial .knob {
+  fill: var(--bg);
+  stroke: light-dark(#1f7a5c, #5fd0a5);
+  stroke-width: 5;
+  transform-origin: 100px 100px;
+}
+
+.dial[aria-disabled="true"] .knob {
+  opacity: 0;
+}
+
+.clock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+#start {
+  min-width: 96px;
+}
+
+.float {
+  max-width: 40ch;
+  text-align: center;
+}
+
+.float p {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+/* Inside the floating window */
+.is-floating {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 16px;
+}
+
+.is-floating .timer {
+  gap: 12px;
+}
+
+.is-floating .dial {
+  width: min(100%, 52vh, 280px);
+}
+
+.is-floating .clock {
+  font-size: min(3.5rem, 14vh);
+}

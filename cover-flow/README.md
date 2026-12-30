@@ -8,3 +8,13 @@ Scroll the row, select a sleeve, or use the left and right arrow keys.
 - With reduced motion, the sleeves sit flat, side by side.
 
 The records are fictional. The covers are SVG, in `sleeves.js`.
+
+## Input
+
+| Input | What it does |
+| --- | --- |
+| Mouse | Click a sleeve to bring it to the middle |
+| Wheel | Moves one sleeve at a time. A trackpad scrolls freely. |
+| Touch | Swipe, or tap a sleeve |
+| Keyboard | Left and Right move between sleeves, Home and End jump |
+| Screen reader | A list of buttons named by title and artist |

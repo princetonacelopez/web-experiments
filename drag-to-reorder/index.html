@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drag to reorder | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Put the songs in order for a gig. Start times update as they move.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Drag to reorder</h1>
+        <p>Put the songs in order for a gig. Start times update as they move.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/drag-to-reorder">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag a song by its handle, or use the arrow buttons</dd>
+          <dt>Wheel</dt>
+          <dd>Scrolls the page, also while dragging</dd>
+          <dt>Touch</dt>
+          <dd>Drag the handle, or tap the arrow buttons. The rest of the row scrolls.</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to a handle, then Up and Down. Home and End jump. Escape cancels a drag.</dd>
+          <dt>Screen reader</dt>
+          <dd>Labelled move buttons. The new place is announced.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="set">
+        <div class="set-head">
+          <h2 id="set-heading">Running order</h2>
+          <p id="total"></p>
+        </div>
+        <ol class="songs" id="songs" role="list" aria-labelledby="set-heading"></ol>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

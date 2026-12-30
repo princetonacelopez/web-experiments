@@ -1,0 +1,123 @@
+.machine {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 64px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-bottom: 32px;
+}
+
+#play {
+  min-width: 80px;
+}
+
+.tempo {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(80px, 260px) 4.5rem;
+  justify-content: start;
+  align-items: center;
+  gap: 16px;
+}
+
+.tempo output {
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.sound {
+  justify-content: flex-start;
+  width: 100%;
+  padding-inline: 12px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 6px;
+  touch-action: pan-y;
+}
+
+.step {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--fill);
+}
+
+/* Every other beat is darker, so four-step groups are easy to find */
+.step.is-odd {
+  background: var(--fill-strong);
+}
+
+.step[aria-pressed="true"] {
+  background: var(--color);
+}
+
+.step.is-now {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.step:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .step[aria-pressed="false"]:hover {
+    background: var(--rule-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  .step {
+    border: 1px solid ButtonText;
+  }
+
+  .step[aria-pressed="true"] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .grid {
+    gap: 20px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .sound {
+    width: fit-content;
+  }
+
+  .steps {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .step {
+    height: 40px;
+  }
+}
