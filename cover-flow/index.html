@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cover flow | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Scroll the sleeves, or pick one. Each turns to face you as it reaches the middle, driven by scroll position in CSS.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Cover flow</h1>
+        <p>Scroll the sleeves, or pick one. Each turns to face you as it reaches the middle, driven by scroll position in CSS.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/cover-flow">View code</a>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+    </header>
+    <main class="stage">
+      <div class="flow">
+        <ul class="sleeves" id="sleeves" aria-label="Records"></ul>
+        <div class="now">
+          <h2 id="title"></h2>
+          <p id="artist"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

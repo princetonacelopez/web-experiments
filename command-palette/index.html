@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Command palette | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Type a few letters of an action to find it, such as sth for Switch theme. Built on the native dialog element with a small fuzzy matcher.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Command palette</h1>
+        <p>Type a few letters of an action to find it, such as sth for Switch theme. Built on the native dialog element with a small fuzzy matcher.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/command-palette">View code</a>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+    </header>
+    <main class="stage desk">
+      <div class="docs">
+        <div class="docs-head">
+          <h2>Documents</h2>
+          <button type="button" class="open-palette" id="open">
+            Find an action <kbd id="hint">Ctrl K</kbd>
+          </button>
+        </div>
+        <ul class="doc-list" id="docs"></ul>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+
+    <dialog class="palette" id="palette" closedby="any" aria-label="Find an action">
+      <div class="palette-field">
+        <span class="palette-step" id="step" hidden></span>
+        <input
+          id="query"
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="results"
+          aria-autocomplete="list"
+          aria-label="Action or document"
+          placeholder="Action or document"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          autofocus
+        >
+        <button type="button" class="palette-close" id="close">Close</button>
+      </div>
+      <div class="palette-results" id="results" role="listbox" aria-label="Results"></div>
+      <p class="palette-empty" id="empty" hidden></p>
+    </dialog>
+  </body>
+</html>

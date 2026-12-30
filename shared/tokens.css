@@ -1,0 +1,29 @@
+/* Copied from the portfolio so every experiment reads as one set. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f5f2, #0a0a0a);
+  --surface: light-dark(#ffffff, #161616);
+  --fill: light-dark(#1407000d, #ffffff0f);
+  --fill-strong: light-dark(#14070014, #ffffff1c);
+  --ink: light-dark(#140700, #ffffff);
+  --ink-soft: light-dark(#5e5855, #d0d0c8);
+  --ink-muted: light-dark(#595552, #a8a8a3);
+  --rule: light-dark(#1407001a, #ffffff1f);
+  --rule-strong: light-dark(#14070047, #ffffff47);
+  --backdrop: light-dark(#14070066, rgb(0 0 0 / 0.65));
+  --shadow: 0 16px 40px light-dark(rgb(20 7 0 / 0.16), rgb(0 0 0 / 0.58));
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --r-media: 16px;
+  --r-tile: 12px;
+  --r-input: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

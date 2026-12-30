@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image dissolve | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Drag across the picture to break it up into the next one, or pick a place below. Drawn with a WebGL shader.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Image dissolve</h1>
+        <p>Drag across the picture to break it up into the next one, or pick a place below. Drawn with a WebGL shader.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/image-dissolve">View code</a>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+    </header>
+    <main class="stage">
+      <figure class="viewer">
+        <div class="frame" id="frame">
+          <img src="./images/lena-delta.webp" width="1600" height="1067" alt="" id="under">
+          <img src="./images/erg-chech.webp" width="1600" height="1067" alt="" id="over">
+          <canvas id="canvas" role="img"></canvas>
+        </div>
+        <figcaption>
+          <div class="place">
+            <h2 id="title"></h2>
+            <p id="detail"></p>
+          </div>
+          <div class="places" id="places" role="group" aria-label="Places"></div>
+        </figcaption>
+      </figure>
+    </main>
+  </body>
+</html>

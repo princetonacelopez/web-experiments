@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Small interface experiments made with HTML, CSS, JavaScript and web APIs. No frameworks.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="./shared/shell.css">
+    <style>
+      .list { padding: 8px var(--gutter) 64px; }
+      .list a {
+        display: grid;
+        grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+        gap: 4px 32px;
+        padding: 16px 12px;
+        margin-inline: -12px;
+        border-radius: var(--r-input);
+        text-decoration: none;
+      }
+      .list strong { font-weight: 500; }
+      .list span { color: var(--ink-soft); }
+      @media (hover: hover) { .list a:hover { background: var(--fill); } }
+      @media (max-width: 40rem) { .list a { grid-template-columns: 1fr; } }
+    </style>
+    <script src="./shared/shell.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Web experiments</h1>
+        <p>Small interface experiments made with HTML, CSS, JavaScript and web APIs. No frameworks.</p>
+      </div>
+      <nav aria-label="Site">
+        <a href="https://portfolio.princetonacelopez.deno.net">Portfolio</a>
+        <a href="https://github.com/princetonacelopez/web-experiments">View code</a>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+    </header>
+    <main>
+      <ul class="list">
+        <li><a href="./command-palette/"><strong>Command palette</strong><span>Find an action by typing a few letters. Native dialog, fuzzy matching.</span></a></li>
+        <li><a href="./cover-flow/"><strong>Cover flow</strong><span>Record sleeves that turn as you scroll. Scroll-driven animations.</span></a></li>
+        <li><a href="./image-dissolve/"><strong>Image dissolve</strong><span>One picture breaks up into the next. WebGL shader.</span></a></li>
+      </ul>
+    </main>
+  </body>
+</html>

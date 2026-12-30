@@ -1,0 +1,85 @@
+.stage {
+  padding: 0 var(--gutter) 40px;
+}
+
+.viewer {
+  width: 100%;
+  max-width: min(1100px, calc((100dvh - 260px) * 1.5));
+  min-width: min(100%, 320px);
+  margin: 0 auto;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: var(--fill);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.frame > [hidden] {
+  display: none;
+}
+
+.frame > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 16px;
+}
+
+.place h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.place p {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.places {
+  display: flex;
+  gap: 8px;
+}
+
+.places button {
+  width: 72px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--r-input);
+}
+
+.places button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.places button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: var(--r-input);
+}
+
+.places img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
