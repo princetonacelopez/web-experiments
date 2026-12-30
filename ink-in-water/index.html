@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ink in water | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Stir a tank of water and ink follows your hand. The swirls are worked out live, not filmed.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Ink in water</h1>
+        <p>Stir a tank of water and ink follows your hand. The swirls are worked out live, not filmed.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/ink-in-water">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move to stir. Hold the button for more ink.</dd>
+          <dt>Touch</dt>
+          <dd>Stir with one or more fingers</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the tank. Arrow keys move the brush, Space drops ink.</dd>
+          <dt>Screen reader</dt>
+          <dd>The ink colours and Clean are ordinary controls</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 960px">
+        <div class="tank">
+          <canvas id="canvas" tabindex="0" role="application" aria-label="Tank of water. Arrow keys move the brush, Space drops ink."></canvas>
+          <span class="brush" id="brush" hidden></span>
+          <p id="none" hidden>This experiment needs WebGL 2, which this browser or graphics card doesn’t offer.</p>
+        </div>
+        <div class="bar" id="bar">
+          <fieldset class="inks" id="inks"><legend class="sr-only">Ink</legend><label style="--ink-color: #1d4fa3"><input type="radio" name="ink" value="blue" aria-label="Blue" checked></label><label style="--ink-color: #c23a2b"><input type="radio" name="ink" value="red" aria-label="Red"></label><label style="--ink-color: #2b7a55"><input type="radio" name="ink" value="green" aria-label="Green"></label><label style="--ink-color: #23201e"><input type="radio" name="ink" value="black" aria-label="Black"></label></fieldset>
+          <button type="button" class="button" id="clear">Clean the water</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

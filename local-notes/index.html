@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local notes | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A small text editor that opens and saves real files on your computer.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Local notes</h1>
+        <p>A small text editor that opens and saves real files on your computer.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/local-notes">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Use the buttons, or drop a text file on the page</dd>
+          <dt>Touch</dt>
+          <dd>Use the buttons</dd>
+          <dt>Keyboard</dt>
+          <dd>Ctrl or Command with S saves, with Shift and S saves as, and with O opens</dd>
+          <dt>Screen reader</dt>
+          <dd>An ordinary text field. Saving is announced.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" id="notes">
+        <div class="top">
+          <h2><span id="name"></span><span class="changed" id="changed" hidden>Not saved</span></h2>
+          <button type="button" class="button" id="new">New</button>
+          <button type="button" class="button" id="open">Open</button>
+          <button type="button" class="button" id="save-as">Save as</button>
+          <button type="button" class="button button--main" id="save">Save</button>
+          <input type="file" id="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+        </div>
+        <div class="leave" id="leave" role="group" aria-label="Unsaved changes" hidden>
+          <p>Your changes are not saved.</p>
+          <button type="button" class="button" id="keep">Keep editing</button>
+          <button type="button" class="button" id="drop">Discard changes</button>
+        </div>
+        <textarea id="text" aria-label="Note" spellcheck="false"></textarea>
+        <div class="foot"><span id="count"></span><span id="how"></span></div>
+        <p class="foot" id="message" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

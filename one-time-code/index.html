@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>One-time code | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Six boxes that behave like one field, so paste, autofill and Backspace just work.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>One-time code</h1>
+        <p>Six boxes that behave like one field, so paste, autofill and Backspace just work.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/one-time-code">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click anywhere in the boxes</dd>
+          <dt>Touch</dt>
+          <dd>Opens the number keyboard, with the code from a text message when the phone offers it</dd>
+          <dt>Keyboard</dt>
+          <dd>Type or paste the code. It is checked at the sixth digit.</dd>
+          <dt>Screen reader</dt>
+          <dd>One text field, not six</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <p class="message">Your code is <strong id="sent"></strong>. It is only for this demo.</p>
+        <button type="button" class="button" id="again">Send a new code</button>
+        <form id="form" novalidate>
+          <label for="code">Confirm your phone number</label>
+          <p class="hint" id="hint">Enter the 6 digits from the message above.</p>
+          <div class="code" id="field">
+            <span class="box" aria-hidden="true"></span><span class="box" aria-hidden="true"></span><span class="box" aria-hidden="true"></span><span class="box" aria-hidden="true"></span><span class="box" aria-hidden="true"></span><span class="box" aria-hidden="true"></span>
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="hint result" required>
+          </div>
+          <p class="result" id="result" role="status"></p>
+          <button type="submit" class="button button--main">Check code</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

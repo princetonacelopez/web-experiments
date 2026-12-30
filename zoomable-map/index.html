@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zoomable map | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A city railway you can pan and zoom. Get closer and smaller stations get their names.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Zoomable map</h1>
+        <p>A city railway you can pan and zoom. Get closer and smaller stations get their names.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/zoomable-map">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag to move, double-click to zoom in</dd>
+          <dt>Wheel</dt>
+          <dd>Zooms at the pointer. On a trackpad, two fingers move and a pinch zooms.</dd>
+          <dt>Touch</dt>
+          <dd>Drag with one finger, pinch with two</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the map. Arrow keys move it, Plus and Minus zoom, 0 shows everything.</dd>
+          <dt>Screen reader</dt>
+          <dd>Choose a station from the list to hear its lines and what is nearby</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 1040px">
+        <div class="go">
+          <label for="station">Go to</label>
+          <select id="station"><option value="">Whole map</option></select>
+        </div>
+        <div class="view" id="view" tabindex="0" role="application" aria-label="Railway map. Arrow keys move it, Plus and Minus zoom.">
+          <svg aria-hidden="true"><g id="world"></g></svg>
+          <div class="buttons">
+            <button type="button" class="button" id="in" aria-label="Zoom in">+</button>
+            <button type="button" class="button" id="out" aria-label="Zoom out">−</button>
+            <button type="button" class="button" id="all" aria-label="Show all">All</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

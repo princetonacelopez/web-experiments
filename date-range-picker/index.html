@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Date range picker | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Pick the nights for a cabin stay. Booked nights can’t be crossed, and the price adds up as you go.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Date range picker</h1>
+        <p>Pick the nights for a cabin stay. Booked nights can’t be crossed, and the price adds up as you go.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/date-range-picker">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click the first day, then the last. Or drag across the days.</dd>
+          <dt>Touch</dt>
+          <dd>Tap two days, or drag sideways</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move by day and week, Page Up and Page Down by month, Enter picks, Escape clears</dd>
+          <dt>Screen reader</dt>
+          <dd>A date grid. Each day reads its date, price and whether it is booked.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 760px">
+        <div class="booking">
+          <div class="months" id="months"></div>
+          <div class="sum">
+            <dl>
+              <div><dt>Arrive</dt><dd id="arrive"></dd></div>
+              <div><dt>Leave</dt><dd id="leave"></dd></div>
+              <div><dt>Total</dt><dd id="total"></dd></div>
+            </dl>
+            <button type="button" class="button" id="clear">Clear dates</button>
+          </div>
+          <p class="sr-only" role="status" id="status"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

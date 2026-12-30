@@ -1,0 +1,124 @@
+.carousel {
+  min-width: 0;
+  width: 100%;
+  padding-bottom: 48px;
+}
+
+.track {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 8px max(var(--gutter), calc(50vw - 400px)) 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scroll-target-group: auto;
+}
+
+.track:focus-visible {
+  outline-offset: -3px;
+}
+
+.slide {
+  flex: 0 0 min(800px, 100%);
+  scroll-snap-align: center;
+  scroll-margin-top: 200px;
+}
+
+.slide figure {
+  margin: 0;
+}
+
+.slide img {
+  width: 100%;
+  height: min(56dvh, 500px);
+  object-fit: cover;
+  border-radius: var(--r-media);
+}
+
+.slide figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.slide small {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.marks {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px var(--gutter);
+  scroll-target-group: auto;
+}
+
+.marks a {
+  flex: 0 1 64px;
+  min-width: 0;
+  border-radius: var(--r-input);
+}
+
+.marks img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--r-input);
+  opacity: 0.5;
+}
+
+.marks a:is(:hover, :focus-visible) img {
+  opacity: 1;
+}
+
+/* The link whose slide is showing */
+.marks a:target-current {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.marks a:target-current img {
+  opacity: 1;
+}
+
+@supports not selector(:target-current) {
+  .marks img {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view(inline)) {
+    .slide figure {
+      animation: pass linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes pass {
+  0% {
+    scale: 0.86;
+    opacity: 0.35;
+  }
+
+  42%,
+  58% {
+    scale: 1;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 0.86;
+    opacity: 0.35;
+  }
+}

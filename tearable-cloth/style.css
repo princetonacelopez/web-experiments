@@ -1,0 +1,75 @@
+.room {
+  position: relative;
+  height: min(66dvh, 600px);
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: light-dark(#dfe7e6, #171c1c);
+}
+
+.room canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.room[data-tool="cut"] canvas {
+  cursor: crosshair;
+}
+
+.room canvas:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-media);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tools {
+  display: flex;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+}
+
+.tools label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 88px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tools input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.tools label:has(:checked) {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.tools label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.bar > div {
+  display: flex;
+  gap: 8px;
+}

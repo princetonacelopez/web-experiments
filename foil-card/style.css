@@ -1,0 +1,175 @@
+.wrap {
+  --w: 520px;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 24px;
+}
+
+.scene {
+  perspective: 1100px;
+  padding: 16px 32px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card {
+  --x: 0.5;
+  --y: 0.5;
+  --on: 0;
+  position: relative;
+  width: min(290px, 74vw);
+  aspect-ratio: 5 / 7;
+  border-radius: 18px;
+  transform: rotateX(calc((0.5 - var(--y)) * 26deg)) rotateY(calc((var(--x) - 0.5) * 30deg + var(--turn, 0deg)));
+  transform-style: preserve-3d;
+  cursor: grab;
+}
+
+.card:focus-visible {
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #11161b;
+  color: #ffffff;
+  backface-visibility: hidden;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  isolation: isolate;
+  grid-template-rows: auto 1fr auto;
+  padding: 14px;
+}
+
+.face header,
+.face footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.face header strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.art {
+  position: relative;
+  margin: 10px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000000;
+}
+
+.art img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  max-width: none;
+  object-fit: cover;
+  transform: translate(calc((0.5 - var(--x)) * 14px), calc((0.5 - var(--y)) * 14px));
+}
+
+.face footer {
+  font-size: 0.875rem;
+}
+
+/* The foil. Thin bands of colour that slide across as the card turns, broken up
+   by a fine pattern, and only as bright as the picture below allows. */
+.foil,
+.shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.foil {
+  background-image:
+    var(--pattern),
+    repeating-linear-gradient(
+      115deg,
+      #ff6f61 0%,
+      #ffd166 6%,
+      #7bd88f 12%,
+      #5cc8ff 18%,
+      #a78bfa 24%,
+      #ff6f61 30%
+    );
+  background-position: 0 0, calc(var(--x) * 180%) calc(var(--y) * 140%);
+  background-size: var(--pattern-size, 12px 12px), 220% 220%;
+  background-blend-mode: multiply;
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.16 + var(--on) * 0.5);
+  filter: brightness(0.62) contrast(1.5);
+}
+
+[data-foil="lines"] {
+  --pattern: repeating-linear-gradient(0deg, #ffffff 0 2px, #6b6b6b 2px 4px);
+  --pattern-size: 100% 100%;
+}
+
+[data-foil="dots"] {
+  --pattern: radial-gradient(circle at center, #ffffff 0 34%, #4a4a4a 38%);
+  --pattern-size: 10px 10px;
+}
+
+[data-foil="checks"] {
+  --pattern: conic-gradient(#ffffff 25%, #555555 0 50%, #dddddd 0 75%, #3a3a3a 0);
+  --pattern-size: 26px 26px;
+}
+
+.shine {
+  background: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%);
+  mix-blend-mode: soft-light;
+  opacity: var(--on);
+}
+
+.back {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: 24px;
+  transform: rotateY(180deg);
+}
+
+.back h2 {
+  font-size: 1.5rem;
+}
+
+.back dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.back dt {
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.875rem;
+}
+
+.back dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

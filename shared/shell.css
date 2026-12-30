@@ -233,3 +233,12 @@ input[type="range"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Centred column. Set --w for another width. */
+.wrap {
+  min-width: 0;
+  width: 100%;
+  max-width: calc(var(--w, 680px) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 8px var(--gutter) 64px;
+}

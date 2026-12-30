@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Magnifying dock | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Run along the dock and the icons swell under the pointer. Pick one to open it.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Magnifying dock</h1>
+        <p>Run along the dock and the icons swell under the pointer. Pick one to open it.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/magnifying-dock">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move along the dock, click to open or close</dd>
+          <dt>Touch</dt>
+          <dd>Slide along the dock and let go on an icon. Slide up and away to cancel.</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the dock, then Left and Right. Enter opens.</dd>
+          <dt>Screen reader</dt>
+          <dd>A toolbar of toggle buttons. What opens is announced.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 860px">
+        <div class="desk">
+          <section class="window" id="window" aria-labelledby="name" hidden>
+            <div class="window-head">
+              <h2 id="name"></h2>
+              <button type="button" class="button" id="close">Close</button>
+            </div>
+            <p id="text"></p>
+          </section>
+          <div class="dock" id="dock" role="toolbar" aria-label="Dock"></div>
+        </div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

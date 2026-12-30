@@ -1,0 +1,116 @@
+.tools {
+  display: grid;
+  grid-template-columns: auto minmax(0, 260px);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.wall {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Where the browser can pack a masonry grid by itself, let it */
+@supports (display: grid-lanes) {
+  .wall {
+    display: grid-lanes;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size, 240px)), 1fr));
+    gap: 12px;
+  }
+}
+
+.wall button {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--r-tile);
+}
+
+.wall button:focus-visible {
+  border-radius: var(--r-tile);
+}
+
+.wall img {
+  width: 100%;
+  height: auto;
+  background: var(--fill-strong);
+}
+
+.wall .name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 36px 14px 10px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .wall .name {
+    opacity: 0;
+  }
+
+  .wall button:is(:hover, :focus-visible) .name {
+    opacity: 1;
+  }
+
+  .wall img {
+    transition: scale 0.5s var(--ease);
+  }
+
+  .wall button:hover img {
+    scale: 1.04;
+  }
+}
+
+dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 16px var(--gutter);
+  border: 0;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+dialog .button {
+  background: rgb(255 255 255 / 0.14);
+}
+
+dialog header,
+dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+dialog footer div {
+  display: flex;
+  gap: 8px;
+}
+
+dialog h2 {
+  font-size: 1.125rem;
+}
+
+#large {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}

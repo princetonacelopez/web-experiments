@@ -4,22 +4,85 @@ Small interface experiments made with HTML, CSS, JavaScript and web APIs. No fra
 
 Live: https://princetonacelopez.github.io/web-experiments/
 
+### Components
+
 | Experiment | Built with |
 | --- | --- |
 | [Command palette](./command-palette) | `dialog`, fuzzy matching |
-| [Cover flow](./cover-flow) | Scroll-driven animations |
-| [Image dissolve](./image-dissolve) | WebGL |
 | [Rich select](./rich-select) | Customizable `select` |
 | [Stacked toasts](./stacked-toasts) | Popover, Pointer Events |
+| [Drag to reorder](./drag-to-reorder) | Pointer Events, `moveBefore()` |
+| [Flipping tooltip](./flipping-tooltip) | Anchor positioning |
+| [Nested menu](./nested-menu) | Popover, safe triangle |
+| [Travelling tabs](./travelling-tabs) | Anchor positioning |
+| [Smooth accordion](./smooth-accordion) | `details`, `interpolate-size` |
+| [Date range picker](./date-range-picker) | `Temporal` |
+| [One-time code](./one-time-code) | One `input` |
+| [Bottom sheet](./bottom-sheet) | Scroll snap |
+
+### Motion
+
+| Experiment | Built with |
+| --- | --- |
 | [Card to detail](./card-to-detail) | View Transitions |
 | [Spring editor](./spring-editor) | `linear()` easing, Web Animations |
-| [Drag to reorder](./drag-to-reorder) | Pointer Events, `moveBefore()` |
+| [Magnifying dock](./magnifying-dock) | Pointer Events |
+| [Rolling counter](./rolling-counter) | CSS transitions |
+| [Lamp switch](./lamp-switch) | View Transitions |
+| [Hold to delete](./hold-to-delete) | `clip-path`, Web Animations |
+| [Morphing icons](./morphing-icons) | SVG, spring physics |
+| [Card stack](./card-stack) | Pointer Events, Web Animations |
+| [Progress button](./progress-button) | CSS `clip-path` |
+
+### Scroll and layout
+
+| Experiment | Built with |
+| --- | --- |
+| [Cover flow](./cover-flow) | Scroll-driven animations |
+| [Exploded view](./exploded-view) | `view()` timelines |
+| [Shrinking header](./shrinking-header) | `scroll()` timelines |
+| [No-script carousel](./no-script-carousel) | Scroll snap, `:target-current` |
+| [Adaptive card](./adaptive-card) | Container queries |
+| [Resizable bento](./resizable-bento) | CSS grid, Web Animations |
+| [Pinned columns](./pinned-columns) | `position: sticky` |
+| [Long list](./long-list) | Virtual scrolling |
+| [Masonry wall](./masonry-wall) | `grid-lanes` with a fallback |
+| [Zoomable map](./zoomable-map) | SVG, Pointer Events |
+
+### Graphics
+
+| Experiment | Built with |
+| --- | --- |
+| [Image dissolve](./image-dissolve) | WebGL |
 | [Glass lens](./glass-lens) | SVG displacement filter |
+| [Ink in water](./ink-in-water) | WebGL 2 |
+| [Particle text](./particle-text) | WebGPU compute |
+| [Photo dither](./photo-dither) | Canvas |
+| [ASCII camera](./ascii-camera) | `getUserMedia`, canvas |
+| [Foil card](./foil-card) | `mix-blend-mode`, device orientation |
+| [Tearable cloth](./tearable-cloth) | Canvas, Verlet physics |
+| [Reactive type](./reactive-type) | Variable fonts |
+| [Palette builder](./palette-builder) | OKLCH |
+
+### Sound
+
+| Experiment | Built with |
+| --- | --- |
 | [Step sequencer](./step-sequencer) | Web Audio |
+| [Sound ridges](./sound-ridges) | `AnalyserNode` |
+| [Voice notes](./voice-notes) | `MediaRecorder` |
+
+### Browser APIs
+
+| Experiment | Built with |
+| --- | --- |
 | [Focus timer](./focus-timer) | Document Picture-in-Picture |
 | [Summariser](./summariser) | Summarizer API |
-
-What comes next is in [BACKLOG.md](./BACKLOG.md).
+| [Shared whiteboard](./shared-whiteboard) | `BroadcastChannel` |
+| [Video trimmer](./video-trimmer) | WebCodecs |
+| [Local notes](./local-notes) | File System Access |
+| [Colour picker](./colour-picker) | EyeDropper, canvas |
+| [Passkey sign-in](./passkey-sign-in) | WebAuthn, WebCrypto |
 
 ## Run it
 

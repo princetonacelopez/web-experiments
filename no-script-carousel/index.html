@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>No-script carousel | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A photo carousel with thumbnails and scroll effects, and not one line of JavaScript.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>No-script carousel</h1>
+        <p>A photo carousel with thumbnails and scroll effects, and not one line of JavaScript.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/no-script-carousel">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a thumbnail</dd>
+          <dt>Wheel</dt>
+          <dd>Shift and the wheel, or sideways on a trackpad</dd>
+          <dt>Touch</dt>
+          <dd>Swipe, or tap a thumbnail</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the photos, then Left and Right. Thumbnails are links.</dd>
+          <dt>Screen reader</dt>
+          <dd>A list of photos, and links to each one</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <section class="carousel" aria-label="Photos from orbit and beyond">
+        <ul class="track" role="list" tabindex="0" aria-label="Photos">
+          <li class="slide" id="aurora"><figure><img src="../shared/photos/aurora.webp" alt="Green ribbons of aurora over the edge of the Earth, seen from orbit." draggable="false"><figcaption>Southern lights<small>1 of 7</small></figcaption></figure></li>
+          <li class="slide" id="etna"><figure><img src="../shared/photos/etna.webp" alt="A volcano on a coastline trailing a thin plume of smoke over blue sea." draggable="false"><figcaption>Etna, Sicily<small>2 of 7</small></figcaption></figure></li>
+          <li class="slide" id="carina"><figure><img src="../shared/photos/carina.webp" alt="Orange and blue clouds of gas with dark pillars and bright stars." loading="lazy" draggable="false"><figcaption>Carina Nebula<small>3 of 7</small></figcaption></figure></li>
+          <li class="slide" id="dunes"><figure><img src="../shared/photos/dunes.webp" alt="Rust-red dunes with sharp crests between patches of grey rock." loading="lazy" draggable="false"><figcaption>Dunes on Mars<small>4 of 7</small></figcaption></figure></li>
+          <li class="slide" id="bahamas"><figure><img src="../shared/photos/bahamas.webp" alt="Bright turquoise shallows curving around deep blue ocean." loading="lazy" draggable="false"><figcaption>Bahamas<small>5 of 7</small></figcaption></figure></li>
+          <li class="slide" id="crab"><figure><img src="../shared/photos/crab.webp" alt="A glowing blue cloud wrapped in orange and green threads." loading="lazy" draggable="false"><figcaption>Crab Nebula<small>6 of 7</small></figcaption></figure></li>
+          <li class="slide" id="andromeda"><figure><img src="../shared/photos/andromeda.webp" alt="A tilted blue spiral galaxy among scattered stars." loading="lazy" draggable="false"><figcaption>Andromeda Galaxy<small>7 of 7</small></figcaption></figure></li>
+        </ul>
+        <nav class="marks" aria-label="Choose a photo">
+          <a href="#aurora"><img src="../shared/photos/aurora.webp" alt="Southern lights"></a>
+          <a href="#etna"><img src="../shared/photos/etna.webp" alt="Etna, Sicily"></a>
+          <a href="#carina"><img src="../shared/photos/carina.webp" alt="Carina Nebula"></a>
+          <a href="#dunes"><img src="../shared/photos/dunes.webp" alt="Dunes on Mars"></a>
+          <a href="#bahamas"><img src="../shared/photos/bahamas.webp" alt="Bahamas"></a>
+          <a href="#crab"><img src="../shared/photos/crab.webp" alt="Crab Nebula"></a>
+          <a href="#andromeda"><img src="../shared/photos/andromeda.webp" alt="Andromeda Galaxy"></a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>

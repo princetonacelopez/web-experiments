@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Colour picker | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Pick a colour from a photo with a magnifier, or from anywhere on your screen.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Colour picker</h1>
+        <p>Pick a colour from a photo with a magnifier, or from anywhere on your screen.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/colour-picker">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move over the photo, click to keep a colour</dd>
+          <dt>Touch</dt>
+          <dd>Slide a finger. The magnifier sits above it. Let go to keep the colour.</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the photo. Arrow keys move, with Shift by one pixel, and Enter keeps.</dd>
+          <dt>Screen reader</dt>
+          <dd>Each colour is given as a code</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 1040px">
+        <div class="layout">
+          <div>
+            <div class="picture">
+              <canvas id="canvas" tabindex="0" role="application" width="1200" height="814"></canvas>
+              <div class="loupe" id="loupe" hidden><canvas id="lens" width="11" height="11" aria-hidden="true"></canvas></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="button button--main" id="screen">Pick from the screen</button>
+              <button type="button" class="button" id="next">Next photo</button>
+              <button type="button" class="button" id="choose">Choose a photo</button>
+              <input type="file" id="file" accept="image/*" hidden>
+            </div>
+          </div>
+          <div class="now">
+            <div class="sample" id="sample"></div>
+            <div class="codes">
+              <button type="button" id="hex" aria-label="Copy hex code"><span>Hex</span><span></span></button>
+              <button type="button" id="rgb" aria-label="Copy RGB code"><span>RGB</span><span></span></button>
+              <button type="button" id="oklch" aria-label="Copy OKLCH code"><span>OKLCH</span><span></span></button>
+            </div>
+            <h2>Kept colours</h2>
+            <div class="kept" id="kept"></div>
+            <p id="none">None yet</p>
+            <p class="message" id="message" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

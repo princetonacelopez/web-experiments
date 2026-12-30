@@ -1,0 +1,58 @@
+.view {
+  position: relative;
+  height: min(60dvh, 540px);
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: var(--surface);
+}
+
+.view canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.view canvas:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-media);
+}
+
+.read {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.volume {
+  display: grid;
+  grid-template-columns: auto minmax(0, 180px);
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.message {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 48rem) {
+  .volume {
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 8px 0 0;
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bottom sheet | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A walk on a map, with the route in a sheet that rests at three heights. The browser’s own scrolling does the work.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Bottom sheet</h1>
+        <p>A walk on a map, with the route in a sheet that rests at three heights. The browser’s own scrolling does the work.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/bottom-sheet">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag the top of the sheet, or click it to make it larger</dd>
+          <dt>Wheel</dt>
+          <dd>Over the sheet, moves it up and down</dd>
+          <dt>Touch</dt>
+          <dd>Swipe the sheet</dd>
+          <dt>Keyboard</dt>
+          <dd>On the top of the sheet, Up and Down change its height. Escape makes it small.</dd>
+          <dt>Screen reader</dt>
+          <dd>The top of the sheet is a slider with three sizes</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="phone" id="phone">
+          <div class="shade"></div>
+          <div class="scroller" id="scroller" tabindex="-1">
+            <div class="track">
+              <i class="stop"></i><i class="stop"></i><i class="stop"></i>
+              <section class="sheet" id="sheet" aria-label="Route">
+                <div class="grip" id="grip" role="slider" tabindex="0" aria-label="Height of the route sheet" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="2">
+                  <span><strong>Around the island</strong><small>14 km, about 7 hours with stops</small></span>
+                </div>
+                <ol class="stops" id="stops" role="list" style="margin: 0; list-style: none"></ol>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

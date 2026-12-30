@@ -1,0 +1,101 @@
+.wrap {
+  --w: 420px;
+  text-align: center;
+}
+
+.stack {
+  position: relative;
+  height: 340px;
+  margin-bottom: 48px;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface);
+  transform: translateY(calc(var(--i) * 24px)) scale(calc(1 - var(--i) * 0.05));
+  transition: transform 0.35s var(--ease), opacity 0.35s ease;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card.is-deep {
+  opacity: 0;
+}
+
+.card.is-top {
+  cursor: grab;
+}
+
+.card.is-held {
+  transition: none;
+  cursor: grabbing;
+}
+
+.card strong {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.card .meaning {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.card .button {
+  position: absolute;
+  bottom: 20px;
+}
+
+/* The pile the card would land on, stronger as you pull */
+.pile {
+  position: absolute;
+  top: 20px;
+  padding: 4px 12px;
+  border: 2px solid;
+  border-radius: 8px;
+  font-weight: 600;
+  opacity: 0;
+}
+
+.pile.is-know {
+  left: 20px;
+  color: light-dark(#1f7a5c, #5fd0a5);
+  rotate: -8deg;
+}
+
+.pile.is-again {
+  right: 20px;
+  color: light-dark(#b3261e, #ff8a80);
+  rotate: 8deg;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.score {
+  margin-top: 16px;
+  color: var(--ink-soft);
+}
+
+.end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+}

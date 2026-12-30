@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reactive type | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Letters put on weight as the pointer comes near. Type your own words.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Reactive type</h1>
+        <p>Letters put on weight as the pointer comes near. Type your own words.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/reactive-type">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move over the letters</dd>
+          <dt>Touch</dt>
+          <dd>Slide a finger along the letters</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the words, then Left and Right</dd>
+          <dt>Screen reader</dt>
+          <dd>Reads the words as one text</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 1040px">
+        <div class="words" id="words" tabindex="0" role="group"></div>
+        <div class="tools">
+          <label>Text<input type="text" id="text" value="Halo-halo weather" maxlength="40" autocomplete="off" spellcheck="false"></label>
+          <label>Reach<input type="range" id="reach" min="80" max="600" value="300"></label>
+          <label class="check"><input type="checkbox" id="flip">Start bold, get thin</label>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

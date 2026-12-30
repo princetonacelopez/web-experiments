@@ -1,0 +1,77 @@
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 24px 8px;
+  border-radius: var(--r-media);
+  background: var(--surface);
+  font-size: clamp(3rem, 12vw, 8.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.words:focus-visible {
+  border-radius: var(--r-media);
+}
+
+.word {
+  display: inline-flex;
+  margin-inline: 0.12em;
+}
+
+.words i {
+  font-style: normal;
+  font-weight: var(--weight, 200);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin-top: 24px;
+}
+
+.tools label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tools input[type="text"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-input);
+  background: var(--surface);
+}
+
+.check {
+  display: flex !important;
+  align-items: center;
+  gap: 10px !important;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+@media (max-width: 48rem) {
+  .words {
+    font-size: clamp(3rem, 18vw, 5rem);
+  }
+
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

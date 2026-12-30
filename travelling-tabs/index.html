@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Travelling tabs | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Choose a day to see what the bakery makes. The highlight stretches as it moves between tabs.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Travelling tabs</h1>
+        <p>Choose a day to see what the bakery makes. The highlight stretches as it moves between tabs.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/travelling-tabs">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a tab</dd>
+          <dt>Wheel</dt>
+          <dd>Scrolls the tabs sideways when they do not fit</dd>
+          <dt>Touch</dt>
+          <dd>Tap a tab, or swipe the list</dd>
+          <dt>Keyboard</dt>
+          <dd>Left and Right change day, Home and End jump</dd>
+          <dt>Screen reader</dt>
+          <dd>Tabs with one panel</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Day"></div>
+        <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </main>
+  </body>
+</html>

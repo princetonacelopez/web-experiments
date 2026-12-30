@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tearable cloth | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A tablecloth on a washing line. Pull it, cut it, or tug hard enough to rip it.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Tearable cloth</h1>
+        <p>A tablecloth on a washing line. Pull it, cut it, or tug hard enough to rip it.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/tearable-cloth">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag to pull or cut. The right button always cuts.</dd>
+          <dt>Touch</dt>
+          <dd>Choose Pull or Cut, then drag</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the cloth. Arrow keys move a ring, hold Space to pull or cut, X changes tool.</dd>
+          <dt>Screen reader</dt>
+          <dd>The tools are ordinary controls. The cloth itself is only visual.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 960px">
+        <div class="room" id="room" data-tool="pull"><canvas id="canvas" tabindex="0" role="application" aria-label="Tablecloth on a washing line. Arrow keys move, hold Space to pull or cut."></canvas></div>
+        <div class="bar">
+          <fieldset class="tools" id="tools"><legend class="sr-only">Tool</legend>
+            <label><input type="radio" name="tool" id="pull" checked>Pull</label>
+            <label><input type="radio" name="tool" id="cut">Cut</label>
+          </fieldset>
+          <div><button type="button" class="button" id="wind"></button><button type="button" class="button" id="new">Hang a new one</button></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

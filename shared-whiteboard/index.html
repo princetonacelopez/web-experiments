@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shared whiteboard | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Open this page in two windows and draw in both. Lines and pointers cross over at once, with no server.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Shared whiteboard</h1>
+        <p>Open this page in two windows and draw in both. Lines and pointers cross over at once, with no server.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/shared-whiteboard">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag to draw</dd>
+          <dt>Touch</dt>
+          <dd>Draw with one or more fingers</dd>
+          <dt>Pen</dt>
+          <dd>Draw. Every point the pen reports is used.</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the board. Arrow keys move the pen, Space puts it down or lifts it. Ctrl or Command and Z undoes.</dd>
+          <dt>Screen reader</dt>
+          <dd>Says who else is here and whether the pen is down. The drawing is only visual.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 960px">
+        <div class="board" id="board">
+          <canvas id="canvas" tabindex="0" role="application" aria-label="Whiteboard. Arrow keys move the pen, Space puts it down or lifts it."></canvas>
+          <p id="hint" class="hint">Draw something</p>
+          <span class="pen" id="pen" hidden></span>
+        </div>
+        <div class="bar">
+          <fieldset class="inks" id="inks"><legend class="sr-only">Pen colour</legend></fieldset>
+          <button type="button" class="button" id="undo" disabled>Undo</button>
+          <button type="button" class="button" id="clear" disabled>Clear for everyone</button>
+          <button type="button" class="button button--main" id="window">Open a second window</button>
+        </div>
+        <p class="who" id="who" role="status"></p>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

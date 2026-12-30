@@ -11,12 +11,13 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="./shared/shell.css">
     <style>
-      .list { padding: 8px var(--gutter) 64px; }
+      .all { display: grid; gap: 40px; padding: 16px var(--gutter) 64px; }
+      .all h2 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
       .list a {
         display: grid;
         grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
         gap: 4px 32px;
-        padding: 16px 12px;
+        padding: 12px;
         margin-inline: -12px;
         border-radius: var(--r-input);
         text-decoration: none;
@@ -40,21 +41,87 @@
         <button type="button" data-theme-toggle>Switch theme</button>
       </nav>
     </header>
-    <main>
-      <ul class="list">
-        <li><a href="./command-palette/"><strong>Command palette</strong><span>Find an action by typing a few letters. Native dialog, fuzzy matching.</span></a></li>
-        <li><a href="./cover-flow/"><strong>Cover flow</strong><span>Record sleeves that turn as you scroll. Scroll-driven animations.</span></a></li>
-        <li><a href="./image-dissolve/"><strong>Image dissolve</strong><span>One picture breaks up into the next. WebGL shader.</span></a></li>
-        <li><a href="./rich-select/"><strong>Rich select</strong><span>Pick a walk and see its climb inside the menu. A real select, styled with CSS.</span></a></li>
-        <li><a href="./stacked-toasts/"><strong>Stacked toasts</strong><span>Messages that stack, spread out and swipe away, with undo.</span></a></li>
-        <li><a href="./card-to-detail/"><strong>Card to detail</strong><span>A picture of a moon grows into its own page. View Transitions.</span></a></li>
-        <li><a href="./spring-editor/"><strong>Spring editor</strong><span>Shape a spring, throw the puck and copy the CSS easing.</span></a></li>
-        <li><a href="./drag-to-reorder/"><strong>Drag to reorder</strong><span>Put songs in order by dragging, with buttons or with arrow keys.</span></a></li>
-        <li><a href="./glass-lens/"><strong>Glass lens</strong><span>A round lens that magnifies and bends a page of tiny type.</span></a></li>
-        <li><a href="./step-sequencer/"><strong>Step sequencer</strong><span>Draw a drum pattern and play it. Every sound is made in the browser.</span></a></li>
-        <li><a href="./focus-timer/"><strong>Focus timer</strong><span>A timer that floats over your other windows.</span></a></li>
-        <li><a href="./summariser/"><strong>Summariser</strong><span>The main points of a long message, worked out on your device.</span></a></li>
-      </ul>
+    <main class="all">
+      <section aria-labelledby="components">
+        <h2 id="components">Components</h2>
+        <ul class="list" role="list">
+          <li><a href="./command-palette/"><strong>Command palette</strong><span>Find an action by typing a few letters. Native dialog, fuzzy matching.</span></a></li>
+          <li><a href="./rich-select/"><strong>Rich select</strong><span>Pick a walk and see its climb inside the menu. A real select, styled with CSS.</span></a></li>
+          <li><a href="./stacked-toasts/"><strong>Stacked toasts</strong><span>Messages that stack, spread out and swipe away, with undo.</span></a></li>
+          <li><a href="./drag-to-reorder/"><strong>Drag to reorder</strong><span>Put songs in order by dragging, with buttons or with arrow keys.</span></a></li>
+          <li><a href="./flipping-tooltip/"><strong>Flipping tooltip</strong><span>Drag a pin around a map. Its tooltip always finds room. Anchor positioning.</span></a></li>
+          <li><a href="./nested-menu/"><strong>Nested menu</strong><span>A menu with submenus that stay open while you cut the corner.</span></a></li>
+          <li><a href="./travelling-tabs/"><strong>Travelling tabs</strong><span>A highlight that stretches from one tab to the next. Anchor positioning.</span></a></li>
+          <li><a href="./smooth-accordion/"><strong>Smooth accordion</strong><span>Answers that open to their own height. Native details.</span></a></li>
+          <li><a href="./date-range-picker/"><strong>Date range picker</strong><span>Choose nights at a cabin by dragging, tapping or with the arrow keys.</span></a></li>
+          <li><a href="./one-time-code/"><strong>One-time code</strong><span>Six boxes that are really one field, so pasting and autofill work.</span></a></li>
+          <li><a href="./bottom-sheet/"><strong>Bottom sheet</strong><span>A sheet over a map with three heights. Scroll snap does the work.</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="motion">
+        <h2 id="motion">Motion</h2>
+        <ul class="list" role="list">
+          <li><a href="./card-to-detail/"><strong>Card to detail</strong><span>A picture of a moon grows into its own page. View Transitions.</span></a></li>
+          <li><a href="./spring-editor/"><strong>Spring editor</strong><span>Shape a spring, throw the puck and copy the CSS easing.</span></a></li>
+          <li><a href="./magnifying-dock/"><strong>Magnifying dock</strong><span>Icons swell under the pointer as you run along the dock.</span></a></li>
+          <li><a href="./rolling-counter/"><strong>Rolling counter</strong><span>Split a bill and watch the digits roll into place.</span></a></li>
+          <li><a href="./lamp-switch/"><strong>Lamp switch</strong><span>Pull the cord and light spreads across the page. View Transitions.</span></a></li>
+          <li><a href="./hold-to-delete/"><strong>Hold to delete</strong><span>A button that fills while you hold it, and does nothing if you let go.</span></a></li>
+          <li><a href="./morphing-icons/"><strong>Morphing icons</strong><span>Play becomes pause, menu becomes close. Scrub it by hand.</span></a></li>
+          <li><a href="./card-stack/"><strong>Card stack</strong><span>Throw phrase cards right if you know them, left if you don’t.</span></a></li>
+          <li><a href="./progress-button/"><strong>Progress button</strong><span>A button that turns into its own progress bar.</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="scroll-and-layout">
+        <h2 id="scroll-and-layout">Scroll and layout</h2>
+        <ul class="list" role="list">
+          <li><a href="./cover-flow/"><strong>Cover flow</strong><span>Record sleeves that turn as you scroll. Scroll-driven animations.</span></a></li>
+          <li><a href="./exploded-view/"><strong>Exploded view</strong><span>Scroll to take a coffee pot apart and put it back together.</span></a></li>
+          <li><a href="./shrinking-header/"><strong>Shrinking header</strong><span>A tall photo header that becomes a slim bar as you read.</span></a></li>
+          <li><a href="./no-script-carousel/"><strong>No-script carousel</strong><span>Thumbnails, snapping and scroll effects without JavaScript.</span></a></li>
+          <li><a href="./adaptive-card/"><strong>Adaptive card</strong><span>One ferry ticket, three designs. Container queries.</span></a></li>
+          <li><a href="./resizable-bento/"><strong>Resizable bento</strong><span>Pull a tile’s corner and the others make room.</span></a></li>
+          <li><a href="./pinned-columns/"><strong>Pinned columns</strong><span>Pin any column of a wide table and it stays in view.</span></a></li>
+          <li><a href="./long-list/"><strong>Long list</strong><span>A hundred thousand rows, and only twenty on the page.</span></a></li>
+          <li><a href="./masonry-wall/"><strong>Masonry wall</strong><span>Photos of different shapes packed without gaps.</span></a></li>
+          <li><a href="./zoomable-map/"><strong>Zoomable map</strong><span>A city railway to pan and zoom. Names appear as you get closer.</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="graphics">
+        <h2 id="graphics">Graphics</h2>
+        <ul class="list" role="list">
+          <li><a href="./image-dissolve/"><strong>Image dissolve</strong><span>One picture breaks up into the next. WebGL shader.</span></a></li>
+          <li><a href="./glass-lens/"><strong>Glass lens</strong><span>A round lens that magnifies and bends a page of tiny type.</span></a></li>
+          <li><a href="./ink-in-water/"><strong>Ink in water</strong><span>Stir a tank of water and ink follows your hand. WebGL.</span></a></li>
+          <li><a href="./particle-text/"><strong>Particle text</strong><span>A word made of 100,000 particles you can brush through. WebGPU.</span></a></li>
+          <li><a href="./photo-dither/"><strong>Photo dither</strong><span>Turn a photo into dots of two, three or a few colours.</span></a></li>
+          <li><a href="./ascii-camera/"><strong>ASCII camera</strong><span>Your camera as live text you can copy.</span></a></li>
+          <li><a href="./foil-card/"><strong>Foil card</strong><span>A trading card whose foil shifts as you tilt it. CSS blend modes.</span></a></li>
+          <li><a href="./tearable-cloth/"><strong>Tearable cloth</strong><span>Pull, cut or rip a tablecloth on a washing line.</span></a></li>
+          <li><a href="./reactive-type/"><strong>Reactive type</strong><span>Letters that get bolder near the pointer. A variable font.</span></a></li>
+          <li><a href="./palette-builder/"><strong>Palette builder</strong><span>Eleven even steps of one colour, with contrast checked. OKLCH.</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="sound">
+        <h2 id="sound">Sound</h2>
+        <ul class="list" role="list">
+          <li><a href="./step-sequencer/"><strong>Step sequencer</strong><span>Draw a drum pattern and play it. Every sound is made in the browser.</span></a></li>
+          <li><a href="./sound-ridges/"><strong>Sound ridges</strong><span>Sound drawn as a mountain range. Web Audio.</span></a></li>
+          <li><a href="./voice-notes/"><strong>Voice notes</strong><span>Record short notes and scrub through their waveforms.</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="browser-apis">
+        <h2 id="browser-apis">Browser APIs</h2>
+        <ul class="list" role="list">
+          <li><a href="./focus-timer/"><strong>Focus timer</strong><span>A timer that floats over your other windows.</span></a></li>
+          <li><a href="./summariser/"><strong>Summariser</strong><span>The main points of a long message, worked out on your device.</span></a></li>
+          <li><a href="./shared-whiteboard/"><strong>Shared whiteboard</strong><span>Draw in two windows at once, with no server. BroadcastChannel.</span></a></li>
+          <li><a href="./video-trimmer/"><strong>Video trimmer</strong><span>Cut a clip out of a video without uploading it. WebCodecs.</span></a></li>
+          <li><a href="./local-notes/"><strong>Local notes</strong><span>A text editor that saves to real files on your computer.</span></a></li>
+          <li><a href="./colour-picker/"><strong>Colour picker</strong><span>Pick colours from a photo or from anywhere on the screen.</span></a></li>
+          <li><a href="./passkey-sign-in/"><strong>Passkey sign-in</strong><span>Make a passkey, sign in, and see what a website checks.</span></a></li>
+        </ul>
+      </section>
     </main>
   </body>
 </html>

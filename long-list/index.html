@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Long list | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A hundred thousand boats in one list. Only the rows you can see are on the page.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Long list</h1>
+        <p>A hundred thousand boats in one list. Only the rows you can see are on the page.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/long-list">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag the scrollbar</dd>
+          <dt>Wheel</dt>
+          <dd>Scrolls the list</dd>
+          <dt>Touch</dt>
+          <dd>Swipe the list</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the list, then the arrow keys, Page Down, Home and End</dd>
+          <dt>Screen reader</dt>
+          <dd>Each row reads its position out of the total</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="tools">
+          <div>
+            <label for="search">Find a boat</label>
+            <input type="search" id="search" placeholder="Lucky Heron" autocomplete="off">
+          </div>
+          <form id="jump">
+            <label for="number">Go to number</label>
+            <input type="number" id="number" min="1" max="100000" inputmode="numeric" value="50000">
+            <button type="submit" class="button">Go</button>
+          </form>
+        </div>
+        <div class="scroller" id="scroller" tabindex="0" role="region" aria-label="Boats">
+          <div class="space" id="space" role="list" aria-label="Boats"></div>
+          <p class="none" id="none" hidden>No boat has that name</p>
+        </div>
+        <p class="count"><span id="range"></span><span id="built"></span></p>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

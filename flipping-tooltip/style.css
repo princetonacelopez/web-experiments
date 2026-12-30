@@ -1,0 +1,140 @@
+.map {
+  position: relative;
+  height: min(68dvh, 560px);
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: var(--r-media);
+}
+
+.island {
+  width: 100%;
+  height: 100%;
+}
+
+.pin {
+  position: absolute;
+  left: calc(var(--x) * 1% - 22px);
+  top: calc(var(--y) * 1% - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pin::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+  background: #c8421c;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.pin.is-held {
+  cursor: grabbing;
+}
+
+.pin:focus-visible {
+  outline: none;
+}
+
+.pin:focus-visible::before {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.tip {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: 210px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.pin:is(:hover, :focus, .is-held) + .tip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* One label at a time: the pin in use wins */
+.map:has(.pin.is-held) .pin:not(.is-held) + .tip,
+.map:has(.pin:hover) .pin:not(:hover, .is-held) + .tip,
+.map.is-quiet .tip {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.tip-body {
+  position: relative;
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.tip-body strong {
+  display: block;
+  font-weight: 600;
+}
+
+@supports (position-area: top) {
+  .tip {
+    position-area: top span-right;
+    position-try-fallbacks: top span-left, bottom span-right, bottom span-left;
+  }
+}
+
+@supports not (position-area: top) {
+  .tip {
+    left: 16px;
+    bottom: 16px;
+  }
+}
+
+/* The arrow has to know which side was used */
+@supports (container-type: anchored) {
+  .tip {
+    container-type: anchored;
+  }
+
+  .tip-body::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    bottom: -5px;
+    width: 14px;
+    height: 14px;
+    rotate: 45deg;
+    border-radius: 2px;
+    background: inherit;
+  }
+
+  @container anchored(fallback: top span-left) {
+    .tip-body::after {
+      left: auto;
+      right: 15px;
+    }
+  }
+
+  @container anchored(fallback: bottom span-right) {
+    .tip-body::after {
+      top: -5px;
+      bottom: auto;
+    }
+  }
+
+  @container anchored(fallback: bottom span-left) {
+    .tip-body::after {
+      inset: -5px 15px auto auto;
+    }
+  }
+}

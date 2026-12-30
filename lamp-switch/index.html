@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lamp switch | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Pull the cord. Light spreads out from the bulb until the whole page has changed theme.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Lamp switch</h1>
+        <p>Pull the cord. Light spreads out from the bulb until the whole page has changed theme.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/lamp-switch">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Pull the cord down and let go, or click it</dd>
+          <dt>Touch</dt>
+          <dd>Pull the cord, or tap it</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the cord, then Enter or Space</dd>
+          <dt>Screen reader</dt>
+          <dd>A toggle button named Lamp</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 860px">
+        <div class="room">
+          <svg viewBox="0 0 860 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="860" height="520" fill="light-dark(#efe3cf, #171513)" />
+            <rect y="424" width="860" height="96" fill="light-dark(#c9a27a, #241c16)" />
+            <rect x="70" y="80" width="190" height="220" rx="6" fill="light-dark(#fffdf8, #3a342d)" />
+            <rect x="84" y="94" width="162" height="192" fill="light-dark(#a9d4e4, #0f1b2b)" />
+            <circle cx="200" cy="140" r="22" fill="light-dark(#ffd76a, #e8e6da)" />
+            <path d="M165 94v192M84 190h162" stroke="light-dark(#fffdf8, #3a342d)" stroke-width="8" />
+            <rect x="600" y="196" width="196" height="12" rx="3" fill="light-dark(#8d6748, #3b2c20)" />
+            <g fill="light-dark(#c8421c, #4b2016)"><rect x="616" y="126" width="22" height="70" rx="2" /><rect x="700" y="138" width="16" height="58" rx="2" /></g>
+            <g fill="light-dark(#1f5c68, #14292e)"><rect x="642" y="112" width="26" height="84" rx="2" /><rect x="720" y="120" width="24" height="76" rx="2" /></g>
+            <g fill="light-dark(#e0b040, #4a3b18)"><rect x="672" y="132" width="20" height="64" rx="2" /><rect x="748" y="134" width="28" height="62" rx="2" /></g>
+            <path d="M548 424v-60c0-18 14-30 32-30h142c18 0 32 12 32 30v60Z" fill="light-dark(#5d7f62, #1d2a20)" />
+            <rect x="524" y="372" width="34" height="68" rx="14" fill="light-dark(#4c6b51, #18231b)" />
+            <rect x="744" y="372" width="34" height="68" rx="14" fill="light-dark(#4c6b51, #18231b)" />
+            <path d="M430 0v84" stroke="light-dark(#6d5a48, #8e8372)" stroke-width="3" />
+            <circle id="bulb" cx="430" cy="166" r="20" fill="light-dark(#fff3b8, #4a4436)" />
+            <path d="M404 84h52l44 76H360Z" fill="light-dark(#c8421c, #6b2c1a)" stroke="light-dark(#c8421c, #6b2c1a)" stroke-width="6" stroke-linejoin="round" />
+          </svg>
+          <button type="button" class="cord" id="cord" aria-label="Lamp"></button>
+        </div>
+        <p class="note">The choice is remembered on every experiment.</p>
+      </div>
+    </main>
+  </body>
+</html>

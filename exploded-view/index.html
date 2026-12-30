@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exploded view | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Scroll to take a coffee pot apart, piece by piece, and put it back together.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Exploded view</h1>
+        <p>Scroll to take a coffee pot apart, piece by piece, and put it back together.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/exploded-view">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Scroll, or click the link under each part</dd>
+          <dt>Wheel</dt>
+          <dd>Takes the pot apart and puts it back</dd>
+          <dt>Touch</dt>
+          <dd>Scroll as usual</dd>
+          <dt>Keyboard</dt>
+          <dd>Scroll with the arrow keys or Space, or Tab through the links</dd>
+          <dt>Screen reader</dt>
+          <dd>A heading and a short text for each part</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="story">
+        <div class="figure" id="figure">
+          <svg viewBox="0 10 320 680" role="img" aria-label="A stovetop coffee pot, drawn in parts">
+            <g class="part" data-name="boiler" style="--y: 118px">
+              <path class="metal" d="M96 430h128l22 116c2 10-6 18-16 18H90c-10 0-18-8-16-18Z" />
+              <path class="metal-light" d="M112 430h34l-6 134H90c-10 0-18-8-16-18Z" opacity="0.55" />
+              <path class="metal-dark" d="M196 430h28l22 116c2 10-6 18-16 18h-22Z" opacity="0.5" />
+              <circle class="metal-dark" cx="160" cy="486" r="9" /><circle class="metal-light" cx="160" cy="486" r="4" />
+              <rect class="metal-dark" x="92" y="416" width="136" height="16" rx="3" />
+            </g>
+            <g class="part" data-name="funnel" style="--y: 34px">
+              <path class="metal-light" d="M106 398h108v26c0 6-4 10-10 10h-28l-6 6v72h-20v-72l-6-6h-28c-6 0-10-4-10-10Z" />
+              <rect class="metal-dark" x="100" y="394" width="120" height="8" rx="3" />
+              <path fill="#4a2c1a" d="M110 394c8-12 92-12 100 0Z" />
+            </g>
+            <g class="part" data-name="gasket" style="--y: -26px">
+              <rect class="rubber" x="98" y="378" width="124" height="12" rx="6" />
+              <rect class="metal-dark" x="116" y="381" width="88" height="6" rx="3" />
+            </g>
+            <g class="part" data-name="jug" style="--y: -72px">
+              <path class="black" d="M232 236h42c14 0 22 12 18 26l-30 92c-3 8-10 12-18 10l-6-2 30-96h-36Z" />
+              <path class="metal" d="M84 220h152l-20 152H104Z" />
+              <path class="metal-light" d="M84 220h48l4 152h-32Z" opacity="0.6" />
+              <path class="metal-dark" d="M196 220h40l-20 152h-28Z" opacity="0.5" />
+              <path class="metal-light" d="M84 220 56 236l32 22Z" />
+              <rect class="metal-dark" x="96" y="364" width="128" height="14" rx="3" />
+            </g>
+            <g class="part" data-name="lid" style="--y: -132px">
+              <path class="metal" d="M82 214c8-22 40-36 78-36s70 14 78 36Z" />
+              <path class="metal-light" d="M82 214c8-22 40-36 78-36-22 8-34 20-38 36Z" opacity="0.6" />
+              <rect class="metal-dark" x="78" y="212" width="164" height="9" rx="3" />
+              <path class="black" d="M150 180v-10c-8-3-12-10-12-18 0-12 10-20 22-20s22 8 22 20c0 8-4 15-12 18v10Z" />
+            </g>
+          </svg>
+        </div>
+        <div>
+          <section class="step" id="step-1">
+            <h2>A stovetop coffee pot</h2>
+            <p>Five parts, no electricity and nothing to throw away. Scroll to take it apart.</p>
+            <a href="#step-2">Take it apart</a>
+          </section>
+          <section class="step" id="step-2" data-part="lid">
+            <h2>Lid</h2>
+            <p>Keep it open while you brew. When the coffee turns pale and starts to hiss, take the pot off the heat.</p>
+            <a href="#step-3">Next part</a>
+          </section>
+          <section class="step" id="step-3" data-part="jug">
+            <h2>Upper chamber</h2>
+            <p>Coffee climbs a thin tube in the middle and pours into here, a little at a time.</p>
+            <a href="#step-4">Next part</a>
+          </section>
+          <section class="step" id="step-4" data-part="gasket">
+            <h2>Rubber ring</h2>
+            <p>It seals the two halves. If steam leaks at the waist, this is the part to replace.</p>
+            <a href="#step-5">Next part</a>
+          </section>
+          <section class="step" id="step-5" data-part="funnel">
+            <h2>Funnel and basket</h2>
+            <p>Fill it level with ground coffee, and don’t press it down. Water has to pass through.</p>
+            <a href="#step-6">Next part</a>
+          </section>
+          <section class="step" id="step-6" data-part="boiler">
+            <h2>Boiler</h2>
+            <p>Water goes in up to the valve. Steam has nowhere to go, so it pushes the water up through the coffee.</p>
+            <a href="#step-7">Put it together</a>
+          </section>
+          <section class="step" id="step-7">
+            <h2>Back together</h2>
+            <p>Rinse it with water only, and leave it open to dry.</p>
+            <a href="#step-1">Start again</a>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

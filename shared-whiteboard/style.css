@@ -1,0 +1,119 @@
+.board {
+  position: relative;
+  height: min(62dvh, 560px);
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: var(--surface);
+}
+
+.board canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.board canvas:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-media);
+}
+
+.pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color);
+  pointer-events: none;
+}
+
+.pointer svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pointer span {
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pen {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.inks {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.inks label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+}
+
+.inks label::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color);
+}
+
+.inks input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.inks label:has(:checked)::before {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.inks label:has(:focus-visible)::before {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.who {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+.hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  pointer-events: none;
+}

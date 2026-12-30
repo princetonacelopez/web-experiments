@@ -1,0 +1,47 @@
+.screen {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: light-dark(#ffffff, #0f0f0f);
+  container-type: inline-size;
+}
+
+/* The font size follows from the number of columns. Script measures how wide a
+   letter is, since every system has another fixed-width font. */
+#text {
+  margin: 0;
+  font: 400 calc(100cqw / var(--columns, 100) / var(--letter, 0.6)) / 1 ui-monospace, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.fine {
+  display: grid;
+  grid-template-columns: auto minmax(0, 220px);
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.message {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 48rem) {
+  .fine {
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 8px 0 0;
+  }
+}

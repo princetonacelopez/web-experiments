@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pinned columns | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Pin any column of a wide table and it stays in view while the rest scrolls past.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Pinned columns</h1>
+        <p>Pin any column of a wide table and it stays in view while the rest scrolls past.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/pinned-columns">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a column’s name to pin or unpin it</dd>
+          <dt>Wheel</dt>
+          <dd>Scrolls the rows. Shift and the wheel goes sideways.</dd>
+          <dt>Touch</dt>
+          <dd>Swipe the table, tap a column’s name</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the table and use the arrow keys. Column names are buttons.</dd>
+          <dt>Screen reader</dt>
+          <dd>A real table with row and column headers</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 960px">
+        <div class="scroller" id="scroller" tabindex="0" role="region" aria-labelledby="caption">
+          <table id="table">
+            <caption class="sr-only" id="caption">Coffee picked by each farm, in kilograms per month</caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">Coffee picked by each farm in 2026, in kilograms. The farms and numbers are made up.</p>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

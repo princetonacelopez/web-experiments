@@ -1,0 +1,77 @@
+.wrap {
+  --w: 760px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.top h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-right: auto;
+  font-size: 1rem;
+}
+
+#name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.changed {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+textarea {
+  width: 100%;
+  height: min(56dvh, 520px);
+  min-height: 260px;
+  padding: 20px 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-media);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.6;
+  resize: none;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-over textarea {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.leave {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--r-tile);
+  background: var(--fill);
+}
+
+.leave p {
+  margin-right: auto;
+}

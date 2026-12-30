@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sound ridges | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Sound drawn as a mountain range. Low notes on the left, high notes on the right, the past at the back.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Sound ridges</h1>
+        <p>Sound drawn as a mountain range. Low notes on the left, high notes on the right, the past at the back.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/sound-ridges">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Point at the picture to read the pitch</dd>
+          <dt>Touch</dt>
+          <dd>Tap or slide to read the pitch</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the picture, then Left and Right</dd>
+          <dt>Any</dt>
+          <dd>Play the tune, a file of your own, or use the microphone</dd>
+          <dt>Screen reader</dt>
+          <dd>The pitch under the line is read. The picture itself is only visual.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 960px">
+        <div class="view">
+          <canvas id="canvas" tabindex="0" role="slider" aria-label="Pitch" aria-valuemin="0" aria-valuemax="100" aria-valuenow="43" aria-valuetext="440 Hz, about A4"></canvas>
+          <p class="read" id="read"></p>
+        </div>
+        <div class="bar">
+          <button type="button" class="button button--main" id="tune">Play the tune</button>
+          <button type="button" class="button" id="file-button">Play a file</button>
+          <button type="button" class="button" id="mic">Use microphone</button>
+          <button type="button" class="button" id="stop" disabled>Stop</button>
+          <input type="file" id="file" accept="audio/*" hidden>
+          <div class="volume"><label for="volume">Volume</label><input type="range" id="volume" min="0" max="100" value="60"></div>
+        </div>
+        <p class="message" id="message" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

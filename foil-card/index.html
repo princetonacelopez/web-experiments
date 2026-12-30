@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Foil card | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A trading card with a foil front. Tilt it and the colours slide across the surface.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Foil card</h1>
+        <p>A trading card with a foil front. Tilt it and the colours slide across the surface.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/foil-card">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move over the card to tilt it, click to turn it over</dd>
+          <dt>Touch</dt>
+          <dd>Drag to tilt, tap to turn over. Or let it follow the phone.</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the card. Arrow keys tilt, Enter turns it over, Escape levels it.</dd>
+          <dt>Screen reader</dt>
+          <dd>The side that shows is read, and turning it over is announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="scene" id="scene">
+          <div class="card" id="card" tabindex="0" role="group" aria-label="Trading card. Arrow keys tilt it, Enter turns it over.">
+            <div class="side front" id="front"><div class="face">
+              <header><strong id="name"></strong><span id="number"></span></header>
+              <div class="art"><img id="picture" alt="" draggable="false"></div>
+              <footer><span id="kind"></span></footer>
+              <div class="foil"></div>
+              <div class="shine"></div>
+            </div></div>
+            <div class="side back" id="back"><h2 id="back-name"></h2><dl id="facts"></dl></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="button" id="turn">Turn over</button>
+          <button type="button" class="button" id="next">Next card</button>
+          <button type="button" class="button" id="tilt" aria-pressed="false" hidden>Follow the phone</button>
+        </div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+.wrap {
+  --w: 480px;
+}
+
+.each {
+  margin-bottom: 40px;
+}
+
+.each h2 {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.figure {
+  display: flex;
+  height: 1.15em;
+  overflow: hidden;
+  font-size: clamp(2.75rem, 13.5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.slot {
+  position: relative;
+  width: 0.66em;
+  overflow: hidden;
+  text-align: center;
+  transition: width 0.4s var(--ease), opacity 0.3s ease;
+}
+
+.slot.is-mark {
+  width: 0.27em;
+}
+
+.slot.is-sign {
+  width: 0.8em;
+}
+
+.slot.is-gone {
+  width: 0;
+  opacity: 0;
+}
+
+.reel {
+  display: block;
+  translate: 0 calc(var(--n) * -1.15em);
+  transition: translate 0.7s var(--ease);
+  transition-delay: calc(var(--place) * 35ms);
+}
+
+.reel i {
+  display: block;
+  height: 1.15em;
+  font-style: normal;
+}
+
+.fields {
+  display: grid;
+  gap: 24px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.field label,
+.field .name {
+  font-weight: 500;
+}
+
+.field input[type="number"] {
+  width: 9rem;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-input);
+  background: var(--surface);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.field input[type="range"] {
+  grid-column: 1 / -1;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 44px 3rem 44px;
+  align-items: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper .button {
+  padding: 0;
+  font-size: 1.25rem;
+}

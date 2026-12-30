@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adaptive card | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="One ferry ticket, three designs. Drag its edge and it picks the one that fits.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Adaptive card</h1>
+        <p>One ferry ticket, three designs. Drag its edge and it picks the one that fits.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/adaptive-card">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag the right edge of the ticket, or the slider</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the slider, then the arrow keys</dd>
+          <dt>Screen reader</dt>
+          <dd>A slider for the width. The ticket always reads in the same order.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="width">
+          <label for="size">Width</label>
+          <input type="range" id="size" min="200" max="720" value="640">
+          <output id="size-value" for="size"></output>
+        </div>
+        <div class="frame" id="frame">
+          <article class="ticket" aria-label="Ferry ticket">
+            <img class="photo" src="../shared/photos/bahamas.webp" alt="" draggable="false">
+            <p class="when">Saturday 16 January</p>
+            <div class="ends">
+              <div><strong>9:40</strong><small>Ferry pier</small></div>
+              <span class="way"></span>
+              <div><strong>11:05</strong><small>Isla Banayad</small></div>
+            </div>
+            <dl class="extra">
+              <div><dt>Seats</dt><dd>Upper deck, 2</dd></div>
+              <div><dt>Boat</dt><dd>Blue Heron</dd></div>
+              <div><dt>Price</dt><dd>₱480</dd></div>
+            </dl>
+            <div class="code"><svg id="bars" viewBox="0 0 84 150" fill="currentColor" aria-hidden="true"></svg></div>
+          </article>
+          <div class="edge" id="edge" aria-hidden="true"></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

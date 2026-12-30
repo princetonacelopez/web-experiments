@@ -1,0 +1,129 @@
+.wrap {
+  --w: 520px;
+}
+
+.file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  align-items: center;
+  gap: 24px;
+  min-height: 84px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.file small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.get {
+  position: relative;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--fill-strong);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.get:focus-visible {
+  border-radius: 24px;
+}
+
+/* The bar is the button's own background, filling up */
+.level {
+  position: absolute;
+  inset: 0;
+  background: light-dark(#1f7a5c, #2c8f6d);
+  transform: scaleX(var(--done, 0));
+  transform-origin: left;
+}
+
+.words,
+.words-over {
+  grid-area: 1 / 1;
+}
+
+.words-over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  clip-path: inset(0 calc(100% - var(--done, 0) * 100%) 0 0);
+}
+
+.get.is-busy .stop {
+  opacity: 0;
+}
+
+.stop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: light-dark(#e9e8e4, #2a2a2a);
+  opacity: 0;
+}
+
+.get:not(.is-busy) .stop {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .get.is-busy:hover .stop {
+    opacity: 1;
+  }
+
+  .get:not(.is-busy, .is-done):hover {
+    background: var(--rule-strong);
+  }
+}
+
+.get.is-busy:focus-visible .stop {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .get {
+    transition: width 0.4s var(--ease), background 0.2s ease;
+  }
+
+  .get.is-done {
+    width: 104px;
+  }
+
+  .get.is-done svg path {
+    stroke-dasharray: 24;
+    animation: tick 0.35s 0.15s ease-out both;
+  }
+}
+
+.get.is-done {
+  width: 104px;
+}
+
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes tick {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+.foot {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}

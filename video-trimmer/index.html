@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Video trimmer | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Cut a clip out of a video and save it as a new file, without uploading anything.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Video trimmer</h1>
+        <p>Cut a clip out of a video and save it as a new file, without uploading anything.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/video-trimmer">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag either end, or the part in the middle</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to an end, then the arrow keys. Shift moves a whole second.</dd>
+          <dt>Screen reader</dt>
+          <dd>Both ends are sliders that say the time</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <video id="video" muted playsinline preload="auto" aria-label="Preview"></video>
+        <div class="strip" id="strip">
+          <canvas id="frames" aria-hidden="true"></canvas>
+          <div class="cut is-before"></div>
+          <div class="cut is-after"></div>
+          <div class="chosen" id="chosen"></div>
+          <div class="handle is-start" id="start" role="slider" tabindex="0" aria-label="Start"></div>
+          <div class="handle is-end" id="end" role="slider" tabindex="0" aria-label="End"></div>
+          <div class="head"></div>
+        </div>
+        <p class="times"><span id="from"></span><span id="length"></span><span id="to"></span></p>
+        <div class="bar">
+          <button type="button" class="button" id="play">Play</button>
+          <button type="button" class="button" id="choose">Choose a video</button>
+          <button type="button" class="button button--main" id="save">Save this part</button>
+          <input type="file" id="file" accept="video/*" hidden>
+        </div>
+        <progress id="progress" max="1" value="0" aria-label="Saving" hidden></progress>
+        <p class="message" id="message" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

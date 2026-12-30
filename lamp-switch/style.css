@@ -1,0 +1,66 @@
+.room {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-media);
+}
+
+.room svg {
+  width: 100%;
+  height: auto;
+  min-height: 420px;
+}
+
+.cord {
+  position: absolute;
+  left: calc(50% + 34px - 22px);
+  top: 32%;
+  width: 44px;
+  height: 116px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.cord:active {
+  cursor: grabbing;
+}
+
+.cord::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 0;
+  width: 2px;
+  height: calc(76px + var(--pull, 0px));
+  background: light-dark(#6d5a48, #8e8372);
+}
+
+.cord::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: calc(74px + var(--pull, 0px));
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: light-dark(#c8421c, #ff7a50);
+}
+
+.cord:focus-visible {
+  border-radius: 12px;
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--ink-soft);
+}
+
+/* The circle is drawn by script, so the default cross-fade steps aside */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.is-dimming::view-transition-old(root) {
+  z-index: 1;
+}

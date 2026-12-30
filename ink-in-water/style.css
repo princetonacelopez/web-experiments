@@ -1,0 +1,82 @@
+.tank {
+  position: relative;
+  height: min(68dvh, 620px);
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: #f4f1ea;
+}
+
+.tank canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.tank canvas:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-media);
+}
+
+.tank p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #3b3631;
+  text-align: center;
+}
+
+.brush {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid #171310;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.inks {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inks label {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink-color);
+}
+
+.inks input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.inks label:has(:checked) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.inks label:has(:focus-visible) {
+  outline-width: 4px;
+}

@@ -1,0 +1,106 @@
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tools > div {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 4px;
+}
+
+.tools form {
+  display: grid;
+  flex: 0 1 220px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+}
+
+.tools form label {
+  grid-column: 1 / -1;
+}
+
+.tools label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tools input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-input);
+  background: var(--surface);
+}
+
+.scroller {
+  position: relative;
+  height: min(54dvh, 500px);
+  overflow-y: auto;
+  border-radius: var(--r-tile);
+  background: var(--surface);
+  contain: strict;
+}
+
+.space {
+  position: relative;
+}
+
+.row {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row :is(.number, .port) {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.row.is-target {
+  background: var(--fill-strong);
+}
+
+.none {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+}
+
+.count {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .row {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    padding: 0 14px;
+  }
+
+  .port {
+    display: none;
+  }
+}

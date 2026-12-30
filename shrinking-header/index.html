@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shrinking header | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A tall photo header that becomes a slim bar as you read, driven by scroll position in CSS.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Shrinking header</h1>
+        <p>A tall photo header that becomes a slim bar as you read, driven by scroll position in CSS.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/shrinking-header">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Scroll. The Top link appears once the header is small.</dd>
+          <dt>Wheel</dt>
+          <dd>Scrolls the page</dd>
+          <dt>Touch</dt>
+          <dd>Scroll as usual</dd>
+          <dt>Keyboard</dt>
+          <dd>Scroll with the arrow keys or Space</dd>
+          <dt>Screen reader</dt>
+          <dd>An ordinary article with headings</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <article class="article" id="article">
+        <header class="top">
+          <img src="../shared/photos/etna.webp" width="1200" height="1200" alt="Etna on the coast of Sicily, seen from orbit, with a thin plume of smoke.">
+          <div class="bar column">
+            <h2>Etna from above</h2>
+            <a href="#article">Top</a>
+          </div>
+          <div class="read"></div>
+        </header>
+        <div class="column text">
+          <p>From the ground, Etna is a slope that never seems to end. From orbit it is a grey bump on the edge of Sicily with a thread of smoke tied to it.</p>
+          <p>The crew of space shuttle Discovery took this picture in September 1994. The smoke drifts out over the sea, which tells you the wind that day better than any chart.</p>
+          <h3>A mountain that changes height</h3>
+          <p>Etna is more than 3,300 metres tall, but the number doesn’t hold still. Eruptions build the summit up with ash and lava, and then parts of it fall in. Surveyors have to keep measuring.</p>
+          <p>It is one of the most active volcanoes in the world. Most eruptions are small, and people in the towns below are used to sweeping black sand off their balconies.</p>
+          <h3>Why anyone lives there</h3>
+          <p>Old lava breaks down into very good soil. The lower slopes are covered in vineyards, orange groves and pistachio trees, and there are farms closer to the top than you might expect.</p>
+          <p>Higher up, the trees thin out, then the shrubs, and then there is only rock. In winter that part is under snow, and people ski on it.</p>
+          <h3>Looking at the picture again</h3>
+          <p>Find the pale patch near the coast. That is Catania, the city at the foot of the mountain. Lava reached it in 1669, and some of its buildings are made of the same black stone.</p>
+          <p>Then follow the smoke back to where it starts. That point is a crater wide enough to hold a small village, and from up here you could cover it with a grain of rice.</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

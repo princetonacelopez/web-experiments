@@ -1,0 +1,67 @@
+.wrap {
+  --w: 600px;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rows small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.hold {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+/* The same words in white on red, uncovered from left to right */
+.fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: light-dark(#b3261e, #d8433a);
+  color: #ffffff;
+  clip-path: inset(0 100% 0 0);
+}
+
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button.is-danger {
+  background: light-dark(#b3261e, #c9382f);
+  color: #ffffff;
+}
+
+.none {
+  padding: 24px 0;
+  color: var(--ink-soft);
+}
+
+.undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  margin-top: 24px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--r-tile);
+  background: var(--surface);
+}

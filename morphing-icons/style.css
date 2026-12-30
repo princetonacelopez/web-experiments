@@ -1,0 +1,55 @@
+.icons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.icon {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px 8px 20px;
+  border-radius: var(--r-tile);
+  background: var(--surface);
+}
+
+.icon svg {
+  width: min(100%, 112px);
+  overflow: visible;
+}
+
+.icon path {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon:focus-visible {
+  border-radius: var(--r-tile);
+}
+
+.icon span {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.by-hand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+@media (hover: hover) {
+  .icon:hover {
+    background: var(--fill-strong);
+  }
+}
+
+@media (max-width: 40rem) {
+  .icons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

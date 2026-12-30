@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Particle text | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A word made of 100,000 particles. Brush through it, and every one finds its way back.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Particle text</h1>
+        <p>A word made of 100,000 particles. Brush through it, and every one finds its way back.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/particle-text">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move through the word. Hold the button to push harder.</dd>
+          <dt>Touch</dt>
+          <dd>Drag a finger through the word</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the word, then the arrow keys. Space pushes in place.</dd>
+          <dt>Any</dt>
+          <dd>Type another word below</dd>
+          <dt>Screen reader</dt>
+          <dd>The picture is named by its word</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 960px">
+        <div class="field" id="field"><span class="spot" id="spot" hidden></span></div>
+        <div class="bar">
+          <label>Word<input type="text" id="word" value="Mabuhay" maxlength="16" autocomplete="off" spellcheck="false"></label>
+          <p class="count" id="count"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

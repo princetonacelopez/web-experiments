@@ -1,0 +1,179 @@
+.wrap {
+  --w: 760px;
+}
+
+.width {
+  display: grid;
+  grid-template-columns: auto minmax(0, 320px) 4rem;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.width output {
+  font-variant-numeric: tabular-nums;
+}
+
+.frame {
+  position: relative;
+  width: calc(var(--size) * 1px);
+  max-width: 100%;
+  container: ticket / inline-size;
+}
+
+.edge {
+  position: absolute;
+  top: 0;
+  right: -22px;
+  bottom: 0;
+  width: 22px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.edge::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 24px);
+  left: 8px;
+  width: 5px;
+  height: 48px;
+  border-radius: 3px;
+  background: var(--rule-strong);
+}
+
+.edge:is(:hover, .is-held)::before {
+  background: var(--ink);
+}
+
+/* Narrow: only what you need at the pier */
+.ticket {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: var(--surface);
+}
+
+.ticket .photo,
+.ticket .extra,
+.ticket .code,
+.ticket .way {
+  display: none;
+}
+
+.ends {
+  display: grid;
+  gap: 4px;
+}
+
+.ends strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ends small,
+.extra dt {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.extra {
+  margin: 0;
+}
+
+.extra dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.when {
+  font-weight: 500;
+}
+
+/* Medium: a photo on top, both ends on one line */
+@container ticket (min-width: 320px) {
+  .ticket {
+    gap: 16px;
+    padding: 0 20px 20px;
+  }
+
+  .ticket .photo {
+    display: block;
+    width: calc(100% + 40px);
+    max-width: none;
+    height: 150px;
+    margin-inline: -20px;
+    object-fit: cover;
+  }
+
+  .ends {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ticket .way {
+    display: block;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--rule-strong) 0 6px, transparent 6px 12px);
+  }
+
+  .ticket .extra {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+/* Wide: a real ticket with a stub to scan */
+@container ticket (min-width: 560px) {
+  .ticket {
+    grid-template-columns: 30% minmax(0, 1fr) 128px;
+    grid-template-areas: "photo when code" "photo ends code" "photo extra code";
+    align-items: center;
+    gap: 14px 24px;
+    padding: 0;
+  }
+
+  .ticket .photo {
+    grid-area: photo;
+    width: 100%;
+    height: 100%;
+    min-height: 216px;
+    margin: 0;
+  }
+
+  .when {
+    grid-area: when;
+    padding-top: 20px;
+  }
+
+  .ends {
+    grid-area: ends;
+  }
+
+  .ticket .extra {
+    grid-area: extra;
+    padding-bottom: 20px;
+  }
+
+  .ticket .code {
+    grid-area: code;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    padding-right: 20px;
+    padding-left: 20px;
+    border-left: 2px dashed var(--rule-strong);
+  }
+
+  .code svg {
+    width: 84px;
+    height: 150px;
+  }
+}

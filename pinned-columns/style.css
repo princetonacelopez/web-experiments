@@ -1,0 +1,117 @@
+.scroller {
+  max-height: min(68dvh, 560px);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--r-tile);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  min-width: 88px;
+  height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  text-align: right;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) > * {
+  background: light-dark(#f8f8f6, #1c1c1c);
+}
+
+th {
+  font-weight: 500;
+}
+
+:is(th, td):first-child {
+  text-align: left;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.pin {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  font-weight: 500;
+}
+
+th:first-child .pin {
+  justify-content: flex-start;
+}
+
+.pin:focus-visible {
+  outline-offset: -3px;
+}
+
+.pin svg {
+  flex: none;
+  opacity: 0;
+}
+
+.pin[aria-pressed="true"] svg {
+  opacity: 1;
+}
+
+.is-pinned {
+  position: sticky;
+  left: var(--left);
+  z-index: 1;
+}
+
+thead .is-pinned {
+  z-index: 2;
+}
+
+/* A line under the last column that is actually stuck */
+.is-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px 0 auto;
+  width: 1px;
+  background: var(--rule-strong);
+  box-shadow: 4px 0 8px rgb(0 0 0 / 0.2);
+}
+
+.total {
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .pin:hover {
+    background: var(--fill);
+  }
+
+  .pin:hover svg {
+    opacity: 0.5;
+  }
+
+  .pin[aria-pressed="true"]:hover svg {
+    opacity: 1;
+  }
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}

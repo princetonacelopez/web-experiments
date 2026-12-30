@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photo dither | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Turn a photo into dots of two, three or a few colours, like old print and early screens.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Photo dither</h1>
+        <p>Turn a photo into dots of two, three or a few colours, like old print and early screens.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/photo-dither">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Choose a photo, or drop one on the page</dd>
+          <dt>Touch</dt>
+          <dd>Tap Choose a photo</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each control. Ctrl or Command and V pastes a picture.</dd>
+          <dt>Screen reader</dt>
+          <dd>Ordinary form controls</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap" style="--w: 1000px">
+        <div class="layout">
+          <div class="frame" id="frame"><canvas id="canvas" role="img" aria-label="Io, a moon of Jupiter, in dots"></canvas></div>
+          <div class="panel" id="panel">
+            <fieldset id="palettes"><legend>Colours</legend></fieldset>
+            <fieldset><legend>Pattern</legend>
+              <label class="choice"><input type="radio" name="method" value="atkinson" checked>Atkinson, high contrast</label>
+              <label class="choice"><input type="radio" name="method" value="floyd">Floyd–Steinberg, smooth</label>
+              <label class="choice"><input type="radio" name="method" value="bayer">Bayer, a regular grid</label>
+            </fieldset>
+            <div class="slider"><label class="name" for="size">Dot size</label><output id="size-value" for="size"></output><input type="range" id="size" min="1" max="12" value="4"></div>
+            <div class="slider"><label class="name" for="contrast">Contrast</label><output id="contrast-value" for="contrast"></output><input type="range" id="contrast" min="60" max="180" value="115"></div>
+            <div class="actions">
+              <button type="button" class="button button--main" id="choose">Choose a photo</button>
+              <button type="button" class="button" id="save">Save as PNG</button>
+              <input type="file" id="file" accept="image/*" hidden>
+            </div>
+            <p id="problem" role="alert" hidden></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

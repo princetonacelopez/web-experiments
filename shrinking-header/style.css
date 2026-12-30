@@ -1,0 +1,183 @@
+.article {
+  --tall: 380px;
+  --small: 64px;
+  width: 100%;
+}
+
+/* The header never changes height. It slides up until only its last 64px show,
+   so the text below cannot jump. */
+.top {
+  position: sticky;
+  top: calc(var(--small) - var(--tall));
+  z-index: 1;
+  height: var(--tall);
+  overflow: hidden;
+  background: #101418;
+  color: #ffffff;
+}
+
+.top img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.72));
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: var(--small);
+}
+
+.bar h2 {
+  position: absolute;
+  bottom: 20px;
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: left bottom;
+  scale: var(--large);
+  --large: 3.4;
+}
+
+.bar a {
+  margin-left: auto;
+  padding: 12px 0;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.column {
+  width: 100%;
+  max-width: calc(640px + var(--gutter) * 2);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.text {
+  padding-block: 40px 96px;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.text > * + * {
+  margin-top: 1.1em;
+}
+
+.text h3 {
+  margin-top: 2em;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.read {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 3px;
+  background: #ff7a50;
+  transform-origin: left;
+  scale: 0 1;
+}
+
+@supports (animation-timeline: scroll()) {
+  .article {
+    view-timeline: --article;
+  }
+
+  .top {
+    view-timeline: --top;
+  }
+
+  .bar h2 {
+    animation: shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 60px 400px;
+  }
+
+  .top img {
+    animation: fade linear both;
+    animation-timeline: scroll(root);
+    animation-range: 160px 400px;
+  }
+
+  .bar a {
+    animation: appear linear both;
+    animation-timeline: scroll(root);
+    animation-range: 340px 400px;
+  }
+
+  .read {
+    animation: read linear both;
+    animation-timeline: --article;
+    animation-range: contain;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .bar h2 {
+    transition: scale 0.25s var(--ease);
+  }
+
+  .top.is-small h2 {
+    scale: 1;
+  }
+}
+
+/* The size still follows the scroll, since the reader moves it directly. The
+   photo stays put. */
+@media (prefers-reduced-motion: reduce) {
+  .top img {
+    animation: none;
+  }
+}
+
+@keyframes shrink {
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0.25;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes read {
+  to {
+    scale: 1 1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .article {
+    --tall: 300px;
+  }
+
+  .bar h2 {
+    --large: 2;
+  }
+}

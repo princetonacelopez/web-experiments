@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smooth accordion | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="House rules for a cabin. Each answer opens to its own height, with no script measuring it.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Smooth accordion</h1>
+        <p>House rules for a cabin. Each answer opens to its own height, with no script measuring it.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/smooth-accordion">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a question</dd>
+          <dt>Touch</dt>
+          <dd>Tap a question</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to a question, then Enter or Space</dd>
+          <dt>Screen reader</dt>
+          <dd>Native disclosure widgets</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="top">
+          <h2>Cabin rules</h2>
+          <button type="button" class="button" id="all" hidden>Open all</button>
+        </div>
+        <details name="cabin" open>
+          <summary>When can we arrive?</summary>
+          <div class="answer">From 2 pm. The key is in the grey box beside the door, and the code comes by text message that morning. If your ferry is late, just come when you can.</div>
+        </details>
+        <details name="cabin">
+          <summary>How does the stove work?</summary>
+          <div class="answer">Turn the gas on at the bottle first, then hold the knob in for five seconds while you light it.
+            <ul><li>Matches are in the tin by the window</li><li>Turn the bottle off at night</li><li>The spare bottle is under the stairs</li></ul>
+          </div>
+        </details>
+        <details name="cabin">
+          <summary>Is there Wi-Fi?</summary>
+          <div class="answer">No. Your phone gets a signal at the end of the garden.</div>
+        </details>
+        <details name="cabin">
+          <summary>Where does rubbish go?</summary>
+          <div class="answer">Food scraps go in the green bucket for the neighbour’s chickens. Everything else goes back on the ferry with you, because the island has no collection.</div>
+        </details>
+        <details name="cabin">
+          <summary>What should we do before we leave?</summary>
+          <div class="answer">
+            <ul><li>Strip the beds and leave the sheets on the chair</li><li>Close the shutters on the sea side</li><li>Turn off the gas and the water heater</li><li>Put the key back in the box and spin the numbers</li></ul>
+          </div>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

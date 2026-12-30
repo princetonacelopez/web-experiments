@@ -1,0 +1,157 @@
+.story {
+  view-timeline: --story;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.figure {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+}
+
+.figure svg {
+  width: auto;
+  height: min(84dvh, 720px);
+  overflow: visible;
+}
+
+.part {
+  transition: opacity 0.3s ease;
+}
+
+.figure[data-part] .part:not(.is-named) {
+  opacity: 0.28;
+}
+
+.metal {
+  fill: light-dark(#b9bcb8, #8c918d);
+}
+
+.metal-dark {
+  fill: light-dark(#8f9490, #646965);
+}
+
+.metal-light {
+  fill: light-dark(#dcdedb, #b4b9b5);
+}
+
+.black {
+  fill: light-dark(#23201e, #3a3735);
+}
+
+.rubber {
+  fill: light-dark(#d9674a, #e27a5c);
+}
+
+.step {
+  display: grid;
+  align-content: center;
+  min-height: 86dvh;
+}
+
+.step h2 {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.step p {
+  max-width: 38ch;
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+.step a {
+  width: fit-content;
+  margin-top: 16px;
+  padding-block: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: --story) {
+    .part {
+      animation: apart linear both;
+      animation-timeline: --story;
+      animation-range: contain;
+    }
+  }
+
+  @supports not (animation-timeline: --story) {
+    .part {
+      transition: opacity 0.3s ease, translate 0.7s var(--ease);
+    }
+
+    .figure[data-part] .part {
+      translate: 0 var(--y);
+    }
+  }
+}
+
+/* No movement: the parts are simply laid out from the start */
+@media (prefers-reduced-motion: reduce) {
+  .part {
+    translate: 0 var(--y);
+  }
+}
+
+@keyframes apart {
+  0%,
+  6% {
+    translate: 0 0;
+  }
+
+  20%,
+  82% {
+    translate: 0 var(--y);
+  }
+
+  96%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .figure {
+    z-index: 1;
+    height: 52dvh;
+    background: var(--bg);
+  }
+
+  .figure svg {
+    height: 50dvh;
+  }
+
+  .step {
+    align-content: start;
+    min-height: 62dvh;
+    padding-top: 24px;
+    scroll-margin-top: 52dvh;
+  }
+
+  .step:last-child {
+    min-height: 48dvh;
+  }
+
+  .step h2 {
+    font-size: 1.5rem;
+  }
+}

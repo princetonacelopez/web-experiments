@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voice notes | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Record short notes and scrub through them by their waveform. They stay on your device.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Voice notes</h1>
+        <p>Record short notes and scrub through them by their waveform. They stay on your device.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/voice-notes">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click Record, then drag along a waveform</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each control. Arrow keys move along a waveform.</dd>
+          <dt>Screen reader</dt>
+          <dd>Each waveform is a slider that says the time</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="recorder">
+          <p class="time" id="time" role="timer">0:00</p>
+          <canvas id="meter" aria-hidden="true"></canvas>
+          <button type="button" class="button button--main record" id="record" aria-pressed="false">Record</button>
+          <p class="message" id="message" role="status"></p>
+        </div>
+        <h2 id="heading">Notes</h2>
+        <ul id="list" role="list" aria-labelledby="heading"></ul>
+        <p id="none" hidden>No notes yet</p>
+        <div class="undo" id="undo" hidden><span id="gone"></span><button type="button" class="button" id="back">Bring back</button></div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

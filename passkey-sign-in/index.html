@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Passkey sign-in | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Make a passkey and sign in with it, then see exactly what a website checks.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Passkey sign-in</h1>
+        <p>Make a passkey and sign in with it, then see exactly what a website checks.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/passkey-sign-in">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click the buttons, then follow your device</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab and Enter</dd>
+          <dt>Any</dt>
+          <dd>Use a fingerprint, face, PIN or security key</dd>
+          <dt>Screen reader</dt>
+          <dd>Ordinary form controls. Problems are read out.</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="layout">
+          <div class="card">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="20" r="8" /><path d="M21 20h15v7M30 20v5" /><circle cx="12" cy="20" r="1.5" fill="currentColor" /></svg>
+            <form id="create">
+              <h2>Create a passkey</h2>
+              <p>It replaces a password. Your device keeps it and unlocks it for you.</p>
+              <label>Your name<input type="text" id="user" required maxlength="40" autocomplete="name" value="Ana Reyes"></label>
+              <button type="submit" class="button button--main" id="make">Create passkey</button>
+              <p role="alert"></p>
+            </form>
+            <section id="enter" hidden>
+              <h2>Sign in</h2>
+              <p>There is a passkey for <span data-name></span>.</p>
+              <button type="button" class="button button--main" id="sign-in">Sign in with passkey</button>
+              <button type="button" class="button" data-remove>Start over</button>
+              <p role="alert"></p>
+            </section>
+            <section id="inside" hidden>
+              <h2>Signed in as <span data-name></span></h2>
+              <p>No password was typed, sent or stored.</p>
+              <button type="button" class="button button--main" id="sign-out">Sign out</button>
+              <button type="button" class="button" data-remove>Start over</button>
+            </section>
+          </div>
+          <section class="checks" aria-live="polite">
+            <h2 id="checks-title"></h2>
+            <ul id="checks" role="list"></ul>
+            <p id="about">Nothing here is sent anywhere. The page plays both the website and the visitor, and keeps the public half of your passkey in this browser. You can delete the passkey later in your password manager.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

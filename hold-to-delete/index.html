@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hold to delete | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Hold the button until it fills up. Let go early and nothing happens.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Hold to delete</h1>
+        <p>Hold the button until it fills up. Let go early and nothing happens.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/hold-to-delete">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Hold the button for a little over a second</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Hold Enter or Space</dd>
+          <dt>Any</dt>
+          <dd>A short press asks Keep or Delete instead, for anyone who can’t hold</dd>
+          <dt>Screen reader</dt>
+          <dd>One press gives the same choice</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <h2 id="heading">Playlists</h2>
+        <ul class="rows" id="list" role="list" aria-labelledby="heading"></ul>
+        <p class="none" id="none" hidden>No playlists left</p>
+        <div class="undo" id="undo" hidden>
+          <span id="gone"></span>
+          <button type="button" class="button" id="back">Bring back</button>
+        </div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>
