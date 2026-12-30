@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Self checkout | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Drag something over the glass, or scan what’s in your kitchen.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Self checkout</h1>
+        <p>Drag something over the glass, or scan what’s in your kitchen.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/self-checkout">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag a pack over the glass, or click it</dd>
+          <dt>Touch</dt>
+          <dd>Drag or tap a pack, or use the camera</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to a pack, Enter scans it</dd>
+          <dt>Screen reader</dt>
+          <dd>Each item and price is announced as it is scanned</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="shop">
+        <div class="counter">
+          <ul class="shelf" id="shelf" role="list" aria-label="Things to scan"></ul>
+          <div class="glass" id="glass"><video id="video" playsinline muted hidden></video><i class="beam" aria-hidden="true"></i><p id="hint">Drop something here</p></div>
+          <div class="actions"><button type="button" class="button" id="camera">Scan with my camera</button><p class="said" id="said" role="status"></p></div>
+        </div>
+        <section class="receipt" aria-labelledby="receipt-name">
+          <h2 id="receipt-name">Receipt</h2>
+          <ul id="lines" role="list"></ul>
+          <p class="none" id="none">Nothing scanned yet</p>
+          <p class="total"><span>Total</span><strong id="total">₱0.00</strong></p>
+          <button type="button" class="button" id="clear" disabled>Start again</button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

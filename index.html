@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="./shared/shell.css">
+    <link rel="stylesheet" href="./shared/home.css">
     <style>
       .all { display: grid; gap: 40px; padding: 16px var(--gutter) 64px; }
       .all h2 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
@@ -28,20 +29,24 @@
       @media (max-width: 40rem) { .list a { grid-template-columns: 1fr; } }
     </style>
     <script src="./shared/shell.js"></script>
+    <script type="module" src="./shared/home.js"></script>
   </head>
   <body>
-    <header class="shell">
-      <div>
-        <h1>Web experiments</h1>
-        <p>Small interface experiments made with HTML, CSS, JavaScript and web APIs. No frameworks.</p>
+    <header class="home">
+      <div class="brand">
+        <a class="wordmark" href="./" aria-current="page">Made by Ace</a>
+        <button type="button" class="theme-toggle" aria-label="Switch theme"><span aria-hidden="true"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.930 4.930l1.410 1.410M17.660 17.660l1.410 1.410M2 12h2M20 12h2M6.340 17.660l-1.410 1.410M19.070 4.930l-1.410 1.410"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z"/></svg></span></button>
       </div>
       <nav aria-label="Site">
-        <a href="https://portfolio.princetonacelopez.deno.net">Portfolio</a>
         <a href="https://github.com/princetonacelopez/web-experiments">View code</a>
-        <button type="button" data-theme-toggle>Switch theme</button>
+        <a href="https://portfolio.princetonacelopez.deno.net">Portfolio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </nav>
     </header>
     <main class="all">
+      <div class="intro">
+        <h1>Web experiments</h1>
+        <p>Small interface experiments made with HTML, CSS, JavaScript and web APIs. No frameworks.</p>
+      </div>
       <section aria-labelledby="ai">
         <h2 id="ai">AI</h2>
         <ul class="list" role="list">
@@ -79,6 +84,7 @@
           <li><a href="./emoji-reactions/"><strong>Emoji reactions</strong><span>Hold a message, slide to an emoji and let go.</span></a></li>
           <li><a href="./skeleton-loader/"><strong>Skeleton loader</strong><span>Cards that hold their own shape while they load.</span></a></li>
           <li><a href="./combobox/"><strong>Combobox</strong><span>A search box and a list in one, for one place or several.</span></a></li>
+          <li><a href="./number-scrubber/"><strong>Number scrubber</strong><span>Drag a number as far as you like, past the edge of the screen.</span></a></li>
         </ul>
       </section>
       <section aria-labelledby="motion">
@@ -139,6 +145,8 @@
           <li><a href="./gradient-mixer/"><strong>Gradient mixer</strong><span>Drag points of colour and they blend like paint.</span></a></li>
           <li><a href="./world-sky/"><strong>World sky</strong><span>Six cities, each under its own sky right now.</span></a></li>
           <li><a href="./fractal-zoom/"><strong>Fractal zoom</strong><span>Fly into the Mandelbrot set, drawn by every core you have.</span></a></li>
+          <li><a href="./falling-sand/"><strong>Falling sand</strong><span>Sand, water, fire and seeds, in 9 KB of WebAssembly.</span></a></li>
+          <li><a href="./lantern-field/"><strong>Lantern field</strong><span>Christmas star lanterns to stand among, in VR or on the page.</span></a></li>
         </ul>
       </section>
       <section aria-labelledby="sound">
@@ -148,6 +156,8 @@
           <li><a href="./sound-ridges/"><strong>Sound ridges</strong><span>Sound drawn as a mountain range. Web Audio.</span></a></li>
           <li><a href="./voice-notes/"><strong>Voice notes</strong><span>Record short notes and scrub through their waveforms.</span></a></li>
           <li><a href="./lock-screen-player/"><strong>Lock screen player</strong><span>Music you can run from the lock screen or media keys.</span></a></li>
+          <li><a href="./midi-keys/"><strong>MIDI keys</strong><span>Plug in a piano, or play the one on screen.</span></a></li>
+          <li><a href="./plucked-strings/"><strong>Plucked strings</strong><span>Eight strings worked out one sample at a time.</span></a></li>
         </ul>
       </section>
       <section aria-labelledby="browser-apis">
@@ -175,6 +185,11 @@
           <li><a href="./unread-badge/"><strong>Unread badge</strong><span>An unread count on the app icon and the tab.</span></a></li>
           <li><a href="./share-card/"><strong>Share card</strong><span>Make a picture with words and hand it to another app.</span></a></li>
           <li><a href="./font-drawer/"><strong>Font drawer</strong><span>Every font on your computer, set in your own words.</span></a></li>
+          <li><a href="./flipbook/"><strong>Flipbook</strong><span>Draw page by page, flip through, and find it here tomorrow.</span></a></li>
+          <li><a href="./teleprompter/"><strong>Teleprompter</strong><span>A script that keeps up with your voice.</span></a></li>
+          <li><a href="./which-way/"><strong>Which way</strong><span>Which way to face for Mount Fuji, and how far it is.</span></a></li>
+          <li><a href="./self-checkout/"><strong>Self checkout</strong><span>Drag groceries over the glass and hear the beep.</span></a></li>
+          <li><a href="./picture-windows/"><strong>Picture windows</strong><span>Browser windows as holes in one big photo.</span></a></li>
         </ul>
       </section>
     </main>

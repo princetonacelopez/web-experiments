@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Falling sand | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Pour something, then pour something else on it.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Falling sand</h1>
+        <p>Pour something, then pour something else on it.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/falling-sand">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Hold the button and move to pour</dd>
+          <dt>Touch</dt>
+          <dd>Pour with one finger or several</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move the hand, hold Space to pour</dd>
+          <dt>Screen reader</dt>
+          <dd>Each material is a named choice</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="box">
+        <canvas id="canvas" tabindex="0" role="application" aria-roledescription="sand box" aria-label="Sand box" aria-describedby="how"></canvas>
+        <p class="sr-only" id="how">Arrow keys move the hand, hold space to pour</p>
+        <div class="tools">
+          <fieldset><legend class="sr-only">Pour</legend><div id="kinds"></div></fieldset>
+          <label class="size">Size<input type="range" id="size" min="1" max="16" value="6"></label>
+          <div class="actions"><button type="button" class="button" id="pause">Pause</button><button type="button" class="button" id="empty">Empty</button></div>
+        </div>
+        <p class="speed" id="speed"></p>
+        <p class="sr-only" id="said" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

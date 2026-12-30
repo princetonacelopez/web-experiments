@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plucked strings | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Pull a string and let go, or brush across them all.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Plucked strings</h1>
+        <p>Pull a string and let go, or brush across them all.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/plucked-strings">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click once, then brush across the strings, or pull one and let go</dd>
+          <dt>Touch</dt>
+          <dd>Pull a string or sweep across with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>1 to 8 pluck a string, Space strums</dd>
+          <dt>Screen reader</dt>
+          <dd>The notes of each chord are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="harp">
+        <canvas id="strings" tabindex="0" role="application" aria-roledescription="instrument" aria-label="Eight strings" aria-describedby="how"></canvas>
+        <p class="sr-only" id="how">Keys 1 to 8 pluck a string, space strums them all</p>
+        <div class="tools">
+          <fieldset><legend class="sr-only">Chord</legend><div id="chords"></div></fieldset>
+          <label class="slide">Ring<input type="range" id="ring" min="0" max="1" step="0.01" value="0.7"></label>
+          <label class="slide">Tone<input type="range" id="tone" min="0" max="1" step="0.01" value="0.55"></label>
+          <button type="button" class="button button--main" id="strum">Strum</button>
+        </div>
+        <p class="said" id="said" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

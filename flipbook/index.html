@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flipbook | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Draw, add a page, draw again, then press Play.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Flipbook</h1>
+        <p>Draw, add a page, draw again, then press Play.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/flipbook">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Draw with the button held, click a page to open it</dd>
+          <dt>Touch</dt>
+          <dd>Draw with one finger, or a pen that feels how hard you press</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move the pen, Space puts it down, Ctrl+Z undoes</dd>
+          <dt>Screen reader</dt>
+          <dd>Pages are numbered, and the pen says when it is up or down</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="book">
+        <div class="page"><canvas id="under" aria-hidden="true"></canvas><canvas id="paper" tabindex="0" role="application" aria-roledescription="drawing page" aria-describedby="how"></canvas></div>
+        <p class="sr-only" id="how">Arrow keys move the pen, space puts it down or lifts it</p>
+        <div class="tools">
+          <fieldset class="inks"><legend class="sr-only">Pen</legend><div id="inks"></div></fieldset>
+          <label class="size">Width<input type="range" id="size" min="2" max="40" value="8"></label>
+          <button type="button" class="button" id="undo">Undo</button>
+        </div>
+        <ol class="strip" id="strip" role="list" aria-label="Pages"></ol>
+        <div class="tools">
+          <button type="button" class="button button--main" id="play">Play</button>
+          <label class="size">Pages a second<input type="range" id="rate" min="2" max="24" value="12"></label>
+          <button type="button" class="button" id="add">New page</button>
+          <button type="button" class="button" id="copy">Copy page</button>
+          <button type="button" class="button" id="cut">Delete page</button>
+          <button type="button" class="button" id="fresh">Empty the book</button>
+        </div>
+        <p class="kept" id="kept" role="status"></p>
+        <p class="sr-only" id="said" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

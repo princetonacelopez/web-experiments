@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Picture windows | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Open some windows and drag them around your screen.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Picture windows</h1>
+        <p>Open some windows and drag them around your screen.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/picture-windows">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag a real window, or its copy on the map</dd>
+          <dt>Touch</dt>
+          <dd>Drag the windows on the map</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to a window, arrows move it, Shift and arrows resize it, Delete closes it</dd>
+          <dt>Screen reader</dt>
+          <dd>Windows are numbered, and changes are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="desk">
+        <div class="map" id="map" role="group" aria-label="Your screens"></div>
+        <div class="tools">
+          <button type="button" class="button button--main" id="open">Open a window</button>
+          <button type="button" class="button" id="tidy" disabled>Line them up</button>
+          <button type="button" class="button" id="shut" disabled>Close all</button>
+          <button type="button" class="button" id="ask" hidden>Use all my screens</button>
+          <fieldset><legend class="sr-only">Photo</legend><div id="photos"></div></fieldset>
+        </div>
+        <p class="said" id="said" role="status">Each window is a hole. The photo lies still behind your whole desktop.</p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -42,6 +42,7 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Emoji reactions](./emoji-reactions) | Pointer Events, Popover, Intl.ListFormat |
 | [Skeleton loader](./skeleton-loader) | CSS shape(), Layout Instability API |
 | [Combobox](./combobox) | Form-associated custom elements, ElementInternals |
+| [Number scrubber](./number-scrubber) | Pointer Lock, Pointer Events |
 
 ### Motion
 
@@ -102,6 +103,8 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Gradient mixer](./gradient-mixer) | WebGL 2, OKLab |
 | [World sky](./world-sky) | Temporal, CSS gradients |
 | [Fractal zoom](./fractal-zoom) | Web Workers, transferable buffers |
+| [Falling sand](./falling-sand) | WebAssembly, C, Canvas |
+| [Lantern field](./lantern-field) | WebXR, WebGL 2 |
 
 ### Sound
 
@@ -111,6 +114,8 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Sound ridges](./sound-ridges) | `AnalyserNode` |
 | [Voice notes](./voice-notes) | `MediaRecorder` |
 | [Lock screen player](./lock-screen-player) | Media Session, OfflineAudioContext |
+| [MIDI keys](./midi-keys) | Web MIDI, Web Audio, Canvas |
+| [Plucked strings](./plucked-strings) | AudioWorklet, Canvas |
 
 ### Browser APIs
 
@@ -138,6 +143,11 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Unread badge](./unread-badge) | Badging API, web app manifest, Canvas |
 | [Share card](./share-card) | Web Share, Clipboard, Canvas |
 | [Font drawer](./font-drawer) | Local Font Access, content-visibility |
+| [Flipbook](./flipbook) | Origin private file system, Workers, Canvas |
+| [Teleprompter](./teleprompter) | Speech Recognition |
+| [Which way](./which-way) | Geolocation, Device Orientation, SVG |
+| [Self checkout](./self-checkout) | Barcode Detection, Canvas, getUserMedia |
+| [Picture windows](./picture-windows) | Window Management, postMessage |
 
 ## Run it
 

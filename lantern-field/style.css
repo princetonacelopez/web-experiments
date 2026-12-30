@@ -1,0 +1,100 @@
+.night {
+  position: relative;
+  min-height: calc(100svh - 100px);
+  background: #08091a;
+  color: #fff;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+canvas:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+/* The middle of the view, shown only to people using keys */
+.aim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+canvas:focus-visible + .aim {
+  opacity: 0.8;
+}
+
+.panel {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 24px;
+  left: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  pointer-events: none;
+}
+
+.panel p {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions .button {
+  background: #fff;
+  color: #140700;
+  pointer-events: auto;
+}
+
+.actions .button:not(:disabled):hover {
+  background: #e6e4e0;
+}
+
+.actions .button:focus-visible {
+  outline-color: #fff;
+}
+
+.said {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - var(--gutter) * 2);
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #08091ae6;
+  color: #dcdef0;
+  font-size: 0.875rem;
+  text-align: center;
+  translate: -50%;
+  pointer-events: none;
+}
+
+.said:empty {
+  visibility: hidden;
+}

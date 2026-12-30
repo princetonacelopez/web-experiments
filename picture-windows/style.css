@@ -1,0 +1,111 @@
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: 0 var(--gutter) 40px;
+}
+
+.map {
+  position: relative;
+  width: min(100%, 960px, (100svh - 270px) * var(--shape, 1.6));
+}
+
+.screen {
+  position: absolute;
+  border: 6px solid light-dark(#2a2624, #4a4a4c);
+  border-radius: 12px;
+  background: light-dark(#dcdad5, #1c1c1e);
+}
+
+.screen span {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.pane {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #111;
+  box-shadow: 0 0 0 1px #0003, 0 10px 24px rgb(0 0 0 / 0.28);
+  cursor: grab;
+  touch-action: none;
+}
+
+.pane:active {
+  cursor: grabbing;
+}
+
+.pane:focus-visible {
+  border-radius: 6px;
+}
+
+.pane img {
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset div {
+  display: flex;
+  gap: 6px;
+}
+
+fieldset label {
+  position: relative;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+fieldset img {
+  width: 64px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+fieldset label:has(:checked) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+fieldset label:has(:focus-visible) {
+  outline: 3px solid #2f7fe6;
+  outline-offset: 2px;
+}
+
+.said {
+  min-height: 1.6em;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .desk {
+    align-content: start;
+  }
+
+  .map {
+    width: min(100%, 60svh * var(--shape, 1));
+  }
+}

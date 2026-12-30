@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lantern field | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Light one lantern and it passes the light on.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Lantern field</h1>
+        <p>Light one lantern and it passes the light on.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/lantern-field">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag to look around, click a lantern, scroll to look closer</dd>
+          <dt>Touch</dt>
+          <dd>Drag to look, tap a lantern, pinch to look closer</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys look around, Enter lights the one in the middle</dd>
+          <dt>Screen reader</dt>
+          <dd>How many are lit is on the page, and changes are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="night">
+        <canvas id="canvas" tabindex="0" role="application" aria-roledescription="scene" aria-label="Star lanterns hanging over dark water" aria-describedby="how"></canvas>
+        <i class="aim" aria-hidden="true"></i>
+        <p class="sr-only" id="how">Arrow keys look around, Enter lights the lantern in the middle</p>
+        <div class="panel">
+          <p id="count"></p>
+          <div class="actions"><button type="button" class="button" id="out">Put them out</button><button type="button" class="button" id="vr" hidden>Step inside in VR</button><button type="button" class="button" id="ar" hidden>Hang them in my room</button></div>
+        </div>
+        <p class="said" id="said" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

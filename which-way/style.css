@@ -1,0 +1,164 @@
+.way {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 340px);
+  align-items: center;
+  justify-content: center;
+  gap: 32px 64px;
+  padding: 0 var(--gutter) 40px;
+}
+
+.dial {
+  width: min(100%, 100svh - 150px);
+  min-width: min(100%, 420px);
+  margin: 0 auto;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.dial:focus-visible {
+  border-radius: 50%;
+}
+
+.dial svg {
+  width: 100%;
+}
+
+.ring {
+  fill: var(--fill);
+  stroke: none;
+}
+
+.tick {
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+
+.tick--long {
+  stroke: var(--ink-soft);
+}
+
+.point {
+  fill: var(--ink-soft);
+  font-size: calc(18px * var(--big, 1));
+  font-weight: 600;
+}
+
+.point--north {
+  fill: var(--signal);
+}
+
+.way {
+  --signal: light-dark(#c2371b, #ff7a5c);
+}
+
+.dot {
+  fill: var(--ink-muted);
+}
+
+.dot.is-on {
+  fill: var(--signal);
+}
+
+.line {
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.name {
+  fill: var(--ink-soft);
+  font-size: calc(12px * var(--big, 1));
+}
+
+.name.is-on {
+  fill: var(--ink);
+  font-size: calc(15px * var(--big, 1));
+  font-weight: 600;
+}
+
+.you {
+  fill: var(--ink);
+}
+
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-input);
+  background: var(--fill);
+  color: var(--ink);
+  font: 500 0.875rem var(--font-sans);
+}
+
+select option {
+  background: var(--surface);
+}
+
+.said {
+  min-height: 3.2em;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.places button {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% + 20px);
+  min-height: 40px;
+  margin-inline: -10px;
+  padding: 0 10px;
+  border-radius: var(--r-input);
+  text-align: left;
+}
+
+.places svg {
+  width: 18px;
+  fill: var(--ink-muted);
+}
+
+.places .far {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.places [aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.places [aria-pressed="true"] svg {
+  fill: var(--signal);
+}
+
+@media (hover: hover) {
+  .places button:hover {
+    background: var(--fill);
+  }
+}
+
+@media (max-width: 860px) {
+  .way {
+    grid-template-columns: minmax(0, 480px);
+  }
+
+  .places button {
+    min-height: 44px;
+  }
+}

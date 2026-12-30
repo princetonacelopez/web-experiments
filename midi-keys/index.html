@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MIDI keys | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Plug in a MIDI keyboard, or play the keys on screen.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>MIDI keys</h1>
+        <p>Plug in a MIDI keyboard, or play the keys on screen.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/midi-keys">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Press a key, slide to the next, lower down is louder</dd>
+          <dt>Touch</dt>
+          <dd>Play with several fingers at once</dd>
+          <dt>Keyboard</dt>
+          <dd>A to L play like piano keys, or Tab in and use the arrows and Enter</dd>
+          <dt>Screen reader</dt>
+          <dd>Keys are named, and connected keyboards are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="piano">
+        <div class="top">
+          <p class="chord" id="chord" aria-hidden="true"></p>
+          <div class="actions"><button type="button" class="button button--main" id="connect">Connect a MIDI keyboard</button><button type="button" class="button" id="tune">Play a tune</button></div>
+        </div>
+        <canvas id="roll" aria-hidden="true"></canvas>
+        <div class="keys" id="keys" role="group" aria-label="Piano keys"></div>
+        <p class="said" id="said" role="status">Click the keys, or use the middle row of your keyboard from A to K.</p>
+      </div>
+    </main>
+  </body>
+</html>

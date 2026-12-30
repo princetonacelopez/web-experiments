@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teleprompter | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Read the script aloud and it follows you.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Teleprompter</h1>
+        <p>Read the script aloud and it follows you.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/teleprompter">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click any word to go there</dd>
+          <dt>Touch</dt>
+          <dd>Tap a word, or swipe the script</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move by word and line, Space rolls or stops, Home goes to the top</dd>
+          <dt>Screen reader</dt>
+          <dd>The next word is announced when you move by hand</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="prompter">
+        <div class="glass" id="glass" tabindex="0" role="group" aria-label="Script" aria-describedby="how"><p id="words"></p></div>
+        <p class="sr-only" id="how">Arrow keys move along the script</p>
+        <label class="edit" id="edit" hidden>Script<textarea id="script" rows="10"></textarea></label>
+        <div class="desk">
+          <button type="button" class="button button--main" id="listen">Follow my voice</button>
+          <button type="button" class="button" id="roll">Roll at a steady pace</button>
+          <button type="button" class="button" id="top">Back to the top</button>
+          <button type="button" class="button" id="write" aria-expanded="false" aria-controls="edit">Edit script</button>
+          <label class="pace">Words a minute<input type="range" id="pace" min="60" max="240" step="10" value="140"><output id="pace-now">140</output></label>
+          <label class="flip"><input type="checkbox" id="flip">Mirror for glass</label>
+        </div>
+        <p class="said" id="said" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>
