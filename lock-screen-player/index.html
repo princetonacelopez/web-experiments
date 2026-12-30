@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lock screen player | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Press play, then control it from your lock screen or media keys.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Lock screen player</h1>
+        <p>Press play, then control it from your lock screen or media keys.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/lock-screen-player">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click the waveform to jump</dd>
+          <dt>Touch</dt>
+          <dd>Drag along the waveform, or use the lock screen</dd>
+          <dt>Keyboard</dt>
+          <dd>Space plays, arrow keys on the waveform jump five seconds, media keys work too</dd>
+          <dt>Screen reader</dt>
+          <dd>Position is read as time, and buttons say what they will do</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="player" id="player">
+        <div class="art" id="art" aria-hidden="true"></div>
+        <div class="deck">
+          <div class="names"><h2 id="title"></h2><p id="set"></p></div>
+          <div class="wave"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="Position"></div>
+          <div class="times"><span id="now">0:00</span><span id="length">0:00</span></div>
+          <div class="keys"><button type="button" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.500v13L9 12zM5 5.500h2v13H5z"/></svg></button><button type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M7 4.500v15L20 12z"/><path class="bars" d="M6 5h4.200v14H6zM13.800 5H18v14h-4.200z"/></svg></button><button type="button" id="next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500v13L15 12zM17 5.500h2v13h-2z"/></svg></button></div>
+          <ol class="tracks" id="tracks" role="list"></ol>
+          <p class="state" id="state" role="status"></p>
+        </div>
+        <audio id="audio" preload="auto"></audio>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+.wrap {
+  --w: 560px;
+}
+
+.wrap h2 {
+  margin-bottom: 24px;
+}
+
+.chat {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.message.is-mine {
+  justify-items: end;
+}
+
+.who {
+  padding-inline: 14px;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 88%;
+}
+
+.is-mine .line {
+  flex-direction: row-reverse;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--fill);
+  transition: scale 0.3s var(--ease);
+  text-wrap: pretty;
+  -webkit-touch-callout: none;
+}
+
+.is-mine .bubble {
+  background: light-dark(#1f5fd1, #2a62c4);
+  color: #fff;
+}
+
+.bubble.is-held {
+  scale: 0.96;
+}
+
+.bubble img {
+  width: calc(100% + 16px);
+  max-width: none;
+  height: auto;
+  margin: -4px -8px 8px;
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.react {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ink-muted);
+}
+
+.react svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+/* Hidden until the pointer is near, but always there for touch and keyboard */
+@media (hover: hover) {
+  .react:hover {
+    background: var(--fill);
+    color: var(--ink);
+  }
+
+  .message:not(:hover, :focus-within, .is-open) .react {
+    opacity: 0;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-inline: 8px;
+}
+
+.chips:empty {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: var(--fill);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed="true"] {
+  background: light-dark(#dbe6fb, #1d3355);
+  color: light-dark(#123c8a, #cfe0ff);
+}
+
+.chip i {
+  font-size: 1.0625rem;
+  font-style: normal;
+}
+
+.tray {
+  --half: calc(var(--at, 0) * 1px);
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow), 0 0 0 1px var(--rule);
+  transform-origin: var(--half) 100%;
+  overflow: visible;
+}
+
+.tray:popover-open {
+  display: flex;
+  align-items: center;
+}
+
+.picks {
+  display: flex;
+}
+
+.pick {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  line-height: 1;
+  touch-action: none;
+}
+
+.pick span {
+  transition: scale 0.25s var(--ease), translate 0.25s var(--ease);
+  transform-origin: 50% 100%;
+}
+
+.pick[aria-pressed="true"] {
+  background: light-dark(#dbe6fb, #1d3355);
+}
+
+.pick:is(:hover, :focus-visible, .is-near) span {
+  scale: 1.4;
+  translate: 0 -6px;
+}
+
+.tray input {
+  width: 98px;
+  height: 40px;
+  margin-inline: 6px 4px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--fill);
+}
+
+.tray input::placeholder {
+  color: var(--ink-muted);
+}
+
+.tray input[aria-invalid="true"] {
+  outline: 2px solid light-dark(#c02626, #ff8a80);
+}
+
+.fly {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .pick {
+    width: 41px;
+  }
+
+  .tray input {
+    width: 84px;
+    padding-inline: 8px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble.is-held,
+  .pick:is(:hover, :focus-visible, .is-near) span {
+    scale: 1;
+    translate: none;
+  }
+}

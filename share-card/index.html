@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Share card | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Write something, drag it into place and share the picture.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Share card</h1>
+        <p>Write something, drag it into place and share the picture.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/share-card">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag the words on the card</dd>
+          <dt>Touch</dt>
+          <dd>Drag the words, then Share card opens your phone’s own panel</dd>
+          <dt>Keyboard</dt>
+          <dd>Focus the card and use the arrow keys</dd>
+          <dt>Screen reader</dt>
+          <dd>The card is described with its photo and its words</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="maker">
+        <div class="frame"><canvas id="card" tabindex="0" role="img" aria-describedby="how"></canvas><p class="sr-only" id="how">Arrow keys move the words</p></div>
+        <div class="tools">
+          <label class="words" for="words">Words<textarea id="words" rows="3" maxlength="120">The last boat leaves at five. We are not on it.</textarea></label>
+          <fieldset class="photos"><legend>Photo</legend><div id="photos"></div></fieldset>
+          <fieldset class="shapes"><legend>Shape</legend><label><input type="radio" name="shape" value="1080x1350" checked>Post</label><label><input type="radio" name="shape" value="1080x1920">Story</label><label><input type="radio" name="shape" value="1080x1080">Square</label></fieldset>
+          <div class="actions"><button type="button" class="button button--main" id="share">Share card</button><button type="button" class="button" id="copy">Copy picture</button><button type="button" class="button" id="save">Save picture</button></div>
+          <p class="said" id="said" role="status"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

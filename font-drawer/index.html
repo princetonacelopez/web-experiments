@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Font drawer | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Type your own words and see them in every font you have.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Font drawer</h1>
+        <p>Type your own words and see them in every font you have.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/font-drawer">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Type, drag the size, press Keep on top</dd>
+          <dt>Touch</dt>
+          <dd>The same, with the fonts your phone has</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab through the fields and rows</dd>
+          <dt>Screen reader</dt>
+          <dd>The number of fonts is announced as you search</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="bar">
+          <label for="sample">Your words<input id="sample" value="Halo-halo, ₱95" maxlength="60" autocomplete="off"></label>
+          <label for="find">Find a font<input type="search" id="find" autocomplete="off"></label>
+          <label for="size">Size<input type="range" id="size" min="20" max="120" value="56"></label>
+        </div>
+        <div class="offer" id="offer"><p id="offer-words"></p><button type="button" class="button button--main" id="open">Show every font</button></div>
+        <p class="count" id="count" role="status"></p>
+        <ul class="fonts" id="fonts" role="list"></ul>
+      </div>
+    </main>
+  </body>
+</html>

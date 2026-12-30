@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Combobox | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Type a few letters of a place. The dots light up as you search.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Combobox</h1>
+        <p>Type a few letters of a place. The dots light up as you search.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/combobox">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click the field and pick from the list</dd>
+          <dt>Touch</dt>
+          <dd>Tap the field, tap a stop to remove it</dd>
+          <dt>Keyboard</dt>
+          <dd>Type, then arrow keys and Enter, Backspace removes the last stop</dd>
+          <dt>Screen reader</dt>
+          <dd>The field, the number of matches and the highlighted place are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="plan">
+        <form id="trip">
+          <div class="field"><label for="from" id="from-label">From</label><combo-box id="from" name="from" required value="Manila"></combo-box></div>
+          <div class="field"><label for="stops">Stops</label><combo-box id="stops" name="stops" multiple max="5"></combo-box></div>
+          <div class="field"><label for="to">To</label><combo-box id="to" name="to" required></combo-box></div>
+          <div class="actions"><button class="button button--main">Show route</button><button type="reset" class="button">Reset</button></div>
+          <p class="result" id="result" role="status"></p>
+        </form>
+        <svg class="map" id="map" viewBox="0 0 400 560" role="img" aria-label="Map of 45 places in the Philippines"></svg>
+      </div>
+    </main>
+  </body>
+</html>

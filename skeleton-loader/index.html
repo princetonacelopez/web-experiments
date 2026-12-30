@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skeleton loader | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Load the page both ways and compare how much it jumps.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Skeleton loader</h1>
+        <p>Load the page both ways and compare how much it jumps.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/skeleton-loader">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Choose a way to wait and press Load again</dd>
+          <dt>Touch</dt>
+          <dd>Tap the same controls</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab and arrow keys</dd>
+          <dt>Screen reader</dt>
+          <dd>Loading is announced once, and the placeholders stay silent</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="bar">
+          <fieldset><legend>While loading, show</legend><label><input type="radio" name="wait" value="shape" checked>The same shape</label><label><input type="radio" name="wait" value="nothing">Nothing</label></fieldset>
+          <button type="button" class="button button--main" id="again">Load again</button>
+        </div>
+        <p class="moved" id="moved">Layout shift <output id="shift">0.000</output></p>
+        <p class="sr-only" id="said" role="status"></p>
+        <div class="cards" id="cards"></div>
+        <p class="after">Photos from Pexels</p>
+      </div>
+    </main>
+  </body>
+</html>

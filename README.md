@@ -39,6 +39,9 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Seen once](./seen-once) | Pointer Events, camera |
 | [Growing dialog](./growing-dialog) | `dialog`, Web Animations API |
 | [Code lint](./code-lint) | CSS Custom Highlight API |
+| [Emoji reactions](./emoji-reactions) | Pointer Events, Popover, Intl.ListFormat |
+| [Skeleton loader](./skeleton-loader) | CSS shape(), Layout Instability API |
+| [Combobox](./combobox) | Form-associated custom elements, ElementInternals |
 
 ### Motion
 
@@ -57,6 +60,7 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Image trail](./image-trail) | Web Animations API, coalesced events |
 | [Scroll marquee](./scroll-marquee) | `requestAnimationFrame`, Pointer Events |
 | [Departure board](./departure-board) | Web Animations API, Temporal |
+| [Sticker sheet](./sticker-sheet) | CSS masks and clip-path, Pointer Events |
 
 ### Scroll and layout
 
@@ -97,6 +101,7 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Tin label](./tin-label) | HTML in canvas, WebGL 2 |
 | [Gradient mixer](./gradient-mixer) | WebGL 2, OKLab |
 | [World sky](./world-sky) | Temporal, CSS gradients |
+| [Fractal zoom](./fractal-zoom) | Web Workers, transferable buffers |
 
 ### Sound
 
@@ -105,6 +110,7 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Step sequencer](./step-sequencer) | Web Audio |
 | [Sound ridges](./sound-ridges) | `AnalyserNode` |
 | [Voice notes](./voice-notes) | `MediaRecorder` |
+| [Lock screen player](./lock-screen-player) | Media Session, OfflineAudioContext |
 
 ### Browser APIs
 
@@ -128,6 +134,10 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Phrase book](./phrase-book) | Service worker, web app manifest |
 | [Device status](./device-status) | Battery, Network, Screen Wake Lock and more |
 | [Page curtain](./page-curtain) | Navigation API |
+| [Push message](./push-message) | Push, Notifications, Service worker, Web Crypto |
+| [Unread badge](./unread-badge) | Badging API, web app manifest, Canvas |
+| [Share card](./share-card) | Web Share, Clipboard, Canvas |
+| [Font drawer](./font-drawer) | Local Font Access, content-visibility |
 
 ## Run it
 

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fractal zoom | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Scroll into any edge, or pick a place and fly there.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Fractal zoom</h1>
+        <p>Scroll into any edge, or pick a place and fly there.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/fractal-zoom">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Scroll to zoom, drag to move, double-click to dive</dd>
+          <dt>Touch</dt>
+          <dd>Drag with one finger, pinch with two</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move, plus and minus zoom, 0 goes back</dd>
+          <dt>Screen reader</dt>
+          <dd>Places and how far they are magnified are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="view" id="view">
+        <canvas id="canvas" tabindex="0" role="img" aria-label="The Mandelbrot set" aria-describedby="where"></canvas>
+        <div class="panel">
+          <p id="where" class="where"><strong id="depth">×1</strong><span id="work"></span></p>
+          <div class="places" role="group" aria-label="Go to" id="places"></div>
+          <div class="steps"><button type="button" id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+        </div>
+      </div>
+      <p class="sr-only" id="said" role="status"></p>
+    </main>
+  </body>
+</html>

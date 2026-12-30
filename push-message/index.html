@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Push message | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Write a notification, then send it from here or from a terminal.">
+    <link rel="icon" href="./icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="theme-color" content="#1f6feb">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Push message</h1>
+        <p>Write a notification, then send it from here or from a terminal.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/push-message">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Fill in the form and press Send</dd>
+          <dt>Touch</dt>
+          <dd>The same, and on iPhone only from the Home Screen</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab through the form, Enter sends</dd>
+          <dt>Screen reader</dt>
+          <dd>Results are announced, and the preview is labelled as one</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="compose">
+          <form id="form">
+            <label for="title">Title<input id="title" maxlength="60" value="Your boat is boarding" required></label>
+            <label for="body">Message<textarea id="body" rows="2" maxlength="160">Gate 3, bangka Marikit. Leaves in 15 minutes.</textarea></label>
+            <div class="two"><label for="one">First button<input id="one" maxlength="20" value="On my way"></label><label for="two">Second button<input id="two" maxlength="20" value="Hold for me"></label></div>
+          </form>
+          <div class="look"><p class="look-title" id="look-title">Roughly how it will look</p><div class="note" role="group" aria-labelledby="look-title"><img src="./icon-192.png" alt="" width="44" height="44"><div><strong id="p-title"></strong><p id="p-body"></p></div><p class="note-buttons" id="p-buttons"></p></div></div>
+        </div>
+        <section aria-labelledby="h-now"><h2 id="h-now">From this page</h2><p>Your browser asks first. The message can wait ten seconds, so you have time to switch away.</p><div class="actions"><button type="submit" form="form" class="button button--main" value="0">Send now</button><button type="submit" form="form" class="button" value="10">Send in 10 seconds</button></div></section>
+        <section aria-labelledby="h-far"><h2 id="h-far">From anywhere else</h2><p id="far-words">Get an address for this browser, then send to it from a terminal. It arrives even after you close this page.</p><div class="actions"><button type="button" class="button" id="listen">Get an address</button><button type="button" class="button" id="stop" hidden>Remove the address</button></div>
+          <div id="command-box" hidden><pre tabindex="0" aria-label="Command to run in a terminal"><code id="command"></code></pre><button type="button" class="button" id="copy">Copy command</button></div></section>
+        <p class="said" id="said" role="status"></p>
+        <section aria-labelledby="h-log"><h2 id="h-log">What came back</h2><ul id="log" role="list"></ul><p id="quiet">Press a notification or one of its buttons and it shows up here.</p></section>
+      </div>
+    </main>
+  </body>
+</html>

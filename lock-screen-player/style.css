@@ -1,0 +1,190 @@
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 420px);
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 32px 72px;
+  padding: 8px var(--gutter) 48px;
+}
+
+.art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: var(--fill);
+  box-shadow: var(--shadow);
+  scale: 0.92;
+  transition: scale 0.6s var(--ease);
+}
+
+.is-playing .art {
+  scale: 1;
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.06;
+  transition: opacity 0.5s, scale 0.9s var(--ease);
+}
+
+.art img.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.deck {
+  min-width: 0;
+}
+
+.names h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.names p,
+.times {
+  color: var(--ink-muted);
+}
+
+.wave {
+  position: relative;
+  height: 64px;
+  margin-top: 20px;
+}
+
+.wave canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.wave input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+
+.wave:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 12px 0 20px;
+}
+
+.keys button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.keys #play {
+  width: 68px;
+  height: 68px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.keys button:active {
+  scale: 0.94;
+}
+
+.keys button:focus-visible {
+  border-radius: 50%;
+}
+
+.keys svg {
+  width: 26px;
+  fill: currentColor;
+}
+
+.bars,
+.is-playing .tri {
+  display: none;
+}
+
+.is-playing .bars {
+  display: inline;
+}
+
+.tracks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tracks button {
+  display: flex;
+  justify-content: space-between;
+  width: calc(100% + 24px);
+  min-height: 44px;
+  margin-inline: -12px;
+  padding: 0 12px;
+  align-items: center;
+  border-radius: var(--r-input);
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.tracks span {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracks [aria-current="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .tracks button:hover,
+  .keys button:not(#play):hover {
+    background: var(--fill);
+  }
+}
+
+.state {
+  min-height: 1.6em;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 800px) {
+  .player {
+    grid-template-columns: minmax(0, 440px);
+  }
+
+  .art {
+    width: min(100%, 38svh);
+    margin-inline: auto;
+  }
+
+  .names {
+    text-align: center;
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emoji reactions | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Hold a message, slide to an emoji and let go.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Emoji reactions</h1>
+        <p>Hold a message, slide to an emoji and let go.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/emoji-reactions">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Hover a message and press the face, or hold the message</dd>
+          <dt>Touch</dt>
+          <dd>Hold, slide to an emoji and let go, or tap one</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to the face button, arrow keys along the row, Escape closes</dd>
+          <dt>Screen reader</dt>
+          <dd>Reactions are read with the names of who left them</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <h2>Saturday hike</h2>
+        <ol class="chat" id="chat" role="list"></ol>
+        <div class="tray" id="tray" role="toolbar" aria-label="Reactions" popover="manual">
+          <div class="picks" id="picks"></div>
+          <form id="other"><label class="sr-only" for="any">Any other emoji</label><input id="any" autocomplete="off" placeholder="Other" enterkeyhint="done"></form>
+        </div>
+        <p class="sr-only" id="said" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

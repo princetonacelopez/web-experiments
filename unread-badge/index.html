@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unread badge | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Read a letter and watch the number change on the icon and the tab.">
+    <link rel="icon" href="./icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="theme-color" content="#ffb627">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Unread badge</h1>
+        <p>Read a letter and watch the number change on the icon and the tab.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/unread-badge">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a letter to mark it read or unread</dd>
+          <dt>Touch</dt>
+          <dd>Tap a letter</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab and Enter</dd>
+          <dt>Screen reader</dt>
+          <dd>The number left is announced after each change</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="room">
+        <div class="shown">
+          <div class="app"><img src="./icon-512.png" alt="" width="148" height="148"><span id="bubble" aria-hidden="true"></span></div>
+          <p class="tab" aria-hidden="true"><img id="tab-icon" alt="" width="16" height="16"><span id="tab-title"></span></p>
+          <p class="state" id="state"></p>
+        </div>
+        <section aria-labelledby="inbox">
+          <div class="bar"><h2 id="inbox">Inbox</h2><div><button type="button" class="button" id="more">New letter</button><button type="button" class="button" id="all">Mark all read</button></div></div>
+          <ul class="letters" id="letters" role="list"></ul>
+          <label class="dot"><input type="checkbox" id="dot">Show a dot, not a number</label>
+          <p class="sr-only" id="said" role="status"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
