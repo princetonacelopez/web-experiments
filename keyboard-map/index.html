@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keyboard map | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Your keyboard, with the letters it really types. Type and see which keys you use most.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Keyboard map</h1>
+        <p>Your keyboard, with the letters it really types. Type and see which keys you use most.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/keyboard-map">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click keys to type</dd>
+          <dt>Touch</dt>
+          <dd>Tap keys to type</dd>
+          <dt>Keyboard</dt>
+          <dd>Type in the field. Tab leaves it as usual.</dd>
+          <dt>Screen reader</dt>
+          <dd>The field is an ordinary text field and the keys are buttons</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <label for="text">Type anything</label>
+        <textarea id="text" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false">magandang umaga, kumain ka na ba?</textarea>
+        <div class="keys" id="keys" role="group" aria-label="Keyboard"></div>
+        <div class="under"><p id="fact"></p><button type="button" class="button" id="clear">Start over</button></div>
+        <p class="source" id="source"></p>
+      </div>
+    </main>
+  </body>
+</html>

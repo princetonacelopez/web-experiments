@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent run | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Follow an assistant as it plans a trip. It asks before it pays for anything.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Agent run</h1>
+        <p>Follow an assistant as it plans a trip. It asks before it pays for anything.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/agent-run">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a step to see what happened, then approve or refuse</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each step, Enter opens it</dd>
+          <dt>Screen reader</dt>
+          <dd>Each step is announced as it finishes, and the request takes focus</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <blockquote class="request"><p>Plan a weekend in Batanes for the two of us in the middle of February. We can spend ₱45,000. Ask me before you pay for anything.</p></blockquote>
+        <div class="head">
+          <h2>Weekend in Batanes for two</h2>
+          <p id="sum">Ready to start</p>
+        </div>
+        <ol class="steps" id="steps" role="list"></ol>
+        <section class="result" id="result" hidden aria-labelledby="result-heading"></section>
+        <div class="tools">
+          <button type="button" class="button button--main" id="start">Start</button>
+          <button type="button" class="button" id="stop" hidden>Stop</button>
+        </div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

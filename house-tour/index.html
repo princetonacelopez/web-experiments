@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>House tour | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Walk from room to room. The trail below is your real browser history.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>House tour</h1>
+        <p>Walk from room to room. The trail below is your real browser history.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/house-tour">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a room, a door or a step in the trail</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each link. Back and forward work as usual.</dd>
+          <dt>Screen reader</dt>
+          <dd>The new room is announced and takes focus</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap house">
+        <svg id="plan" viewBox="0 0 600 400" role="group" aria-label="Floor plan"></svg>
+        <div class="about">
+          <h2 id="room" tabindex="-1"></h2>
+          <p id="text"></p>
+          <p class="doors-label" id="doors-label">Doors</p>
+          <ul class="doors" id="doors" role="list" aria-labelledby="doors-label"></ul>
+        </div>
+        <nav class="trail" id="history" aria-labelledby="trail-heading">
+          <h2 id="trail-heading">Where you have been</h2>
+          <ol id="trail" role="list"></ol>
+        </nav>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

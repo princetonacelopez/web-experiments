@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Freezer tags | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Write what’s in a box onto an NFC tag, then tap it later to see what it is.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Freezer tags</h1>
+        <p>Write what’s in a box onto an NFC tag, then tap it later to see what it is.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/freezer-tags">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag a tag onto the phone, or click it</dd>
+          <dt>Touch</dt>
+          <dd>Tap a tag. On Android, hold a real one to your phone.</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to a tag and press Enter</dd>
+          <dt>Screen reader</dt>
+          <dd>What a tag says is announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap desk">
+        <div class="phone" id="phone">
+          <div class="screen" id="screen"></div>
+        </div>
+        <div class="side">
+          <h2 id="tags-heading">Tags on the boxes</h2>
+          <ul class="tags" id="tags" role="list" aria-labelledby="tags-heading"></ul>
+          <p id="help">Drag a tag to the phone, or tap it.</p>
+          <button type="button" class="button" id="real" hidden>Use real tags</button>
+          <p class="message" id="message" role="status"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

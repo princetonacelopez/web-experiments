@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ripple form | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A real form drawn under water. Every key you press makes a ripple.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Ripple form</h1>
+        <p>A real form drawn under water. Every key you press makes a ripple.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/ripple-form">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Move over the water, click and type as usual</dd>
+          <dt>Touch</dt>
+          <dd>Tap and type as usual</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab, type and press Enter as usual</dd>
+          <dt>Screen reader</dt>
+          <dd>It is an ordinary form with labels</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="water" content="drawable">
+        <div class="under" id="under" drawable>
+          <form id="form">
+            <h2>Swim with us on Sunday</h2>
+            <p>We meet at the blue boat at 6 am.</p>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <label for="level">How far can you swim?</label>
+            <select id="level" name="level"><option>I float</option><option selected>100 metres</option><option>1 kilometre</option></select>
+            <label class="check"><input type="checkbox" name="fins"> I have my own fins</label>
+            <button type="submit" class="button button--main">Save my place</button>
+            <p id="said" role="status"></p>
+          </form>
+        </div>
+      </canvas>
+      <p class="note" id="note" hidden>This browser can’t draw HTML in a canvas yet, so the water is missing. The form works the same.</p>
+    </main>
+  </body>
+</html>

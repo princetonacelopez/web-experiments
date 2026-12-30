@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Folding recipe | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A recipe that rearranges itself when a folding phone is half shut.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Folding recipe</h1>
+        <p>A recipe that rearranges itself when a folding phone is half shut.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/folding-recipe">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag the slider to fold the phone</dd>
+          <dt>Touch</dt>
+          <dd>The same, or fold a real one</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys on the slider</dd>
+          <dt>Screen reader</dt>
+          <dd>The layout and the step are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap kitchen">
+        <div class="device" id="device" data-layout="flat">
+          <div class="half half--top">
+            <div class="pane"><svg id="pan" viewBox="0 0 300 220" aria-hidden="true"></svg></div>
+          </div>
+          <div class="half half--bottom">
+            <div class="pane">
+              <p class="count" id="count"></p>
+              <h2 id="step"></h2>
+              <p class="how" id="how"></p>
+              <div class="moves"><button type="button" class="button" id="back">Back</button><button type="button" class="button button--main" id="next">Next</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="fold">
+          <label for="angle">Fold the phone</label>
+          <input type="range" id="angle" min="80" max="180" value="180">
+          <p id="posture"></p>
+        </div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

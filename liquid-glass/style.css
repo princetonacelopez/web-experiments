@@ -1,0 +1,238 @@
+.stage {
+  min-height: 560px;
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+#photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Frosted glass for every browser. The script adds the bend where it works. */
+.glass {
+  --frost: 3px;
+  position: absolute;
+  color: #fff;
+  background: rgb(20 14 10 / 0.34);
+  -webkit-backdrop-filter: blur(calc(var(--frost) + 6px)) saturate(1.4);
+  backdrop-filter: blur(calc(var(--frost) + 6px)) saturate(1.4);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.75),
+    inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.5),
+    0 12px 36px rgb(0 0 0 / 0.28);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.bends .glass {
+  background: rgb(20 14 10 / 0.24);
+  backdrop-filter: blur(var(--frost)) url("#bend-panel") saturate(1.25);
+}
+
+.bends .tabs {
+  backdrop-filter: blur(var(--frost)) url("#bend-tabs") saturate(1.25);
+}
+
+.panel {
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 232px;
+  padding: 0 28px;
+  border-radius: 48px;
+  translate: var(--x, 0) var(--y, 0);
+  cursor: grab;
+}
+
+.panel.is-held {
+  cursor: grabbing;
+}
+
+.grip {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 44px;
+  margin: 0 auto;
+  cursor: inherit;
+  touch-action: none;
+}
+
+.grip::before {
+  content: "";
+  position: absolute;
+  inset: 16px 22px auto;
+  height: 5px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slider {
+  position: relative;
+  height: 48px;
+  margin-bottom: 12px;
+}
+
+.track {
+  position: absolute;
+  inset: 20px 0;
+  border-radius: 8px;
+  background: linear-gradient(#fff 0 0) 0 / calc(27px + var(--at, 0.7) * (100% - 54px)) 100% no-repeat, rgb(255 255 255 / 0.3);
+}
+
+.slider input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.thumb {
+  position: absolute;
+  top: 7px;
+  left: calc(var(--at, 0.7) * (100% - 54px));
+  width: 54px;
+  height: 34px;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+  transition: scale 0.35s var(--ease), background-color 0.25s;
+}
+
+/* While it is held the thumb turns to glass and swells */
+.slider:has(input:active) .thumb {
+  scale: 1.28;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), inset 2px 2px 2px -1px #fff, 0 4px 14px rgb(0 0 0 / 0.3);
+}
+
+.bends .slider:has(input:active) .thumb {
+  backdrop-filter: url("#bend-thumb");
+}
+
+.slider:has(:focus-visible) .thumb,
+.switch:has(:focus-visible),
+.tabs label:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.switch {
+  position: relative;
+  width: 68px;
+  height: 34px;
+  border-radius: 17px;
+  background: rgb(255 255 255 / 0.3);
+  transition: background-color 0.3s;
+}
+
+.switch:has(:checked) {
+  background: #30a46c;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.knob {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 38px;
+  border-radius: 14px;
+  background: #fff;
+  pointer-events: none;
+  transition: translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), scale 0.3s;
+}
+
+:checked + .knob {
+  translate: 24px;
+}
+
+.switch:active .knob {
+  scale: 1.12;
+}
+
+.tabs {
+  bottom: 32px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 336px;
+  height: 64px;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 32px;
+  translate: -50%;
+}
+
+.tabs label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabs input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 108px;
+  height: 52px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.24);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25), inset 1px 1px 1px rgb(255 255 255 / 0.6);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .bends .glass {
+    background: #2a211c;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass,
+  .bends .glass {
+    background: rgb(0 0 0 / 0.8);
+  }
+}

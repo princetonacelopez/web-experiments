@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thinking dots | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="One small grid of dots that shows what an assistant is doing.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Thinking dots</h1>
+        <p>One small grid of dots that shows what an assistant is doing.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/thinking-dots">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a state, or Run through them</dd>
+          <dt>Touch</dt>
+          <dd>Tap a state</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move between states</dd>
+          <dt>Screen reader</dt>
+          <dd>The state is always written in words beside the dots</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap show">
+        <svg id="grid" viewBox="0 0 140 140" aria-hidden="true"></svg>
+        <p class="line"><svg id="small" viewBox="0 0 140 140" aria-hidden="true"></svg><span id="said">Thinking</span></p>
+        <div class="states" id="states" role="radiogroup" aria-label="State"></div>
+        <button type="button" class="button" id="play" aria-pressed="false">Run through them</button>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

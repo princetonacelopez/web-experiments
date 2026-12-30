@@ -1,0 +1,203 @@
+.shop {
+  --w: 760px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+}
+
+#tin {
+  width: 100%;
+  height: 460px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#tin.is-held {
+  cursor: grabbing;
+}
+
+/* Once around the tin: 2 x pi x 150 */
+.label {
+  --tone: #c8321f;
+  position: relative;
+  width: 942px;
+  height: 272px;
+  overflow: hidden;
+  background: #f7ead0;
+  color: var(--tone);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.label::before,
+.label::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22px;
+  background: var(--tone);
+}
+
+.label::after {
+  inset: auto 0 0;
+}
+
+.front {
+  position: absolute;
+  top: 22px;
+  left: 331px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 280px;
+  height: 228px;
+}
+
+.front input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  text-align: center;
+}
+
+.front input:hover {
+  background: rgb(0 0 0 / 0.06);
+}
+
+.front input:focus {
+  outline: 2px solid var(--tone);
+  outline-offset: 0;
+}
+
+#brand {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#name {
+  height: 112px;
+  margin-block: -8px;
+  font-size: 86px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.25;
+}
+
+#line {
+  color: #3a2418;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.front p {
+  margin-top: 6px;
+  color: #3a2418;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.back {
+  position: absolute;
+  top: 40px;
+  left: 690px;
+  width: 210px;
+  color: #3a2418;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.back strong {
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.back p {
+  margin-bottom: 8px;
+}
+
+.turns {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 280px) auto;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#inks {
+  display: flex;
+}
+
+#inks label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+#inks input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#inks i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+#inks :checked + i {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+#inks :focus-visible + i {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.note {
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.is-flat .label {
+  width: 280px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.is-flat .front {
+  left: 0;
+}
+
+.is-flat :is(.back, .turns label[for="turn"], #turn) {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .turns {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 100%;
+  }
+
+  fieldset {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}

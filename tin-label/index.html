@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tin label | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="The label on this tin is real HTML. Turn it, then click the text and change it.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Tin label</h1>
+        <p>The label on this tin is real HTML. Turn it, then click the text and change it.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/tin-label">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drag to turn the tin, click the label to edit it</dd>
+          <dt>Touch</dt>
+          <dd>Swipe to turn, tap the label to edit it</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to a line and type. The slider turns the tin.</dd>
+          <dt>Screen reader</dt>
+          <dd>Each line of the label is a text field</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap shop">
+        <canvas id="tin" content="drawable">
+          <div class="label" id="label" drawable>
+            <div class="front">
+              <input id="brand" aria-label="Brand" value="Aling Nena" maxlength="18" spellcheck="false">
+              <input id="name" aria-label="Name on the tin" value="Tuyo" maxlength="9" spellcheck="false">
+              <input id="line" aria-label="Line below the name" value="in oil with garlic" maxlength="26" spellcheck="false">
+              <p>155 g</p>
+            </div>
+            <div class="back"><strong>Serve with</strong><p>Hot garlic rice, a fried egg and tomatoes.</p><strong>Inside</strong><p>Dried herring, oil, garlic, chilli, vinegar.</p><strong>Keep</strong><p>Once open, in the fridge for up to 5 days.</p></div>
+          </div>
+        </canvas>
+        <div class="turns">
+          <label for="turn">Turn the tin</label>
+          <input type="range" id="turn" min="-180" max="180" value="-18">
+          <fieldset><legend class="sr-only">Label colour</legend><div id="inks"></div></fieldset>
+        </div>
+        <p class="note" id="note" hidden>This browser can’t draw HTML in a canvas yet, so here is the label laid flat. You can still edit it.</p>
+      </div>
+    </main>
+  </body>
+</html>

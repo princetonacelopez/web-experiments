@@ -1,0 +1,165 @@
+.wrap {
+  --w: 640px;
+}
+
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.asks .button {
+  min-height: 44px;
+  padding-block: 8px;
+  text-align: start;
+}
+
+.asks [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.answer {
+  display: grid;
+  gap: 16px;
+  min-height: 420px;
+  align-content: start;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.answer h2 {
+  margin-top: 8px;
+}
+
+.answer ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.answer li::marker {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.answer table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.answer th,
+.answer td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: start;
+  font-weight: 400;
+}
+
+.answer thead th {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.answer td:last-child,
+.answer th:last-child {
+  padding-right: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.word {
+  opacity: 0;
+}
+
+.word.is-in {
+  opacity: 1;
+  transition: opacity 0.45s;
+}
+
+/* A row or bullet has no marker until its first word arrives */
+.answer .is-waiting {
+  visibility: hidden;
+}
+
+.cite {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-inline: 3px;
+  border-radius: 6px;
+  background: var(--fill-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: 2px;
+}
+
+.cite::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+}
+
+.source {
+  width: min(320px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-tile);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.source strong {
+  display: block;
+  font-weight: 500;
+}
+
+.source p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+@supports (position-area: top) {
+  .source {
+    inset: auto;
+    margin: 8px 0;
+    position-area: bottom;
+    position-try-fallbacks: bottom span-left, bottom span-right, flip-block, top span-left, top span-right;
+  }
+}
+
+.tools {
+  position: sticky;
+  bottom: 0;
+  padding-block: 12px 16px;
+  background: var(--bg);
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.tools .button:not(.button--main) {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+@media (hover: hover) {
+  .cite:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word.is-in {
+    transition: none;
+  }
+}

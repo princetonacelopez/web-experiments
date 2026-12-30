@@ -1,0 +1,154 @@
+.house {
+  --w: 1000px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 32px 48px;
+  align-items: center;
+}
+
+#plan {
+  width: 100%;
+  overflow: visible;
+}
+
+.floor {
+  fill: var(--surface);
+  transition: fill 0.4s;
+}
+
+#plan a {
+  outline: none;
+}
+
+#plan a[aria-current] .floor {
+  fill: light-dark(#ffd9a0, #6b4a1d);
+}
+
+.name {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.walls,
+.things {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: square;
+  pointer-events: none;
+}
+
+.things {
+  stroke: var(--ink-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.you {
+  fill: #e5484d;
+  stroke: var(--surface);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+#plan a:focus-visible .floor {
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+
+.about {
+  align-self: center;
+}
+
+.about h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.about h2:focus {
+  outline: none;
+}
+
+.about > p {
+  min-height: 4.8em;
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.about > .doors-label {
+  min-height: 0;
+  margin-top: 16px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 96px;
+  margin-top: 8px;
+  align-content: start;
+}
+
+.doors a {
+  text-decoration: none;
+}
+
+.trail {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.trail ol {
+  display: flex;
+  gap: 4px;
+  margin: 8px -8px 0;
+  padding: 8px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.trail li {
+  flex: none;
+}
+
+.trail button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--fill);
+  font-size: 0.9375rem;
+}
+
+.trail [aria-current] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Rooms you stepped back from. Going somewhere new clears them. */
+.trail .is-ahead {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) {
+  #plan a:not([aria-current]):hover .floor {
+    fill: light-dark(#fff1da, #33281a);
+  }
+
+  .trail button:not([aria-current]):hover {
+    background: var(--fill-strong);
+  }
+}
+
+@media (max-width: 760px) {
+  .house {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

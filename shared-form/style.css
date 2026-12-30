@@ -1,0 +1,153 @@
+.wrap {
+  --w: 640px;
+  --them: light-dark(#6d3fd1, #b99cff);
+  position: relative;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  margin-bottom: 16px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: var(--r-media);
+  background: var(--surface);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field label,
+.field legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 500;
+}
+
+.field > :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.field small {
+  min-height: 24px;
+  padding-top: 2px;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.times label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.times input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.times label:has(:checked) {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.times label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.field.is-theirs > :is(input, select, textarea),
+.field.is-theirs .times {
+  border-color: var(--them);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--them) 28%, transparent);
+  border-radius: 10px;
+}
+
+#book {
+  min-height: 48px;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor.is-here {
+  opacity: 1;
+}
+
+.cursor svg {
+  fill: var(--them);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.cursor span {
+  position: absolute;
+  top: 22px;
+  left: 16px;
+  padding: 3px 10px;
+  border-radius: 4px 12px 12px;
+  background: var(--them);
+  color: light-dark(#fff, #1b0f3a);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (max-width: 540px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}

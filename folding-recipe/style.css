@@ -1,0 +1,195 @@
+.kitchen {
+  --w: 720px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+}
+
+/* The drawing of a phone. --open runs from 180 for flat to 80 for half shut. */
+.device {
+  --open: 180;
+  --half: 270px;
+  position: relative;
+  width: 290px;
+  height: 540px;
+  perspective: 1300px;
+  perspective-origin: 50% 20%;
+  transform-style: preserve-3d;
+}
+
+.half {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--half);
+  padding: 10px 10px 0;
+  overflow: hidden;
+  background: light-dark(#1c1a18, #33302d);
+  border-radius: 34px 34px 0 0;
+  transform-origin: 50% 100%;
+}
+
+.half--bottom {
+  top: var(--half);
+  padding: 0 10px 10px;
+  border-radius: 0 0 34px 34px;
+  transform-origin: 50% 0;
+  transform: rotateX(calc((180 - var(--open)) * 0.78deg));
+}
+
+.half--top {
+  transform: rotateX(calc((180 - var(--open)) * -0.14deg));
+}
+
+.pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.half--top .pane {
+  border-radius: 25px 25px 0 0;
+}
+
+.half--bottom .pane {
+  padding: 18px 20px;
+  border-radius: 0 0 25px 25px;
+}
+
+/* Light falls off the lower half as it comes towards you */
+.half--bottom .pane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc((180 - var(--open)) * 0.0011);
+  pointer-events: none;
+}
+
+#pan {
+  width: 100%;
+  height: 100%;
+  background: light-dark(#f7d9a8, #4a3517);
+}
+
+.count {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.pane h2 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.how {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.moves {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.moves .button {
+  flex: 1;
+  background: var(--fill-strong);
+}
+
+.moves .button--main {
+  background: var(--ink);
+}
+
+/* Half shut: read from the standing half, press on the lying half */
+[data-layout="half"] .half--top .pane {
+  padding: 22px 22px 0;
+}
+
+[data-layout="half"] .half--top #pan {
+  flex: 1;
+  width: calc(100% + 44px);
+  max-width: none;
+  min-height: 0;
+  margin: 12px -22px 0;
+}
+
+[data-layout="half"] .half--top h2 {
+  font-size: 1.625rem;
+}
+
+[data-layout="half"] .half--top .how {
+  font-size: 1rem;
+}
+
+[data-layout="half"] .moves {
+  flex: 1;
+  margin-top: 0;
+}
+
+[data-layout="half"] .moves .button {
+  height: 100%;
+  border-radius: 20px;
+  font-size: 1.375rem;
+}
+
+.fold {
+  display: grid;
+  gap: 4px;
+  width: min(360px, 100%);
+  margin-top: 16px;
+}
+
+.fold p {
+  min-height: 3.2em;
+  color: var(--ink-soft);
+}
+
+/* A real folding device. The recipe fills the screen and the fold decides the split. */
+.is-real .device {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  perspective: none;
+}
+
+.is-real :is(.half, .pane) {
+  border-radius: 0 !important;
+}
+
+.is-real .half {
+  height: 50%;
+  padding: 0;
+  background: var(--bg);
+  transform: none;
+}
+
+.is-real .half--bottom {
+  top: 50%;
+}
+
+.is-real .half--bottom .pane::after {
+  display: none;
+}
+
+.is-real .fold {
+  display: none;
+}
+
+@media (vertical-viewport-segments: 2) {
+  .is-real .half {
+    height: env(viewport-segment-height 0 0, 50%);
+  }
+
+  .is-real .half--bottom {
+    top: env(viewport-segment-top 0 1, 50%);
+    height: env(viewport-segment-height 0 1, 50%);
+  }
+}

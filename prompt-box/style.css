@@ -1,0 +1,208 @@
+.chat {
+  --w: 680px;
+  display: grid;
+  grid-template-rows: minmax(120px, 1fr) auto;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.thread {
+  display: grid;
+  align-content: end;
+  gap: 24px;
+}
+
+.mine {
+  justify-self: end;
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: var(--r-media);
+  background: var(--fill-strong);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reply dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 24px;
+  margin: 8px 0 0;
+}
+
+.reply dt {
+  color: var(--ink-soft);
+}
+
+.reply dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.waiting {
+  color: var(--ink-soft);
+}
+
+.box {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+
+/* The whole box shows the focus, so the field inside doesn’t need its own ring */
+.box:has(textarea:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+}
+
+.box textarea:focus-visible {
+  outline: none;
+}
+
+.box.is-over {
+  border-color: #e5484d;
+  background: color-mix(in srgb, #e5484d 8%, var(--surface));
+}
+
+textarea {
+  field-sizing: content;
+  width: 100%;
+  min-height: 44px;
+  max-height: 40dvh;
+  padding: 10px 8px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+
+textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.row .button {
+  border-radius: 999px;
+}
+
+.hint {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+#send {
+  min-width: 80px;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 0.875rem;
+  transition: opacity 0.25s var(--ease), scale 0.25s var(--ease);
+}
+
+@starting-style {
+  .file {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+.file span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file img,
+.file i {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.file i,
+.option i {
+  display: grid;
+  place-items: center;
+  background: var(--fill-strong);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.file button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+}
+
+.found {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 1;
+  width: min(340px, 100%);
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option i,
+.option img {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.option[aria-selected="true"] {
+  background: var(--fill-strong);
+}
+
+@media (hover: hover) {
+  .file button:hover {
+    background: var(--fill-strong);
+  }
+}

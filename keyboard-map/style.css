@@ -1,0 +1,98 @@
+.wrap {
+  --w: 940px;
+  display: grid;
+  align-content: center;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.125rem;
+  resize: none;
+}
+
+.keys {
+  --gap: clamp(2px, 0.6vw, 6px);
+  display: grid;
+  grid-template-columns: repeat(60, minmax(0, 1fr));
+  gap: var(--gap) 0;
+  margin-top: 24px;
+}
+
+/* The key fills its cell apart from the gap, so there are no dead spots between keys */
+.key {
+  grid-column: span var(--span, 4);
+  height: clamp(42px, 6.6vw, 60px);
+  padding-inline: calc(var(--gap) / 2);
+}
+
+.key span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: clamp(5px, 1vw, 10px);
+  background: color-mix(in oklab, #e5484d calc(var(--heat, 0) * 100%), var(--surface));
+  box-shadow: 0 2px 0 var(--rule-strong);
+  font-size: clamp(0.8125rem, 1.9vw, 1.125rem);
+  font-weight: 500;
+  transition: background-color 0.4s, translate 0.08s, box-shadow 0.08s;
+}
+
+.key.is-hot span {
+  color: light-dark(#1d0506, #fff);
+}
+
+.key.is-hottest span {
+  color: #1d0506;
+}
+
+.key.is-home span::after {
+  content: "";
+  position: absolute;
+  bottom: 14%;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.key.is-down span {
+  translate: 0 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.key small {
+  font-size: clamp(0.625rem, 1.3vw, 0.8125rem);
+  font-weight: 500;
+}
+
+.under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.under .button {
+  flex: none;
+}
+
+.source {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) {
+  .key:hover span {
+    box-shadow: 0 2px 0 var(--ink-muted);
+  }
+}

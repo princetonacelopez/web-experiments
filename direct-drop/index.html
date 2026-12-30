@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Direct drop | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Send a file straight from one browser to another, with no server between.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Direct drop</h1>
+        <p>Send a file straight from one browser to another, with no server between.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/direct-drop">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Drop a file on either box, or click Send a photo</dd>
+          <dt>Touch</dt>
+          <dd>Tap Send a photo, or Choose a file</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each button</dd>
+          <dt>Screen reader</dt>
+          <dd>Each finished file is announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="pair" id="pair">
+          <section class="box" data-side="0" aria-labelledby="name-0"></section>
+          <div class="wire" aria-hidden="true"><i></i></div>
+          <section class="box" data-side="1" aria-labelledby="name-1"></section>
+        </div>
+        <p class="route" id="route" role="status">Connecting</p>
+        <details class="link" id="link">
+          <summary>Link another device</summary>
+          <div class="ways">
+            <section>
+              <h2>On the first device</h2>
+              <button type="button" class="button" id="invite">Make a code</button>
+              <label for="offer">Send this code to the other device</label>
+              <textarea id="offer" rows="3" readonly></textarea>
+              <label for="reply">Paste its reply here</label>
+              <textarea id="reply" rows="3" spellcheck="false"></textarea>
+            </section>
+            <section>
+              <h2>On the second device</h2>
+              <label for="code">Paste the code here</label>
+              <textarea id="code" rows="3" spellcheck="false"></textarea>
+              <label for="answer">Send this reply back</label>
+              <textarea id="answer" rows="3" readonly></textarea>
+            </section>
+          </div>
+          <p id="linked" role="status">Both devices have to be on the same Wi-Fi.</p>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

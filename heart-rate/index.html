@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Heart rate | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Connect a heart rate strap and see your pulse. No strap? Play the example.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Heart rate</h1>
+        <p>Connect a heart rate strap and see your pulse. No strap? Play the example.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/heart-rate">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click Connect, or Play an example</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each button</dd>
+          <dt>Screen reader</dt>
+          <dd>The rate is announced every ten seconds</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap pulse">
+        <p class="rate"><strong id="rate">72</strong> <span>beats a minute</span></p>
+        <canvas id="line" aria-hidden="true"></canvas>
+        <dl class="facts"><div><dt>Lowest</dt><dd id="low">0</dd></div><div><dt>Average</dt><dd id="mean">0</dd></div><div><dt>Highest</dt><dd id="high">0</dd></div></dl>
+        <div class="actions">
+          <button type="button" class="button button--main" id="connect">Connect a strap</button>
+          <button type="button" class="button" id="example">Play an example</button>
+        </div>
+        <p class="message" id="message" role="status"></p>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

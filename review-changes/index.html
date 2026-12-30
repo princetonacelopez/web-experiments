@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review changes | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Go through the edits an assistant suggests and keep the ones you like.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Review changes</h1>
+        <p>Go through the edits an assistant suggests and keep the ones you like.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/review-changes">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click an edit, then Keep or Skip</dd>
+          <dt>Touch</dt>
+          <dd>Tap an edit, then Keep or Skip</dd>
+          <dt>Keyboard</dt>
+          <dd>Arrow keys move between edits, K keeps, S skips, Z goes back</dd>
+          <dt>Screen reader</dt>
+          <dd>Each edit is read as what changes to what</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <article class="page" id="page" aria-label="House rules"></article>
+        <div class="bar" id="bar" role="toolbar" aria-label="Edits">
+          <p id="count"></p>
+          <button type="button" class="button" id="back" disabled>Undo</button>
+          <button type="button" class="button" id="skip">Skip</button>
+          <button type="button" class="button button--main" id="keep">Keep</button>
+          <button type="button" class="button button--main" id="copy" hidden>Copy text</button>
+        </div>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

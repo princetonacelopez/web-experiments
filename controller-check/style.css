@@ -1,0 +1,98 @@
+.bench {
+  --w: 760px;
+  --lit: #e5484d;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+#pad {
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.shell-shape {
+  fill: var(--surface);
+  stroke: var(--rule-strong);
+  stroke-width: 2;
+}
+
+.well {
+  fill: var(--fill-strong);
+}
+
+.press {
+  cursor: pointer;
+  outline: none;
+}
+
+.press .face,
+.stick .cap {
+  fill: light-dark(#dcd8d0, #3a3835);
+  transition: fill 0.12s;
+}
+
+.press text {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.press.is-on .face,
+.stick.is-on .cap {
+  fill: var(--lit);
+}
+
+.press.is-on text {
+  fill: #1d0506;
+}
+
+.press:focus-visible .face,
+.stick:focus-visible .cap {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+/* Triggers fill as far as they are pressed */
+.level {
+  fill: var(--lit);
+  pointer-events: none;
+}
+
+.stick {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+.stick:active {
+  cursor: grabbing;
+}
+
+.stick .top {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.now {
+  min-height: 1.6em;
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.found,
+.drift {
+  min-height: 1.6em;
+  color: var(--ink-soft);
+}

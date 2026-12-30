@@ -1,0 +1,96 @@
+.pool {
+  --size: 88px;
+  --drop: 68px;
+  position: relative;
+  min-height: 520px;
+  overflow: clip;
+}
+
+.liquid {
+  position: absolute;
+  inset: 0;
+  filter: url("#join");
+}
+
+.liquid i,
+.hub,
+.item {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  border-radius: 50%;
+}
+
+.liquid i {
+  width: var(--drop);
+  height: var(--drop);
+  margin: calc(var(--drop) / -2);
+  background: #e5484d;
+}
+
+.liquid .body,
+.hub {
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+}
+
+.hub,
+.item {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item {
+  width: var(--drop);
+  height: var(--drop);
+  margin: calc(var(--drop) / -2);
+}
+
+.hub svg,
+.item svg {
+  width: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.item svg {
+  width: 26px;
+}
+
+.hub svg {
+  transition: rotate 0.5s var(--ease);
+}
+
+.hub[aria-expanded="true"] svg {
+  rotate: 135deg;
+}
+
+.item span {
+  position: absolute;
+  top: calc(100% + 2px);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hub:focus-visible,
+.item:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.said {
+  position: absolute;
+  top: calc(60% + 72px);
+  inset-inline: 0;
+  color: var(--ink-soft);
+  text-align: center;
+}

@@ -1,0 +1,189 @@
+.desk {
+  --w: 860px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px 80px;
+  align-items: center;
+  align-content: center;
+}
+
+.phone {
+  width: 300px;
+  height: 540px;
+  padding: 12px;
+  border-radius: 44px;
+  background: light-dark(#1c1a18, #2c2a28);
+  transition: scale 0.4s var(--ease);
+}
+
+.phone.is-near {
+  scale: 1.02;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 32px 24px 24px;
+  border-radius: 33px;
+  background: var(--bg);
+}
+
+.screen h2 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.screen h2:focus {
+  outline: none;
+}
+
+.screen > p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.screen .state {
+  align-self: start;
+  margin: 0 0 16px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: light-dark(#d5f0df, #17432b);
+  color: light-dark(#0c5130, #a9efc6);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.screen .state.is-old {
+  background: light-dark(#ffe0d4, #5a2413);
+  color: light-dark(#8a2607, #ffc4b0);
+}
+
+.screen dl {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+.screen dt {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.screen dd {
+  margin: 0;
+}
+
+.screen > .button,
+.screen form > .button {
+  margin-top: auto;
+}
+
+.screen form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.screen form h2 {
+  margin-bottom: 12px;
+}
+
+.screen :is(input, select) {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.side {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.side > p {
+  color: var(--ink-soft);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.tag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: light-dark(#fffdf6, #efe9da);
+  color: #2a2118;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 6px 16px rgb(0 0 0 / 0.12);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tag.is-held {
+  z-index: 2;
+  cursor: grabbing;
+}
+
+/* The antenna inside the tag */
+.tag svg {
+  position: absolute;
+  inset: 7px;
+  fill: none;
+  stroke: #c98a4a;
+  stroke-width: 1.4;
+}
+
+.tag span {
+  position: relative;
+  max-width: 78px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.message:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .side {
+    order: -1;
+    width: 100%;
+  }
+
+  .tags {
+    gap: 12px;
+  }
+
+  .tag {
+    width: 100px;
+    height: 100px;
+  }
+
+  .phone {
+    height: 480px;
+  }
+}

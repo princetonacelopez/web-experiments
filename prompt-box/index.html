@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prompt box | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Write a message, attach files, or type @ to find one by name.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Prompt box</h1>
+        <p>Write a message, attach files, or type @ to find one by name.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/prompt-box">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click Attach, or drop files anywhere on the box</dd>
+          <dt>Touch</dt>
+          <dd>Tap Attach, or tap a name in the list</dd>
+          <dt>Keyboard</dt>
+          <dd>Enter sends, Shift Enter starts a new line, @ opens the file list</dd>
+          <dt>Screen reader</dt>
+          <dd>The file list is a combobox, and replies are announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap chat">
+        <ul class="thread" id="thread" role="list" aria-label="Messages"></ul>
+        <form class="box" id="form">
+          <ul class="files" id="files" role="list" aria-label="Attached files" hidden></ul>
+          <label class="sr-only" for="text">Message</label>
+          <textarea id="text" rows="1" placeholder="Ask about your trip, or type @ to add a file" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="found"></textarea>
+          <div class="row">
+            <button type="button" class="button" id="attach">Attach</button>
+            <input type="file" id="picker" multiple hidden>
+            <p class="hint">Enter sends</p>
+            <button type="submit" class="button button--main" id="send" disabled>Send</button>
+          </div>
+          <ul class="found" id="found" role="listbox" aria-label="Files" hidden></ul>
+        </form>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

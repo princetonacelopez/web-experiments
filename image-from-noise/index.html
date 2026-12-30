@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image from noise | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Watch a picture settle out of noise, or drag through the steps yourself.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Image from noise</h1>
+        <p>Watch a picture settle out of noise, or drag through the steps yourself.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/image-from-noise">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Pick a photo, press Start, or drag the slider</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each control, arrow keys move through the steps</dd>
+          <dt>Screen reader</dt>
+          <dd>The slider says the step, and the finished photo is described</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap studio">
+        <figure>
+          <canvas id="view" role="img" aria-label="Noise"></canvas>
+          <img id="plain" alt="" hidden>
+        </figure>
+        <div class="side">
+          <fieldset>
+            <legend>Photo</legend>
+            <div class="picks" id="picks"></div>
+          </fieldset>
+          <div>
+            <label for="step"><span>Step</span> <output id="said" for="step">0 of 30</output></label>
+            <input type="range" id="step" min="0" max="30" value="0">
+          </div>
+          <button type="button" class="button button--main" id="start">Start</button>
+          <p class="sr-only" role="status" id="status"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

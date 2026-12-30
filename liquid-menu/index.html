@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Liquid menu | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A button that splits into drops when you open it, and pulls them back in.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Liquid menu</h1>
+        <p>A button that splits into drops when you open it, and pulls them back in.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/liquid-menu">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click the button, then a drop</dd>
+          <dt>Touch</dt>
+          <dd>Tap the button, then a drop</dd>
+          <dt>Keyboard</dt>
+          <dd>Enter opens, arrow keys move, Escape closes</dd>
+          <dt>Screen reader</dt>
+          <dd>A menu button with four items</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <svg width="0" height="0" aria-hidden="true">
+        <filter id="join" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="11"/>
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/>
+        </filter>
+      </svg>
+      <div class="pool">
+        <div class="liquid" id="liquid" aria-hidden="true"><i class="body" id="body"></i></div>
+        <button type="button" class="hub" id="hub" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" aria-label="Add to message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div role="menu" id="menu" aria-label="Add to message"></div>
+        <p class="said" id="said" role="status">Press the button</p>
+      </div>
+    </main>
+  </body>
+</html>

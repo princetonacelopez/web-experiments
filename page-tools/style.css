@@ -1,0 +1,159 @@
+.both {
+  --w: 1040px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+select,
+textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+select {
+  min-height: 44px;
+}
+
+.trip {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  min-height: 72px;
+  margin-inline: -12px;
+  padding: 8px 12px;
+  border-radius: var(--r-tile);
+}
+
+.trip + .trip {
+  border-top: 1px solid var(--rule);
+}
+
+.trip strong {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+/* Shows what a tool just touched */
+.is-touched {
+  animation: touched 1.6s var(--ease);
+}
+
+@keyframes touched {
+  0%,
+  40% {
+    background: light-dark(#fff0b3, #4a3f12);
+  }
+}
+
+.hold {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--r-tile);
+  background: var(--surface);
+}
+
+.hold div {
+  display: flex;
+  gap: 8px;
+}
+
+.agent {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--r-media);
+  background: var(--surface);
+}
+
+.agent p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tools .button,
+pre,
+#input {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+.tools [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.agent form {
+  display: grid;
+  gap: 8px;
+}
+
+.agent form .button {
+  justify-self: start;
+}
+
+#input {
+  background: var(--bg);
+  resize: vertical;
+}
+
+.agent h3 {
+  margin: 8px 0 -4px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+pre {
+  height: 220px;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--bg);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 800px) {
+  .both {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-touched {
+    animation-timing-function: step-end;
+  }
+}

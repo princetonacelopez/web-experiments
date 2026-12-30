@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shared form | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="An assistant fills in this form with its own cursor. Take any field and it moves on.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Shared form</h1>
+        <p>An assistant fills in this form with its own cursor. Take any field and it moves on.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/shared-form">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click any field to take it over</dd>
+          <dt>Touch</dt>
+          <dd>Tap any field to take it over</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab into a field to take it over, Escape pauses the assistant</dd>
+          <dt>Screen reader</dt>
+          <dd>Filled fields are announced one at a time</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap">
+        <div class="who">
+          <p id="doing" role="status">Reading your message</p>
+          <button type="button" class="button" id="pause" aria-pressed="false">Pause</button>
+          <button type="button" class="button" id="again" hidden>Start again</button>
+        </div>
+        <form class="form" id="form">
+          <div class="field" data-field="name"><label for="name">Your name</label><input id="name" name="name" autocomplete="off" required><small></small></div>
+          <div class="field" data-field="phone"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="off" required><small></small></div>
+          <div class="field" data-field="sport"><label for="sport">Court for</label><select id="sport" name="sport" required><option value="">Choose one</option><option>Badminton</option><option>Pickleball</option><option>Basketball</option></select><small></small></div>
+          <div class="field" data-field="people"><label for="people">Players</label><input id="people" name="people" type="number" min="1" max="12" required><small></small></div>
+          <fieldset class="field wide" data-field="time"><legend>Start time</legend><div class="times"></div><small></small></fieldset>
+          <div class="field wide" data-field="note"><label for="note">Note for the front desk</label><textarea id="note" name="note" rows="3"></textarea><small></small></div>
+          <button type="submit" class="button button--main wide" id="book">Book the court</button>
+        </form>
+        <div class="cursor" id="cursor" aria-hidden="true">
+          <svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2v17.5l4.7-4.200 3.200 7 3.400-1.500-3.200-6.900H17Z"/></svg>
+          <span>Assistant</span>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

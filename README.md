@@ -4,6 +4,20 @@ Small interface experiments made with HTML, CSS, JavaScript and web APIs. No fra
 
 Live: https://princetonacelopez.github.io/web-experiments/
 
+### AI
+
+| Experiment | Built with |
+| --- | --- |
+| [Prompt box](./prompt-box) | `field-sizing`, drag and drop |
+| [Streaming answer](./streaming-answer) | Popover, anchor positioning |
+| [Image from noise](./image-from-noise) | WebGL 2 |
+| [Thinking dots](./thinking-dots) | SVG, `requestAnimationFrame` |
+| [Agent run](./agent-run) | `details`, `interpolate-size` |
+| [Review changes](./review-changes) | `Intl.Segmenter`, word diff |
+| [Shared form](./shared-form) | Web Animations |
+| [Voice orb](./voice-orb) | WebGL 2, Web Audio |
+| [Page tools](./page-tools) | WebMCP |
+
 ### Components
 
 | Experiment | Built with |
@@ -63,6 +77,10 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Tearable cloth](./tearable-cloth) | Canvas, Verlet physics |
 | [Reactive type](./reactive-type) | Variable fonts |
 | [Palette builder](./palette-builder) | OKLCH |
+| [Liquid glass](./liquid-glass) | `backdrop-filter`, SVG displacement |
+| [Liquid menu](./liquid-menu) | SVG filter, `linear()` easing |
+| [Ripple form](./ripple-form) | HTML in canvas, WebGL 2 |
+| [Tin label](./tin-label) | HTML in canvas, WebGL 2 |
 
 ### Sound
 
@@ -83,6 +101,13 @@ Live: https://princetonacelopez.github.io/web-experiments/
 | [Local notes](./local-notes) | File System Access |
 | [Colour picker](./colour-picker) | EyeDropper, canvas |
 | [Passkey sign-in](./passkey-sign-in) | WebAuthn, WebCrypto |
+| [House tour](./house-tour) | Navigation API |
+| [Heart rate](./heart-rate) | Web Bluetooth, canvas |
+| [Freezer tags](./freezer-tags) | Web NFC |
+| [Keyboard map](./keyboard-map) | Keyboard API |
+| [Direct drop](./direct-drop) | WebRTC |
+| [Folding recipe](./folding-recipe) | Device Posture, viewport segments |
+| [Controller check](./controller-check) | Gamepad API |
 
 ## Run it
 

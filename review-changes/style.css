@@ -1,0 +1,95 @@
+.wrap {
+  --w: 680px;
+  --cut: light-dark(#b3261e, #ff9b8f);
+  --add: light-dark(#0b6b3a, #7be0a6);
+}
+
+.page {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 5vw, 48px);
+  border-radius: var(--r-media);
+  background: var(--surface);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.edit {
+  padding: 3px 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  scroll-margin: 120px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.edit del {
+  color: var(--cut);
+  text-decoration-thickness: 1.5px;
+}
+
+.edit ins {
+  color: var(--add);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.edit del + ins {
+  margin-left: 4px;
+}
+
+.edit[aria-current="true"] {
+  background: light-dark(#fff0b3, #4a3f12);
+}
+
+.edit:focus-visible {
+  outline-offset: 1px;
+}
+
+/* A decided edit is plain text again, with a short trace of colour */
+.settled {
+  animation: settle 1.2s var(--ease);
+  border-radius: 5px;
+}
+
+@keyframes settle {
+  from {
+    background: light-dark(#cdebd9, #1c4630);
+  }
+}
+
+.bar {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 8px 8px 8px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.bar p {
+  margin-right: auto;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar .button {
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  .edit:not([aria-current="true"]):hover {
+    background: var(--fill-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settled {
+    animation: none;
+  }
+}

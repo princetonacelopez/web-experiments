@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page tools | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="A ferry page that agents can use too. Call its tools and watch the page change.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Page tools</h1>
+        <p>A ferry page that agents can use too. Call its tools and watch the page change.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/page-tools">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click a tool, change its input and call it</dd>
+          <dt>Touch</dt>
+          <dd>The same, with a finger</dd>
+          <dt>Keyboard</dt>
+          <dd>Tab to each tool, Ctrl Enter calls it</dd>
+          <dt>Screen reader</dt>
+          <dd>Every answer is announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap both">
+        <section class="ferries" aria-labelledby="ferries-heading">
+          <div class="top">
+            <h2 id="ferries-heading">Ferries from Batangas</h2>
+            <label class="sr-only" for="to">Going to</label>
+            <select id="to"></select>
+          </div>
+          <ul id="list" role="list"></ul>
+          <div class="hold" id="hold" hidden><p id="held"></p><div><button type="button" class="button button--main" id="book">Book</button><button type="button" class="button" id="release">Let go</button></div></div>
+        </section>
+        <section class="agent" aria-labelledby="agent-heading">
+          <h2 id="agent-heading">What an agent sees</h2>
+          <p id="support"></p>
+          <div class="tools" id="tools" role="group" aria-label="Tools"></div>
+          <form id="form">
+            <p id="about"></p>
+            <label for="input">Input</label>
+            <textarea id="input" rows="4" spellcheck="false" autocapitalize="off"></textarea>
+            <button type="submit" class="button button--main">Call it</button>
+          </form>
+          <h3>Answer</h3>
+          <pre id="answer" tabindex="0" role="region" aria-label="Answer">Nothing called yet</pre>
+          <p class="sr-only" role="status" id="status"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

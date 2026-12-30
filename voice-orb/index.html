@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voice orb | Web experiments by Princeton Ace Lopez</title>
+    <meta name="description" content="Talk to it and it repeats you in a higher voice. Your voice stays on this device.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared/shell.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../shared/shell.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="shell">
+      <div>
+        <h1>Voice orb</h1>
+        <p>Talk to it and it repeats you in a higher voice. Your voice stays on this device.</p>
+      </div>
+      <nav aria-label="Experiment">
+        <a href="../">All experiments</a>
+        <a href="https://github.com/princetonacelopez/web-experiments/tree/main/voice-orb">View code</a>
+        <button type="button" popovertarget="controls">Controls</button>
+        <button type="button" data-theme-toggle>Switch theme</button>
+      </nav>
+      <div class="controls" id="controls" popover>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>Click the shape to start and stop</dd>
+          <dt>Touch</dt>
+          <dd>Tap the shape to start and stop</dd>
+          <dt>Keyboard</dt>
+          <dd>Space or Enter on the shape</dd>
+          <dt>Screen reader</dt>
+          <dd>What it is doing is written below the shape and announced</dd>
+        </dl>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="wrap talk">
+        <button type="button" class="orb" id="orb" aria-label="Start talking"><canvas id="view" aria-hidden="true"></canvas></button>
+        <p class="said" id="said" role="status">Press the shape and say something</p>
+        <button type="button" class="button" id="example">Play an example</button>
+      </div>
+    </main>
+  </body>
+</html>
