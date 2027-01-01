@@ -8,24 +8,6 @@
   padding: 16px var(--gutter);
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.wordmark {
-  display: inline-block;
-  margin: -0.5rem -0.625rem;
-  padding: 0.5rem 0.625rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: translate 0.15s cubic-bezier(0, 0, 0.2, 1);
-}
-
 .home nav {
   display: flex;
   gap: 24px;
@@ -53,90 +35,6 @@
   .home nav a:hover {
     text-decoration-thickness: 2px;
   }
-
-  .wordmark:hover {
-    translate: 0 -2px;
-  }
-}
-
-.theme-toggle {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  width: 44px;
-  height: 24px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-}
-
-/* A bigger target for fingers */
-.theme-toggle::before {
-  content: "";
-  position: absolute;
-  inset: -10px 0;
-}
-
-.theme-toggle:focus-visible {
-  outline-color: var(--ink);
-  border-radius: 999px;
-}
-
-.theme-toggle span {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--ink);
-  transition: translate 0.28s var(--ease);
-}
-
-.theme-toggle svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.moon,
-:root[data-theme="dark"] .sun {
-  display: none;
-}
-
-:root[data-theme="dark"] .moon {
-  display: block;
-}
-
-:root[data-theme="dark"] .theme-toggle span {
-  translate: 20px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sun {
-    display: none;
-  }
-
-  :root:not([data-theme="light"]) .moon {
-    display: block;
-  }
-
-  :root:not([data-theme="light"]) .theme-toggle span {
-    translate: 20px;
-  }
-}
-
-/* The new colours open in a circle from the switch */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
 }
 
 .intro h1 {

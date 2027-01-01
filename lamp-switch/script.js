@@ -96,5 +96,5 @@ function spring(from) {
 }
 
 // The button in the header changes the theme too, so keep the state right
-document.querySelector("[data-theme-toggle]").addEventListener("click", () => setTimeout(describe));
+new MutationObserver(describe).observe(root, { attributeFilter: ["data-theme"] });
 describe();

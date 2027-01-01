@@ -16,7 +16,11 @@
   </head>
   <body>
     <header class="shell">
-      <div>
+      <div class="brand">
+        <a class="wordmark" href="../">Made by Ace</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode"><span aria-hidden="true"><svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.930 4.930l1.410 1.410M17.660 17.660l1.410 1.410M2 12h2M20 12h2M6.340 17.660l-1.410 1.410M19.070 4.930l-1.410 1.410"/></svg><svg class="theme-moon" viewBox="0 0 24 24"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z"/></svg></span></button>
+      </div>
+      <div class="shell-title">
         <h1>Image dissolve</h1>
         <p>Drag across the picture to break it up into the next one, or pick a place below. Drawn with a WebGL shader.</p>
       </div>
@@ -24,7 +28,6 @@
         <a href="../">All experiments</a>
         <a href="https://github.com/princetonacelopez/web-experiments/tree/main/image-dissolve">View code</a>
         <button type="button" popovertarget="controls">Controls</button>
-        <button type="button" data-theme-toggle>Switch theme</button>
       </nav>
       <div class="controls" id="controls" popover>
         <dl>

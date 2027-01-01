@@ -76,14 +76,153 @@ a {
   white-space: nowrap;
 }
 
+/* Name and theme switch, the same as on the portfolio */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wordmark {
+  display: inline-block;
+  margin: -0.5rem -0.625rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: translate 0.15s cubic-bezier(0, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .wordmark:hover {
+    translate: 0 -2px;
+  }
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* A bigger target for fingers */
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
+}
+
+.theme-toggle:focus-visible {
+  outline-color: var(--ink);
+  border-radius: 999px;
+}
+
+.theme-toggle span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  transition: translate 0.28s var(--ease);
+}
+
+.theme-toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-moon,
+:root[data-theme="dark"] .theme-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-moon {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle span {
+  translate: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-sun {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-moon {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle span {
+    translate: 20px;
+  }
+}
+
+/* The new colours open in a circle from the switch. Only then, so an
+   experiment with its own transitions keeps them. */
+:root[data-theme-change] * {
+  view-transition-name: none !important;
+}
+
+:root[data-theme-change]::view-transition-old(root),
+:root[data-theme-change]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Header shared by every experiment */
 .shell {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template: "brand title nav" auto / auto minmax(0, 1fr) auto;
   align-items: start;
-  justify-content: space-between;
-  gap: 16px 32px;
+  gap: 16px 40px;
   padding: 24px var(--gutter);
+}
+
+.shell .brand {
+  grid-area: brand;
+  min-height: 26px;
+}
+
+.shell-title {
+  grid-area: title;
+}
+
+.shell nav {
+  grid-area: nav;
+  margin-top: -6px;
+}
+
+@media (max-width: 60rem) {
+  .shell {
+    grid-template:
+      "brand nav" auto
+      "title title" auto / minmax(0, 1fr) auto;
+    padding-block: 16px;
+  }
+}
+
+@media (max-width: 34rem) {
+  .shell {
+    grid-template: "brand" auto "title" auto "nav" auto / minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 
 .shell h1 {
